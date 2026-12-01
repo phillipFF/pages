@@ -1,0 +1,787 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Harbor Rush · The Full Loop</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400..700&family=Nunito+Sans:wght@400;700;800&display=swap">
+<style>:root {
+  --navy: #F4EEE2;
+  --deep: #F1EBDF;
+  --panel: #FBFDFC;
+  --sand: #F6F0E4;
+  --ink: #14213D;
+  --soft: #4A5568;
+  --gold: #F2B53A;
+  --teal: #1F7F86;
+  --core: #4F7BD9;
+  --meta: #8F78F0;
+  --social: #2BB09F;
+  --pvp: #F06A5F;
+  --pve: #4CC27A;
+  --event: #F2953A;
+}
+body { font-family: 'Nunito Sans', Verdana, sans-serif; color: var(--ink); }
+section { background: var(--navy); color: var(--ink); padding: 128px; box-sizing: border-box; }
+section.light { background: var(--sand); color: var(--ink); }
+h1, h2, h3 { font-family: 'Fredoka', Verdana, sans-serif; margin: 0; }
+h1 { font-size: 120px; font-weight: 700; line-height: 1.0; }
+h2 { font-size: 64px; font-weight: 600; line-height: 1.08; }
+h3 { font-size: 40px; font-weight: 600; line-height: 1.15; }
+p { margin: 0; font-size: 32px; line-height: 1.4; }
+.eyebrow { font-size: 24px; font-weight: 800; letter-spacing: 3px; text-transform: uppercase; color: var(--teal); }
+.light .eyebrow { color: #1F7F86; }
+.lede { font-size: 32px; color: var(--soft); line-height: 1.45; }
+.light .lede { color: #4A5568; }
+.small { font-size: 24px; color: var(--soft); line-height: 1.4; }
+.light .small { color: #4A5568; }
+
+/* step slides: media left, words right */
+.step { display: flex; flex-direction: row; gap: 88px; align-items: center; height: 824px; }
+.media { display: flex; flex-direction: row; gap: 32px; align-items: center; }
+.phone { height: 824px; border-radius: 40px; border: 6px solid #14213D; box-shadow: 0 20px 48px rgba(20,33,61,0.22); object-fit: cover; }
+.phone.sm { height: 700px; }
+.words { display: flex; flex-direction: column; gap: 28px; flex: 1; }
+.points { display: flex; flex-direction: column; gap: 20px; }
+.pt { display: flex; flex-direction: row; gap: 20px; align-items: flex-start; }
+.pt .dot { flex-shrink: 0; width: 14px; height: 14px; border-radius: 7px; background: var(--gold); margin-top: 16px; }
+.pt p { font-size: 30px; color: var(--soft); }
+.pt b { color: var(--ink); }
+.chips { display: flex; flex-direction: row; flex-wrap: wrap; gap: 14px; }
+.chip { font-size: 24px; font-weight: 800; padding: 8px 18px; border-radius: 22px; }
+.earn { background: #D5F0DF; color: #1F6B37; }
+.spend { background: #FBE1D3; color: #A8502B; }
+.tag { display: inline-block; font-size: 24px; font-weight: 800; padding: 6px 16px; border-radius: 10px; color: #0F1E36; align-self: flex-start; }
+.t-core { background: var(--core); color: #F4EEE2; }
+.t-meta { background: var(--meta); color: #F4EEE2; }
+.t-social { background: var(--social); }
+.t-pvp { background: var(--pvp); }
+.t-pve { background: var(--pve); }
+.t-event { background: var(--event); }
+.stepno { display: flex; flex-direction: row; gap: 16px; align-items: center; }
+.num { width: 56px; height: 56px; border-radius: 28px; background: var(--gold); color: var(--ink); font-family: 'Fredoka', Verdana, sans-serif; font-size: 32px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+
+.pin { width: 48px; height: 48px; border-radius: 24px; background: var(--gold); color: var(--ink); border: 4px solid #14213D; box-sizing: border-box; font-family: 'Fredoka', Verdana, sans-serif; font-size: 26px; font-weight: 700; line-height: 40px; text-align: center; box-shadow: 0 4px 10px rgba(20,33,61,0.3); }
+
+/* modes rows */
+.mrow { display: grid; grid-template-columns: 320px 300px 330px 270px 1fr; align-items: center; gap: 16px; padding: 10px 20px; border-radius: 16px; background: #FBF8F1; }
+.mhead { display: grid; grid-template-columns: 320px 300px 330px 270px 1fr; gap: 16px; padding: 0 20px; }
+.mhead p { font-size: 24px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; color: #6B5A4A; }
+.mname { font-family: 'Fredoka', Verdana, sans-serif; font-size: 32px; font-weight: 600; }
+.mcell { display: flex; flex-direction: row; gap: 12px; align-items: center; }
+.mcell .xi { width: 36px; height: 36px; color: #1F7F86; }
+.mcell p { font-size: 26px; color: #2D3748; }
+.rew { display: flex; flex-direction: row; gap: 10px; align-items: center; }
+.rew img { width: 60px; height: 60px; object-fit: contain; }
+.rew p { font-size: 24px; font-weight: 800; }
+
+/* mode feed loops */
+.loops { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 28px; }
+.lcard { position: relative; display: flex; flex-direction: row; gap: 24px; align-items: center; background: #FBF8F1; border-radius: 22px; padding: 12px 24px 12px 12px; }
+.ring { position: relative; width: 180px; height: 180px; display: flex; align-items: center; justify-content: center; }
+.ring svg { position: absolute; left: 0; top: 0; }
+.ring p { font-family: 'Fredoka', Verdana, sans-serif; font-size: 26px; font-weight: 600; line-height: 1.05; text-align: center; width: 120px; }
+.lsteps { display: flex; flex-direction: column; gap: 10px; flex: 1; }
+.lrow { display: flex; flex-direction: row; gap: 12px; align-items: center; }
+.lrow .lk { font-size: 24px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; color: #8A7660; width: 118px; }
+.lrow .lv { font-size: 26px; color: #2D3748; }
+.lrow img { width: 48px; height: 48px; object-fit: contain; }
+.uniq { position: absolute; right: 16px; top: 12px; font-size: 24px; font-weight: 800; padding: 4px 14px; border-radius: 14px; background: var(--gold); color: #14213D; }
+
+/* one-picture loop */
+.wheel { position: relative; width: 1664px; height: 700px; margin-top: 16px; }
+.fnode { position: absolute; width: 380px; box-sizing: border-box; background: #FFFCF6; border-radius: 22px; padding: 14px 20px; display: flex; flex-direction: column; gap: 6px; box-shadow: 0 8px 20px rgba(20,33,61,0.10); }
+.fnode .top { display: flex; flex-direction: row; align-items: center; gap: 6px; }
+.fnode .nm { font-family: 'Fredoka', Verdana, sans-serif; font-size: 30px; font-weight: 600; flex: 1; white-space: nowrap; }
+.fnode img { width: 38px; height: 38px; object-fit: contain; }
+.fnode .gr { font-size: 24px; color: #4A5568; }
+.hub { position: absolute; left: 562px; top: 225px; width: 540px; box-sizing: border-box; background: #14213D; border-radius: 28px; padding: 22px 28px; display: flex; flex-direction: column; gap: 14px; align-items: center; }
+.hub .ttl { font-size: 24px; font-weight: 800; letter-spacing: 3px; color: #F2B53A; }
+.hub .sys { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: 484px; }
+.hub .sys p { font-size: 26px; font-weight: 800; color: #14213D; background: #F4EEE2; border-radius: 14px; padding: 6px 12px; text-align: center; }
+.hub .out { font-size: 24px; font-weight: 700; color: #F4EEE2; }
+.ubadge { position: absolute; font-size: 24px; font-weight: 800; padding: 4px 14px; border-radius: 14px; background: var(--gold); color: #14213D; }
+
+/* mode -> progression system lanes */
+.track { position: relative; width: 1664px; height: 690px; margin-top: 20px; }
+.tlabel { position: absolute; font-size: 24px; font-weight: 800; letter-spacing: 2px; padding: 6px 20px; border-radius: 18px; background: #14213D; color: #F2B53A; }
+.lanes { position: absolute; left: 56px; top: 64px; width: 1552px; display: flex; flex-direction: column; gap: 12px; }
+.lane { display: grid; grid-template-columns: 260px 300px 400px 1fr; gap: 24px; align-items: center; background: #FBF8F1; border-radius: 20px; padding: 12px 20px; }
+.lmode { font-family: 'Fredoka', Verdana, sans-serif; font-size: 30px; font-weight: 600; color: #FBF8F1; border-radius: 16px; padding: 10px 16px; text-align: center; }
+.lflow { display: flex; flex-direction: row; gap: 8px; align-items: center; justify-content: center; }
+.lflow img { width: 52px; height: 52px; object-fit: contain; }
+.lsys { display: flex; flex-direction: row; gap: 14px; align-items: center; background: #FFFFFF; border: 3px solid #14213D; border-radius: 16px; padding: 8px 16px; }
+.lsys img { width: 52px; height: 52px; object-fit: contain; }
+.lsys p { font-family: 'Fredoka', Verdana, sans-serif; font-size: 30px; font-weight: 600; color: #14213D; }
+.lpow { font-size: 24px; color: #4A5568; line-height: 1.35; }
+.lpow b { color: #14213D; }
+
+/* system -> currency -> sources */
+.prog { display: flex; flex-direction: column; gap: 14px; margin-top: 32px; }
+.phead, .prow { display: grid; grid-template-columns: 420px 56px 500px 56px 1fr; gap: 16px; align-items: center; }
+.phead { padding: 0 24px; }
+.phead p { font-size: 24px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; color: #8A7660; }
+.prow { background: #FBF8F1; border-radius: 20px; padding: 14px 24px; min-height: 96px; box-sizing: border-box; }
+.psys { display: flex; flex-direction: row; gap: 16px; align-items: center; }
+.psys img { width: 64px; height: 64px; object-fit: contain; }
+.psys p { font-family: 'Fredoka', Verdana, sans-serif; font-size: 34px; font-weight: 600; color: #14213D; line-height: 1.1; }
+.parr { font-size: 40px; font-weight: 800; color: #B8925A; text-align: center; }
+.pcur { display: flex; flex-direction: row; flex-wrap: wrap; gap: 10px 18px; align-items: center; }
+.pcur div { display: flex; flex-direction: row; gap: 8px; align-items: center; }
+.pcur img { width: 44px; height: 44px; object-fit: contain; }
+.pcur p { font-size: 26px; font-weight: 700; color: #2D3748; }
+.psrc { display: flex; flex-direction: row; flex-wrap: wrap; gap: 10px; align-items: center; }
+.psrc p { font-size: 24px; font-weight: 800; padding: 6px 14px; border-radius: 14px; border: 3px solid; }
+.psrc .main { color: #FBF8F1; }
+.psrc .ter { border-style: dashed; border-width: 2px; font-weight: 700; opacity: 0.75; }
+.prow { min-height: 84px; padding: 10px 24px; }
+.plegend { display: flex; flex-direction: row; gap: 10px; align-items: center; }
+.plegend p { font-size: 24px; font-weight: 800; padding: 2px 12px; border-radius: 12px; border: 3px solid #14213D; color: #14213D; }
+.plegend .lm { background: #14213D; color: #FBF8F1; }
+.plegend .lt { border-style: dashed; border-width: 2px; opacity: 0.75; font-weight: 700; }
+
+/* mode thumbnails */
+.mgrid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 20px; margin-top: 32px; }
+.mcard { display: flex; flex-direction: column; gap: 12px; background: #FBF8F1; border-radius: 22px; padding: 12px 12px 18px; }
+.mcard .thumb { width: 240px; height: 410px; border-radius: 16px; object-fit: cover; border: 4px solid; box-sizing: border-box; }
+.mcard h3 { font-size: 32px; line-height: 1.05; }
+.mcard .meta { display: flex; flex-direction: row; gap: 8px; align-items: center; }
+.mcard .meta .xi { width: 28px; height: 28px; color: #1F7F86; flex-shrink: 0; }
+.mcard .meta p { font-size: 24px; color: #2D3748; line-height: 1.2; }
+.mcard .icons { display: flex; flex-direction: row; flex-wrap: wrap; gap: 4px; align-items: center; margin-top: 4px; }
+.mcard .icons img { width: 44px; height: 44px; object-fit: contain; }
+.mcard .icons p { font-size: 24px; font-weight: 800; }
+
+.mcard .srclabel { font-size: 24px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; color: #1F6B37; margin-top: 4px; }
+.mcard .spdlabel { font-size: 24px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; color: #A8502B; margin-top: 4px; }
+.mgrid.five { grid-template-columns: repeat(5, 1fr); }
+.mgrid.five .thumb { width: 292px; }
+
+/* strip of stills */
+.strip { display: flex; flex-direction: row; gap: 28px; justify-content: center; align-items: flex-start; }
+.still { display: flex; flex-direction: column; gap: 14px; align-items: center; }
+.still img { border-radius: 28px; border: 5px solid #14213D; box-shadow: 0 14px 34px rgba(20,33,61,0.2); object-fit: cover; }
+.still p { font-size: 24px; font-weight: 700; color: var(--soft); text-align: center; }
+.light .still p { color: #4A5568; }
+
+/* currency matrix */
+.econ .grid { display: grid; grid-template-columns: 350px repeat(11, 1fr); grid-template-rows: 34px 64px repeat(11, 46px); margin-top: 24px; width: 1664px; }
+.econ .spendbg { background: #F6E3D6; border-radius: 16px; }
+.econ .goldrow { background: #F7DFA0; border-radius: 10px; }
+.econ .band { background: #ECE4D3; border-radius: 10px; }
+.econ .grp { font-size: 24px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; text-align: center; align-self: center; }
+.econ .hd { font-size: 24px; font-weight: 800; line-height: 1.1; text-align: center; align-self: center; color: #14213D; }
+.econ .cur { grid-column: 1; display: flex; flex-direction: row; gap: 14px; align-items: center; padding-left: 12px; }
+.econ .cur img { width: 40px; height: 40px; object-fit: contain; }
+.econ .cur p { font-size: 24px; color: #14213D; }
+.econ .e, .econ .s, .econ .r, .legend .e, .legend .s, .legend .r { width: 36px; height: 36px; border-radius: 18px; font-size: 26px; font-weight: 800; line-height: 36px; text-align: center; justify-self: center; align-self: center; box-sizing: border-box; }
+.e { background: #2E8F4C; color: #F4EEE2; }
+.s { background: #D9682C; color: #F4EEE2; }
+.r { background: #F4EEE2; color: #2E8F4C; border: 3px solid #2E8F4C; line-height: 28px !important; }
+.econ .goldcur { background: #F7DFA0; border-radius: 10px; margin-right: 12px; }
+.econ .note { font-size: 24px; color: #6B5A4A; align-self: center; text-align: center; }
+.legend { display: flex; flex-direction: row; gap: 12px; align-items: center; margin-top: 16px; }
+
+/* flywheel specialty cards */
+.spec { background: var(--panel); border: 2px solid #E6DDCB; border-radius: 22px; padding: 24px; display: flex; flex-direction: column; gap: 10px; }
+.spec img { width: 64px; height: 64px; object-fit: contain; }
+.spec h3 { font-size: 30px; color: var(--ink); }
+.spec p { font-size: 24px; color: var(--soft); line-height: 1.35; }
+
+/* closing statement */
+section.statement { background: var(--gold); color: var(--ink); }
+.take { background: #FBEFCF; border-radius: 24px; padding: 36px; display: flex; flex-direction: column; gap: 14px; }
+.take h3 { color: #14213D; }
+.take p { font-size: 28px; color: #3A3426; }
+
+/* arrival motion */
+.rise { animation: rise 600ms cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(var(--i, 0) * 110ms); }
+@keyframes rise { from { opacity: 0; transform: translate(0, 24px); } to { opacity: 1; transform: translate(0, 0); } }
+
+
+html,body{margin:0;height:100%;background:#0f1726;overflow:hidden}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:0 0}
+#stage>section{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden;visibility:hidden;opacity:0;transition:opacity .35s}
+#stage>section.on{visibility:visible;opacity:1}
+.rise{animation:none !important}
+section.on .rise{animation:rise 600ms cubic-bezier(.2,.7,.2,1) both !important;animation-delay:calc(var(--i,0)*110ms) !important}
+.xi{display:inline-block}
+.xs{display:block}
+.xs-arrow-right{clip-path:polygon(0 30%,62% 30%,62% 0,100% 50%,62% 100%,62% 70%,0 70%)}
+.xs-arrow-left{clip-path:polygon(100% 30%,38% 30%,38% 0,0 50%,38% 100%,38% 70%,100% 70%)}
+#nav{position:fixed;right:16px;bottom:14px;display:flex;gap:8px;align-items:center;font:600 14px 'Nunito Sans',sans-serif;color:#cfd6e4;z-index:5;opacity:.35;transition:opacity .2s}
+#nav:hover{opacity:1}
+#nav button{background:#1e2a44;color:#fff;border:0;border-radius:8px;width:34px;height:30px;font-size:16px;cursor:pointer}
+</style></head><body>
+<div id="stage">
+<section id="cover" data-transition="fade">
+<div class="step">
+<div class="words">
+<p class="eyebrow rise" style="--i:0">Harbor Rush · Mega Storm</p>
+<h1 class="rise" style="--i:1">The Full Loop</h1>
+<p class="lede rise" style="--i:2">One session, start to finish: from the home screen, out across the storm chart, through every mode, and back home stronger.</p>
+<div class="chips rise" style="--i:3"><p class="chip t-core">6-step main loop</p><p class="chip t-pvp">6 game modes</p><p class="chip earn">11 currencies</p></div>
+</div>
+<img class="phone rise" style="--i:2; width:464px" src="media/da120173e5b9c1f76d9945edc93129e7.webp" alt="Home island switching from daytime Battle to the stormy night-time Mega Storm card">
+</div>
+</section>
+<section id="loop" data-transition="fade" data-flat style="display:block; padding:128px; background:#f6f0e4">
+  <p style="flex:0 0 auto; font-family:'Nunito Sans', Verdana, sans-serif; font-size:24px; font-weight:800; line-height:1.4; letter-spacing:3px; text-transform:uppercase; color:#1f7f86; opacity:1">The full loop wireframe</p>
+  <h2 style="flex:0 0 auto; margin:12px 0 0 0; font-family:Fredoka, Verdana, sans-serif; font-size:64px; font-weight:600; line-height:1.08; color:#14213d; opacity:1">Six steps out, and every mode hangs off them</h2>
+  <div style="display:flex; flex-direction:row; gap:56px; align-items:start; flex:0 0 auto; margin:44px 0 0 0">
+    <div style="width:420px; display:flex; flex-direction:column; gap:20px">
+      <div style="display:flex; flex-direction:row; gap:16px; align-items:center; flex:0 0 auto; opacity:1">
+        <div style="width:56px; height:56px; display:flex; flex-direction:row; align-items:center; justify-content:center; background:#f2b53a; border-radius:28px">
+          <p style="font-family:Fredoka, Verdana, sans-serif; font-size:32px; font-weight:700; line-height:1.4; color:#14213d">1</p>
+        </div>
+        <p style="min-width:min-content; font-family:'Nunito Sans', Verdana, sans-serif; font-size:30px; font-weight:800; line-height:1.4; color:#14213d">Home</p>
+      </div>
+      <div style="display:flex; flex-direction:row; gap:16px; align-items:center; flex:0 0 auto; opacity:1">
+        <div style="width:56px; height:56px; display:flex; flex-direction:row; align-items:center; justify-content:center; background:#f2b53a; border-radius:28px">
+          <p style="font-family:Fredoka, Verdana, sans-serif; font-size:32px; font-weight:700; line-height:1.4; color:#14213d">2</p>
+        </div>
+        <p style="min-width:min-content; font-family:'Nunito Sans', Verdana, sans-serif; font-size:30px; font-weight:800; line-height:1.4; color:#14213d">Mega Storm</p>
+      </div>
+      <div style="display:flex; flex-direction:row; gap:16px; align-items:center; flex:0 0 auto; opacity:1">
+        <div style="width:56px; height:56px; display:flex; flex-direction:row; align-items:center; justify-content:center; background:#f2b53a; border-radius:28px">
+          <p style="font-family:Fredoka, Verdana, sans-serif; font-size:32px; font-weight:700; line-height:1.4; color:#14213d">3</p>
+        </div>
+        <p style="min-width:min-content; font-family:'Nunito Sans', Verdana, sans-serif; font-size:30px; font-weight:800; line-height:1.4; color:#14213d">PVP Island hub</p>
+      </div>
+      <div style="display:flex; flex-direction:row; gap:16px; align-items:center; flex:0 0 auto; opacity:1">
+        <div style="width:56px; height:56px; display:flex; flex-direction:row; align-items:center; justify-content:center; background:#f2b53a; border-radius:28px">
+          <p style="font-family:Fredoka, Verdana, sans-serif; font-size:32px; font-weight:700; line-height:1.4; color:#14213d">4</p>
+        </div>
+        <p style="min-width:min-content; font-family:'Nunito Sans', Verdana, sans-serif; font-size:30px; font-weight:800; line-height:1.4; color:#14213d">Sailing the chart</p>
+      </div>
+      <div style="display:flex; flex-direction:row; gap:16px; align-items:center; flex:0 0 auto; opacity:1">
+        <div style="width:56px; height:56px; display:flex; flex-direction:row; align-items:center; justify-content:center; background:#f2b53a; border-radius:28px">
+          <p style="font-family:Fredoka, Verdana, sans-serif; font-size:32px; font-weight:700; line-height:1.4; color:#14213d">5</p>
+        </div>
+        <p style="min-width:min-content; font-family:'Nunito Sans', Verdana, sans-serif; font-size:30px; font-weight:800; line-height:1.4; color:#14213d">Territory map</p>
+      </div>
+      <div style="display:flex; flex-direction:row; gap:16px; align-items:center; flex:0 0 auto; opacity:1">
+        <div style="width:56px; height:56px; display:flex; flex-direction:row; align-items:center; justify-content:center; background:#f2b53a; border-radius:28px">
+          <p style="font-family:Fredoka, Verdana, sans-serif; font-size:32px; font-weight:700; line-height:1.4; color:#14213d">6</p>
+        </div>
+        <p style="min-width:min-content; font-family:'Nunito Sans', Verdana, sans-serif; font-size:30px; font-weight:800; line-height:1.4; color:#14213d">PVE boss raid</p>
+      </div>
+      <p style="flex:0 0 auto; font-family:'Nunito Sans', Verdana, sans-serif; font-size:24px; line-height:1.4; color:#4a5568; opacity:1">Side trips branch off almost every step.</p>
+      <p style="flex:0 0 auto; font-family:'Nunito Sans', Verdana, sans-serif; font-size:26px; font-weight:800; line-height:1.4; color:#14213d; opacity:1"><a href="https://www.figma.com/design/O4Tjp5XbTsdBD4wT7DkVip?node-id=75-2"><span style="color:#1f7f86">Open the full loop in Figma ↗</span></a></p>
+    </div>
+    <div style="position:relative; width:1188px; height:622px; display:block; opacity:1">
+      <img src="media/abf6453f2199648f0a66f525fd0c5cd1.jpg" alt="The full loop wireframe board with color-coded sections, numbered main loop and friendly and enemy territory zones" style="position:absolute; top:0; left:0; width:1188px; height:622px; background:#fbf8f1; border:2px solid #d8d0bf; border-radius:20px; object-fit:contain">
+      <p style="position:absolute; top:168px; left:354px; width:48px; height:48px; font-family:Fredoka, Verdana, sans-serif; font-size:26px; font-weight:700; line-height:1.54; text-align:center; color:#14213d; background:#f2b53a; border:4px solid #14213d; border-radius:24px; box-shadow:0 4px 10px #14213d4d">1</p>
+      <p style="position:absolute; top:200px; left:470px; width:48px; height:48px; font-family:Fredoka, Verdana, sans-serif; font-size:26px; font-weight:700; line-height:1.54; text-align:center; color:#14213d; background:#f2b53a; border:4px solid #14213d; border-radius:24px; box-shadow:0 4px 10px #14213d4d">2</p>
+      <p style="position:absolute; top:300px; left:582px; width:48px; height:48px; font-family:Fredoka, Verdana, sans-serif; font-size:26px; font-weight:700; line-height:1.54; text-align:center; color:#14213d; background:#f2b53a; border:4px solid #14213d; border-radius:24px; box-shadow:0 4px 10px #14213d4d">4</p>
+      <p style="position:absolute; top:300px; left:758px; width:48px; height:48px; font-family:Fredoka, Verdana, sans-serif; font-size:26px; font-weight:700; line-height:1.54; text-align:center; color:#14213d; background:#f2b53a; border:4px solid #14213d; border-radius:24px; box-shadow:0 4px 10px #14213d4d">5</p>
+      <p style="position:absolute; top:300px; left:886px; width:48px; height:48px; font-family:Fredoka, Verdana, sans-serif; font-size:26px; font-weight:700; line-height:1.54; text-align:center; color:#14213d; background:#f2b53a; border:4px solid #14213d; border-radius:24px; box-shadow:0 4px 10px #14213d4d">6</p>
+    </div>
+  </div>
+  <p style="position:absolute; top:566.88px; left:891.25px; width:48px; font-family:Fredoka, Verdana, sans-serif; font-size:26px; font-weight:700; line-height:1.54; text-align:center; color:#14213d; background:#f2b53a; border:4px solid #14213d; border-radius:24px; box-shadow:0 4px 10px #14213d4d">3</p>
+  </section>
+<section id="modes" class="light" data-transition="fade">
+<p class="eyebrow">Every game mode</p>
+<h2 style="margin-top:12px">Six modes, each in its own place</h2>
+<div class="mgrid">
+<div class="mcard rise" style="--i:0">
+<img class="thumb" style="border-color:#C23B31" src="media/ae89e900729c11fcd6c01addce00e6e1.jpg" alt="Live ship-deck battle between two players">
+<h3 style="color:#C23B31">Sync PvP</h3>
+<div class="meta"><svg class="xi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg><p>Home · lobbies</p></div>
+<div class="meta"><svg class="xi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9"/><path d="M16 3.1a4 4 0 0 1 0 7.8"/></svg><p>Live player</p></div>
+<p class="srclabel">Earn</p><div class="icons"><img src="media/a25ef46c3558b50c471e93311411a1ba.png" alt="Gold"><img src="media/277febc9ca73e4a7acb1ac3a26441450.png" alt="Rank trophies"><img src="media/a02402f3029748ec94b153f4879591e0.png" alt="Chests"><img src="media/1938ea8f218d8c5626eab8195aa91a39.png" alt="Cards"></div>
+</div>
+<div class="mcard rise" style="--i:1">
+<img class="thumb" style="border-color:#C23B31" src="media/a5e3eb9281f7e1d718a2a4334f8eacb1.webp" alt="Ship-to-ship raid against another player’s defended ship">
+<h3 style="color:#C23B31">Async PvP</h3>
+<div class="meta"><svg class="xi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><p>Enemy territory</p></div>
+<div class="meta"><svg class="xi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><p>Offline defenses</p></div>
+<p class="srclabel">Earn</p><div class="icons"><img src="media/a25ef46c3558b50c471e93311411a1ba.png" alt="Gold"><img src="media/39d8a8971c76b166d30898bb1cc627c8.png" alt="Ship planks"><img src="media/5d2785ebd5700ce68e90f6ff7d24c7f3.png" alt="Hull parts"></div>
+</div>
+<div class="mcard rise" style="--i:2">
+<img class="thumb" style="border-color:#23804A" src="media/2c955d2bc170a0f136f1940025fc0d1d.webp" alt="The Kraken rising on the sea chart">
+<h3 style="color:#23804A">Async PvE</h3>
+<div class="meta"><svg class="xi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><p>Boss spots</p></div>
+<div class="meta"><svg class="xi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg><p>Boss + allies</p></div>
+<p class="srclabel">Earn</p><div class="icons"><img src="media/a25ef46c3558b50c471e93311411a1ba.png" alt="Gold"><img src="media/934ee1718b30b47dfea22f7a792575f9.png" alt="Ship hammers"><img src="media/18cc73243307da6f5eb0f9a0ac05966a.png" alt="Skill points"></div>
+</div>
+<div class="mcard rise" style="--i:3">
+<img class="thumb" style="border-color:#23804A" src="media/a90655994d5c5d976850884d1632f2a9.webp" alt="Digging on Coral Cay: a marked X on the beach, 4 of 5 digs used and a DIG button">
+<h3 style="color:#23804A">Digging</h3>
+<div class="meta"><svg class="xi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><p>Friendly islands</p></div>
+<div class="meta"><svg class="xi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9"/><path d="M16 3.1a4 4 0 0 1 0 7.8"/></svg><p>Faction shares</p></div>
+<p class="srclabel">Earn</p><div class="icons"><img src="media/a25ef46c3558b50c471e93311411a1ba.png" alt="Gold"><img src="media/39d8a8971c76b166d30898bb1cc627c8.png" alt="Ship planks"><img src="media/5d2785ebd5700ce68e90f6ff7d24c7f3.png" alt="Hull parts"><img src="media/1938ea8f218d8c5626eab8195aa91a39.png" alt="Cards"><img src="media/a0cf3813976eb2b3f54ef296329d8afe.png" alt="Limited cosmetic shards (rare)"></div>
+</div>
+<div class="mcard rise" style="--i:4">
+<img class="thumb" style="border-color:#6B4FD8" src="media/095f049404e551c770b7d61675c4ec79.webp" alt="Ship cutaway with crew working in each room">
+<h3 style="color:#6B4FD8">Ship</h3>
+<div class="meta"><svg class="xi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9l-3.8 3.8z"/></svg><p>Your ship</p></div>
+<div class="meta"><svg class="xi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><p>Crew and rooms</p></div>
+<p class="srclabel">Earn</p><div class="icons"><p style="color:#8A7660; font-weight:700">None: upgrade hub</p></div>
+</div>
+<div class="mcard rise" style="--i:5">
+<img class="thumb" style="border-color:#1D7F72" src="media/43facd3a5db7309fc8708cd8ab2535e5.jpg" alt="Treasure Bay feed with a player-made game and a PLAY button">
+<h3 style="color:#1D7F72">Harbor Arcade</h3>
+<div class="meta"><svg class="xi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.1 8.3 22 9.3 17 14.1 18.2 21 12 17.8 5.8 21 7 14.1 2 9.3 8.9 8.3 12 2"/></svg><p>UGC island</p></div>
+<div class="meta"><svg class="xi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 3 20 12 6 21 6 3"/></svg><p>Player-made</p></div>
+<p class="srclabel">Earn</p><div class="icons"><img src="media/1938ea8f218d8c5626eab8195aa91a39.png" alt="Cards"><img src="media/934ee1718b30b47dfea22f7a792575f9.png" alt="Ship hammers"><img src="media/a844292f75d83130460428968c9af210.png" alt="Cosmetic shards"></div>
+</div>
+</div>
+</section>
+<section id="vectors" class="light" data-transition="fade">
+<p class="eyebrow">Progression vectors</p>
+<h2 style="margin-top:12px">Five ways to grow, and what each one costs</h2>
+<div class="mgrid five">
+<div class="mcard rise" style="--i:0">
+<img class="thumb" style="border-color:#6B4FD8" src="media/e2d8cabda8e7e2143777cc757b71dc98.png" alt="The Wayfarer in build mode: picking a new room for an empty slot, with plank, hull part and gold costs">
+<h3>Ship development</h3>
+<div class="meta"><svg class="xi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9l-3.8 3.8z"/></svg><p>Rooms, hulls, crew</p></div>
+<p class="spdlabel">Spends</p>
+<div class="icons"><img src="media/a25ef46c3558b50c471e93311411a1ba.png" alt="Gold"><img src="media/39d8a8971c76b166d30898bb1cc627c8.png" alt="Ship planks"><img src="media/5d2785ebd5700ce68e90f6ff7d24c7f3.png" alt="Hull parts"><img src="media/934ee1718b30b47dfea22f7a792575f9.png" alt="Ship hammers"></div>
+</div>
+<div class="mcard rise" style="--i:1">
+<img class="thumb" style="border-color:#C23B31" src="media/899e8683bc1f66104b553670d14d1eb4.jpg" alt="Lobby with ribbon nameplates showing each player’s rank badge">
+<h3>Rank status</h3>
+<div class="meta"><svg class="xi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg><p>Badges, nameplates</p></div>
+<p class="spdlabel">Spends</p>
+<div class="icons"><img src="media/277febc9ca73e4a7acb1ac3a26441450.png" alt="Rank trophies"><p style="font-size:24px; font-weight:700; color:#4A5568">soft reset monthly</p></div>
+</div>
+<div class="mcard rise" style="--i:2">
+<img class="thumb" style="border-color:#23804A" src="media/da2955fa377b0c96eca8ea583d158786.jpg" alt="Constellation-style skill tree reference">
+<h3>Skill tree</h3>
+<div class="meta"><svg class="xi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg><p>Permanent perks</p></div>
+<p class="spdlabel">Spends</p>
+<div class="icons"><img src="media/18cc73243307da6f5eb0f9a0ac05966a.png" alt="Skill points"><img src="media/a25ef46c3558b50c471e93311411a1ba.png" alt="Gold"></div>
+</div>
+<div class="mcard rise" style="--i:3">
+<img class="thumb" style="border-color:#1F7F86" src="media/ed587e73c072eb55b94b9d3f8047fbef.jpg" alt="Deck screen with hero and minion cards and upgrade progress">
+<h3>Card leveling</h3>
+<div class="meta"><svg class="xi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg><p>Stronger units</p></div>
+<p class="spdlabel">Spends</p>
+<div class="icons"><img src="media/1938ea8f218d8c5626eab8195aa91a39.png" alt="Cards"><img src="media/c7d5c40ead316b7545e14b60a05490ef.png" alt="Limited event cards"><img src="media/a25ef46c3558b50c471e93311411a1ba.png" alt="Gold"></div>
+</div>
+<div class="mcard rise" style="--i:4">
+<img class="thumb" style="border-color:#B85F0E" src="media/f4cc63b41def0bfcd2286afc977e5315.jpg" alt="Plaza lobby with players showing off avatars and cosmetics">
+<h3>Cosmetic unlocking</h3>
+<div class="meta"><svg class="xi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.1 8.3 22 9.3 17 14.1 18.2 21 12 17.8 5.8 21 7 14.1 2 9.3 8.9 8.3 12 2"/></svg><p>Style only, no power</p></div>
+<p class="spdlabel">Spends</p>
+<div class="icons"><img src="media/a844292f75d83130460428968c9af210.png" alt="Cosmetic shards"><img src="media/a0cf3813976eb2b3f54ef296329d8afe.png" alt="Limited cosmetic shards"></div>
+</div>
+</div>
+</section>
+<section id="feeds" class="light" data-transition="fade">
+<p class="eyebrow">How each mode feeds the loop</p>
+<h2 style="margin-top:8px">Every mode builds the same growth core</h2>
+<div class="wheel">
+<svg style="position:absolute; left:0; top:0" width="1664" height="700" viewBox="0 0 1664 700" aria-label="A ring of six game modes circling clockwise, each sending its currencies inward to a shared growth core">
+<defs>
+<marker id="ar1" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z" fill="#C23B31"/></marker>
+<marker id="ar2" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z" fill="#23804A"/></marker>
+<marker id="ar3" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z" fill="#6B4FD8"/></marker>
+<marker id="ar4" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1D7F72"/></marker>
+</defs>
+<ellipse cx="832" cy="350" rx="600" ry="272" fill="none" stroke="#DCC79B" stroke-width="12"/>
+<g fill="#B8925A">
+<path d="M-16 -15 L18 0 L-16 15 Z" transform="translate(1132 114) rotate(14.7)"/>
+<path d="M-16 -15 L18 0 L-16 15 Z" transform="translate(1432 350) rotate(90)"/>
+<path d="M-16 -15 L18 0 L-16 15 Z" transform="translate(1132 586) rotate(165.3)"/>
+<path d="M-16 -15 L18 0 L-16 15 Z" transform="translate(532 586) rotate(-165.3)"/>
+<path d="M-16 -15 L18 0 L-16 15 Z" transform="translate(232 350) rotate(-90)"/>
+<path d="M-16 -15 L18 0 L-16 15 Z" transform="translate(627 94) rotate(-9.4)"/>
+</g>
+<g fill="none" stroke-width="6" stroke-dasharray="14 10" stroke-linecap="round">
+<path d="M832 140 L832 214" stroke="#C23B31" marker-end="url(#ar1)"/>
+<path d="M1156 228 L1112 278" stroke="#C23B31" marker-end="url(#ar1)"/>
+<path d="M1156 472 L1112 422" stroke="#23804A" marker-end="url(#ar2)"/>
+<path d="M832 562 L832 488" stroke="#23804A" marker-end="url(#ar2)"/>
+<path d="M508 472 L552 422" stroke="#6B4FD8" marker-end="url(#ar3)"/>
+<path d="M508 228 L552 278" stroke="#1D7F72" marker-end="url(#ar4)"/>
+</g>
+</svg>
+<div class="fnode" style="left:642px; top:24px; border:3px solid #C23B31"><div class="top"><p class="nm" style="color:#C23B31">Sync PvP</p><img src="media/a25ef46c3558b50c471e93311411a1ba.png" alt="Gold"><img src="media/277febc9ca73e4a7acb1ac3a26441450.png" alt="Rank trophies"><img src="media/a02402f3029748ec94b153f4879591e0.png" alt="Chests"><img src="media/1938ea8f218d8c5626eab8195aa91a39.png" alt="Cards"></div><p class="gr">→ deck power and rank</p></div>
+<div class="fnode" style="left:1162px; top:160px; border:3px solid #C23B31"><div class="top"><p class="nm" style="color:#C23B31">Async PvP</p><img src="media/a25ef46c3558b50c471e93311411a1ba.png" alt="Gold"><img src="media/39d8a8971c76b166d30898bb1cc627c8.png" alt="Ship planks"><img src="media/5d2785ebd5700ce68e90f6ff7d24c7f3.png" alt="Hull parts"></div><p class="gr">→ ship hull and skill tree</p></div>
+<div class="fnode" style="left:1162px; top:432px; border:3px solid #23804A"><div class="top"><p class="nm" style="color:#23804A">Async PvE</p><img src="media/a25ef46c3558b50c471e93311411a1ba.png" alt="Gold"><img src="media/934ee1718b30b47dfea22f7a792575f9.png" alt="Ship hammers"><img src="media/18cc73243307da6f5eb0f9a0ac05966a.png" alt="Skill points"></div><p class="gr">→ room upgrades and perks</p></div>
+<div class="fnode" style="left:642px; top:568px; border:3px solid #23804A"><div class="top"><p class="nm" style="color:#23804A">Digging</p><img src="media/a25ef46c3558b50c471e93311411a1ba.png" alt="Gold"><img src="media/39d8a8971c76b166d30898bb1cc627c8.png" alt="Ship planks"><img src="media/1938ea8f218d8c5626eab8195aa91a39.png" alt="Cards"><img src="media/a0cf3813976eb2b3f54ef296329d8afe.png" alt="Limited cosmetic shards (rare)"></div><p class="gr">→ ship, deck and faction</p></div>
+<div class="fnode" style="left:122px; top:432px; border:3px solid #6B4FD8"><div class="top"><p class="nm" style="color:#6B4FD8">Ship</p><img src="media/a25ef46c3558b50c471e93311411a1ba.png" alt="Gold (spent)"><img src="media/39d8a8971c76b166d30898bb1cc627c8.png" alt="Ship planks (spent)"><img src="media/5d2785ebd5700ce68e90f6ff7d24c7f3.png" alt="Hull parts (spent)"><img src="media/934ee1718b30b47dfea22f7a792575f9.png" alt="Ship hammers (spent)"></div><p class="gr">spends → speed + defense</p></div>
+<div class="fnode" style="left:122px; top:160px; border:3px solid #1D7F72"><div class="top"><p class="nm" style="color:#1D7F72">Harbor Arcade</p><img src="media/1938ea8f218d8c5626eab8195aa91a39.png" alt="Cards"><img src="media/934ee1718b30b47dfea22f7a792575f9.png" alt="Ship hammers"><img src="media/a844292f75d83130460428968c9af210.png" alt="Cosmetic shards"></div><p class="gr">→ deck, ship and cosmetics</p></div>
+<p class="ubadge" style="left:122px;top:112px;transform:translate(-28px, 0)">⚖ No power used · ★ only cosmetics</p>
+<div class="hub">
+<p class="ttl">GROWTH CORE</p>
+<div class="sys"><p>Deck and cards</p><p>Ship</p><p>Skill tree</p><p>Rank and style</p></div>
+<p class="out">↻ Power in every mode but the Arcade</p>
+</div>
+</div>
+</section>
+<section id="growth" class="light" data-transition="fade">
+<p class="eyebrow">Six progression systems</p>
+<h2 style="margin-top:8px">What you grow, what it takes, where to earn it</h2>
+<div class="prog" style="gap:12px; margin-top:24px">
+<div class="phead"><p>Progression system</p><p></p><p>Improve it with</p><p></p><div class="plegend"><p class="lm">Main</p><p>Secondary</p><p class="lt">Tertiary</p></div></div>
+<div class="prow">
+<div class="psys"><img src="media/1938ea8f218d8c5626eab8195aa91a39.png" alt=""><p>Deck power</p></div>
+<p class="parr">→</p>
+<div class="pcur"><div><img src="media/1938ea8f218d8c5626eab8195aa91a39.png" alt=""><p>Cards</p></div><div><img src="media/a25ef46c3558b50c471e93311411a1ba.png" alt=""><p>Gold</p></div></div>
+<p class="parr">←</p>
+<div class="psrc"><p class="main" style="background:#14213D; border-color:#14213D">Sync PvP</p><p style="border-color:#14213D; color:#14213D">Island shop</p><p class="ter" style="border-color:#14213D; color:#14213D">Digging</p><p class="ter" style="border-color:#14213D; color:#14213D">Arcade</p><p class="ter" style="border-color:#14213D; color:#14213D">Monthly</p></div>
+</div>
+<div class="prow">
+<div class="psys"><img src="media/5d2785ebd5700ce68e90f6ff7d24c7f3.png" alt=""><p>Ship upgrades + expansion</p></div>
+<p class="parr">→</p>
+<div class="pcur"><div><img src="media/39d8a8971c76b166d30898bb1cc627c8.png" alt=""><p>Planks</p></div><div><img src="media/5d2785ebd5700ce68e90f6ff7d24c7f3.png" alt=""><p>Hull parts</p></div><div><img src="media/934ee1718b30b47dfea22f7a792575f9.png" alt=""><p>Hammers</p></div><div><img src="media/a25ef46c3558b50c471e93311411a1ba.png" alt=""><p>Gold</p></div></div>
+<p class="parr">←</p>
+<div class="psrc"><p class="main" style="background:#14213D; border-color:#14213D">Digging</p><p style="border-color:#14213D; color:#14213D">Async PvE</p><p style="border-color:#14213D; color:#14213D">Async PvP</p><p class="ter" style="border-color:#14213D; color:#14213D">Island shop</p><p class="ter" style="border-color:#14213D; color:#14213D">Arcade</p></div>
+</div>
+<div class="prow">
+<div class="psys"><img src="media/18cc73243307da6f5eb0f9a0ac05966a.png" alt=""><p>Skill tree</p></div>
+<p class="parr">→</p>
+<div class="pcur"><div><img src="media/18cc73243307da6f5eb0f9a0ac05966a.png" alt=""><p>Skill points</p></div><div><img src="media/a25ef46c3558b50c471e93311411a1ba.png" alt=""><p>Gold</p></div></div>
+<p class="parr">←</p>
+<div class="psrc"><p class="main" style="background:#14213D; border-color:#14213D">Async PvE</p><p style="border-color:#14213D; color:#14213D">Monthly</p><p class="ter" style="border-color:#14213D; color:#14213D">Island shop</p></div>
+</div>
+<div class="prow">
+<div class="psys"><img src="media/277febc9ca73e4a7acb1ac3a26441450.png" alt=""><p>Rank status</p></div>
+<p class="parr">→</p>
+<div class="pcur"><div><img src="media/277febc9ca73e4a7acb1ac3a26441450.png" alt=""><p>Rank trophies</p></div></div>
+<p class="parr">←</p>
+<div class="psrc"><p class="main" style="background:#14213D; border-color:#14213D">Sync PvP</p></div>
+</div>
+<div class="prow">
+<div class="psys"><img src="media/a844292f75d83130460428968c9af210.png" alt=""><p>Cosmetic growth</p></div>
+<p class="parr">→</p>
+<div class="pcur"><div><img src="media/a844292f75d83130460428968c9af210.png" alt=""><p>Cosmetic shards</p></div></div>
+<p class="parr">←</p>
+<div class="psrc"><p class="main" style="background:#14213D; border-color:#14213D">Harbor Arcade</p><p class="ter" style="border-color:#14213D; color:#14213D">Digging</p></div>
+</div>
+<div class="prow">
+<div class="psys"><img src="media/c7d5c40ead316b7545e14b60a05490ef.png" alt=""><p>Limited-time rewards</p></div>
+<p class="parr">→</p>
+<div class="pcur"><div><img src="media/c7d5c40ead316b7545e14b60a05490ef.png" alt=""><p>Event cards</p></div><div><img src="media/a0cf3813976eb2b3f54ef296329d8afe.png" alt=""><p>Limited shards</p></div></div>
+<p class="parr">←</p>
+<div class="psrc"><p class="main" style="background:#14213D; border-color:#14213D">Monthly Mega Storm</p><p class="ter" style="border-color:#14213D; color:#14213D">Island shop</p></div>
+</div>
+</div>
+</section>
+<section id="economy" class="light econ" data-transition="fade">
+<p class="eyebrow">Currency sources and sinks</p>
+<h2 style="margin-top:8px">Where every currency comes from and goes</h2>
+<div class="grid">
+<div class="spendbg" style="grid-row:1 / 14;grid-column:9 / 13;min-height:678px;box-sizing:border-box"></div>
+<p class="grp" style="grid-row:1; grid-column:2 / 9; color:#1F6B37">▲ Earned in</p>
+<p class="grp" style="grid-row:1; grid-column:9 / 13; color:#A8502B">▼ Spent on</p>
+<p class="hd" style="grid-row:2; grid-column:2">Sync<br>PvP</p>
+<p class="hd" style="grid-row:2; grid-column:3">Async<br>PvP</p>
+<p class="hd" style="grid-row:2; grid-column:4">Async<br>PvE</p>
+<p class="hd" style="grid-row:2; grid-column:5">Dig</p>
+<p class="hd" style="grid-row:2; grid-column:6">Arcade</p>
+<p class="hd" style="grid-row:2; grid-column:7">Island<br>shop</p>
+<p class="hd" style="grid-row:2; grid-column:8">Monthly</p>
+<p class="hd" style="grid-row:2; grid-column:9">Ship</p>
+<p class="hd" style="grid-row:2; grid-column:10">Skill<br>tree</p>
+<p class="hd" style="grid-row:2; grid-column:11">Merchant<br>& Shop</p>
+<p class="hd" style="grid-row:2; grid-column:12">Deck &<br>style</p>
+<div class="cur goldcur" style="grid-row:3"><img src="media/a25ef46c3558b50c471e93311411a1ba.png" alt=""><p><b>Gold</b></p></div>
+<div class="cur" style="grid-row:4"><img src="media/39d8a8971c76b166d30898bb1cc627c8.png" alt=""><p>Ship planks</p></div>
+<div class="cur" style="grid-row:5"><img src="media/5d2785ebd5700ce68e90f6ff7d24c7f3.png" alt=""><p>Hull parts</p></div>
+<div class="cur" style="grid-row:6"><img src="media/934ee1718b30b47dfea22f7a792575f9.png" alt=""><p>Ship hammers</p></div>
+<div class="cur" style="grid-row:7"><img src="media/1938ea8f218d8c5626eab8195aa91a39.png" alt=""><p>Cards</p></div>
+<div class="cur" style="grid-row:8"><img src="media/c7d5c40ead316b7545e14b60a05490ef.png" alt=""><p>Limited event cards</p></div>
+<div class="cur" style="grid-row:9"><img src="media/a844292f75d83130460428968c9af210.png" alt=""><p>Cosmetic shards</p></div>
+<div class="cur" style="grid-row:10"><img src="media/a0cf3813976eb2b3f54ef296329d8afe.png" alt=""><p>Limited cosmetic shards</p></div>
+<div class="cur" style="grid-row:11"><img src="media/18cc73243307da6f5eb0f9a0ac05966a.png" alt=""><p>Skill points</p></div>
+<div class="cur" style="grid-row:12"><img src="media/277febc9ca73e4a7acb1ac3a26441450.png" alt=""><p>Rank trophies</p></div>
+<div class="cur" style="grid-row:13"><img src="media/a02402f3029748ec94b153f4879591e0.png" alt=""><p>Chests</p></div>
+<p class="e" style="grid-row:3; grid-column:2">+</p><p class="e" style="grid-row:3; grid-column:3">+</p><p class="e" style="grid-row:3; grid-column:4">+</p><p class="e" style="grid-row:3; grid-column:5">+</p>
+<p class="s" style="grid-row:3; grid-column:9">−</p><p class="s" style="grid-row:3; grid-column:10">−</p><p class="s" style="grid-row:3; grid-column:11">−</p><p class="s" style="grid-row:3; grid-column:12">−</p>
+<p class="e" style="grid-row:4; grid-column:3">+</p><p class="e" style="grid-row:4; grid-column:5">+</p><p class="e" style="grid-row:4; grid-column:7">+</p><p class="s" style="grid-row:4; grid-column:9">−</p><p class="s" style="grid-row:4; grid-column:10">−</p>
+<p class="e" style="grid-row:5; grid-column:3">+</p><p class="e" style="grid-row:5; grid-column:5">+</p><p class="e" style="grid-row:5; grid-column:7">+</p><p class="s" style="grid-row:5; grid-column:9">−</p><p class="s" style="grid-row:5; grid-column:10">−</p>
+<p class="e" style="grid-row:6; grid-column:4">+</p><p class="r" style="grid-row:6; grid-column:5">+</p><p class="e" style="grid-row:6; grid-column:6">+</p><p class="e" style="grid-row:6; grid-column:7">+</p><p class="s" style="grid-row:6; grid-column:9">−</p>
+<p class="e" style="grid-row:7; grid-column:2">+</p><p class="e" style="grid-row:7; grid-column:5">+</p><p class="e" style="grid-row:7; grid-column:6">+</p><p class="e" style="grid-row:7; grid-column:7">+</p><p class="s" style="grid-row:7; grid-column:12">−</p>
+<p class="r" style="grid-row:8; grid-column:5">+</p><p class="e" style="grid-row:8; grid-column:7">+</p><p class="e" style="grid-row:8; grid-column:8">+</p><p class="s" style="grid-row:8; grid-column:12">−</p>
+<p class="e" style="grid-row:9; grid-column:6">+</p><p class="s" style="grid-row:9; grid-column:12">−</p>
+<p class="r" style="grid-row:10; grid-column:5">+</p><p class="e" style="grid-row:10; grid-column:7">+</p><p class="e" style="grid-row:10; grid-column:8">+</p><p class="s" style="grid-row:10; grid-column:12">−</p>
+<p class="e" style="grid-row:11; grid-column:4">+</p><p class="e" style="grid-row:11; grid-column:7">+</p><p class="e" style="grid-row:11; grid-column:8">+</p><p class="s" style="grid-row:11; grid-column:10">−</p>
+<p class="e" style="grid-row:12; grid-column:2">+</p><p class="note" style="grid-row:12; grid-column:9 / 13">Rank and status; soft reset monthly</p>
+<p class="e" style="grid-row:13; grid-column:2">+</p><p class="note" style="grid-row:13; grid-column:9 / 13">Opened for a mix of the above</p>
+</div>
+<div class="legend"><p class="e">+</p><p class="small">Earned</p><p class="r">+</p><p class="small">0.5% rare drop</p><p class="s">−</p><p class="small">Spent</p><p class="small" style="margin-left:24px">From the full loop wireframe’s Earn and Spend tags.</p></div>
+</section>
+<section id="home" data-transition="fade">
+<div class="step" style="gap:48px">
+<div class="media" style="gap:8px; margin-left:-80px">
+<div class="still rise" style="--i:0"><img style="width:286px; height:508px" src="media/4abef0e9b8fe670d3fec05cae0289c3d.jpg" alt="Home island screen with the Battle button"><p>Home · tap Battle</p></div>
+<div class="xs xs-arrow-right rise" style="--i:1; width:40px; height:26px; background:#F2B53A"></div>
+<div class="still rise" style="--i:2"><img style="width:286px; height:508px" src="media/f4cc63b41def0bfcd2286afc977e5315.jpg" alt="PVP Lobby plaza in 3D with players chatting, a Finding match timer and a Leave button"><p>Lobby · queued</p></div>
+<div class="xs xs-arrow-left rise" style="--i:3; width:40px; height:26px; background:#F2B53A"></div>
+<div class="still rise" style="--i:4"><img style="width:234px; height:508px" src="media/72df14040091407eefc13cd26c81004a.jpg" alt="PVP Island hub on the Mega Storm sea chart, with Landfall to enter the lobby"><p>PVP Island · landfall</p></div>
+</div>
+<div class="words" style="gap:22px">
+<div class="stepno rise" style="--i:5"><p class="num">1</p><p class="eyebrow">Step 1 of 6 · Home</p></div>
+<h2 class="rise" style="--i:6; font-size:56px">Battle opens<br>a live lobby</h2>
+<div class="points" style="gap:14px">
+<div class="pt rise" style="--i:7"><div class="dot"></div><p style="font-size:26px"><b>Auto-queued:</b> Battle lands you in the 3D PVP Lobby, match already searching.</p></div>
+<div class="pt rise" style="--i:8"><div class="dot"></div><p style="font-size:26px"><b>Explore and chat</b> while matchmaking finishes.</p></div>
+<div class="pt rise" style="--i:9"><div class="dot"></div><p style="font-size:26px"><b>Leave</b> cancels the queue at any time.</p></div>
+<div class="pt rise" style="--i:10"><div class="dot"></div><p style="font-size:26px"><b>From Mega Storm,</b> land on PVP Island for the same lobby and queue.</p></div>
+</div>
+<div class="chips rise" style="--i:11"><p class="tag t-core">Core loop</p><p class="tag t-social">PVP Lobby</p></div>
+</div>
+</div>
+</section>
+<section id="megastorm" data-transition="fade">
+<div class="step">
+<img class="phone rise" style="--i:0; width:464px" src="media/da120173e5b9c1f76d9945edc93129e7.webp" alt="Home screen switching from daytime Battle to the night-time Mega Storm card with a PLAY button">
+<div class="words">
+<div class="stepno rise" style="--i:1"><p class="num">2</p><p class="eyebrow">Step 2 of 6 · Mega Storm</p></div>
+<h2 class="rise" style="--i:2">Same island, storm weather, new mode</h2>
+<div class="points">
+<div class="pt rise" style="--i:3"><div class="dot"></div><p><b>One swipe</b> turns the home island to night and storm, so players can tell the mode has changed.</p></div>
+<div class="pt rise" style="--i:4"><div class="dot"></div><p><b>PLAY</b> replaces Battle and opens the Mega Storm sea chart.</p></div>
+<div class="pt rise" style="--i:5"><div class="dot"></div><p><b>Replaces Territory</b> as the big progression mode: sail, discover, claim and bring loot home.</p></div>
+</div>
+<div class="chips rise" style="--i:6"><p class="tag t-core">Core loop</p></div>
+</div>
+</div>
+</section>
+<section id="pvpisland" data-transition="fade">
+<div class="step">
+<img class="phone rise" style="--i:0; width:380px" src="media/ac80cee7252bd2a5e75082b58a1e087c.webp" alt="Camera zooming from the full sea chart down to the PVP Island hub">
+<div class="words">
+<div class="stepno rise" style="--i:1"><p class="num">3</p><p class="eyebrow">Step 3 of 6 · PVP Island</p></div>
+<h2 class="rise" style="--i:2">The hub you always sail back to</h2>
+<div class="points">
+<div class="pt rise" style="--i:3"><div class="dot"></div><p><b>Zoom in</b> from the whole chart to the hub island: this is where every voyage starts and ends.</p></div>
+<div class="pt rise" style="--i:4"><div class="dot"></div><p><b>Landfall</b> opens the PVP Lobby, where players hang out and queue for live matches.</p></div>
+<div class="pt rise" style="--i:5"><div class="dot"></div><p><b>Your ship</b> is docked here too: crew, rooms and upgrades between voyages.</p></div>
+</div>
+<div class="chips rise" style="--i:6"><p class="tag t-core">Core loop</p><p class="tag t-social">Lobby</p><p class="tag t-meta">Ship</p></div>
+</div>
+</div>
+</section>
+<section id="sailing" data-transition="fade">
+<div class="step">
+<div class="media">
+<img class="phone rise" style="--i:0; width:380px" src="media/9ace3983c92438a3d39a6e676a8c60f9.webp" alt="Ship sailing across the fogged chart, clearing clouds along its route">
+<img class="phone rise" style="--i:1; width:380px" src="media/61f4a131a499e74c7f16ade3de076534.webp" alt="Sailing past discovered islands with their name labels">
+</div>
+<div class="words">
+<div class="stepno rise" style="--i:2"><p class="num">4</p><p class="eyebrow">Step 4 of 6 · Sailing</p></div>
+<h2 class="rise" style="--i:3">Clear the fog, find the islands</h2>
+<div class="points">
+<div class="pt rise" style="--i:4"><div class="dot"></div><p><b>Fog of war</b> clears along your route; islands you’ve seen stay visible.</p></div>
+<div class="pt rise" style="--i:5"><div class="dot"></div><p><b>Discoveries</b> add to the 50-island count and unlock new regions.</p></div>
+<div class="pt rise" style="--i:6"><div class="dot"></div><p><b>Voyage time</b> is the pacing lever: ship upgrades sail faster.</p></div>
+</div>
+</div>
+</div>
+</section>
+<section id="territory" data-transition="fade">
+<div class="step">
+<img class="phone rise" style="--i:0; width:380px" src="media/50278395cef4a1ab22968ad780db3408.webp" alt="Volcano region on the chart with embers drifting over Embercoil Caldera">
+<div class="words">
+<div class="stepno rise" style="--i:1"><p class="num">5</p><p class="eyebrow">Step 5 of 6 · Territory map</p></div>
+<h2 class="rise" style="--i:2">Every island is friendly or enemy</h2>
+<div style="display:flex; flex-direction:row; gap:28px">
+<div class="rise" style="--i:3; flex:1; background:#DDF1E4; border-radius:24px; padding:32px; display:flex; flex-direction:column; gap:14px">
+<p class="tag t-pve">Friendly territory</p>
+<p style="font-size:28px; color:#1F5134">Land, explore and dig on your faction’s islands. Shop the shared merchant.</p>
+</div>
+<div class="rise" style="--i:4; flex:1; background:#F8DEDA; border-radius:24px; padding:32px; display:flex; flex-direction:column; gap:14px">
+<p class="tag t-pvp">Enemy territory</p>
+<p style="font-size:28px; color:#7A2620">Raid another player’s island or ship, or take on a sea boss at a raid spot.</p>
+</div>
+</div>
+<p class="small rise" style="--i:5">Regions have their own weather: volcano embers, northern aurora, whirlpools, the Kraken’s maelstrom.</p>
+</div>
+</div>
+</section>
+<section id="island" data-transition="fade">
+<div class="step">
+<div class="media">
+<img class="phone rise" style="--i:0; width:464px" src="media/ae15654dc03fb86699d172f963b002b8.webp" alt="Walking down the Harbor Town Street boardwalk on a friendly island">
+<img class="phone sm rise" style="--i:1; width:394px" src="media/8b4688538c6880d5ab1e8f1adb7a421e.jpg" alt="Shared merchant popup selling limited stock to every player with a daily refresh timer">
+</div>
+<div class="words">
+<p class="tag t-pve rise" style="--i:2">Friendly territory · Island exploration</p>
+<h2 class="rise" style="--i:3">Land and walk the island</h2>
+<div class="points">
+<div class="pt rise" style="--i:4"><div class="dot"></div><p><b>Walk</b> a 3D street to harvest resources and meet NPCs.</p></div>
+<div class="pt rise" style="--i:5"><div class="dot"></div><p><b>Shared merchant:</b> stock is shared by every player, first come first served, refreshed daily.</p></div>
+</div>
+<div class="chips rise" style="--i:6"><p class="chip spend">▼ Gold</p><p class="chip earn">▲ Planks · Hull · Hammers</p><p class="chip earn">▲ Cards · Skill points</p></div>
+</div>
+</div>
+</section>
+<section id="digging" data-transition="fade">
+<p class="tag t-pve rise" style="--i:0">Friendly territory · Faction minigame</p>
+<h2 class="rise" style="--i:1; margin-top:16px">Digging for Treasure: one big find, shared with the faction</h2>
+<div class="strip" style="margin-top:40px">
+<div class="still rise" style="--i:2"><img style="width:328px; height:583px" src="media/c1cf26a3a5d9607e456a207f905dff65.jpg" alt="Digging a marked spot on the beach, 5 digs a day"><p>1 · Dig a spot</p></div>
+<div class="still rise" style="--i:3"><img style="width:328px; height:583px" src="media/afcf902ccf7d798643198d472955f6c6.jpg" alt="Treasure chest found popup with a share to faction chat button"><p>2 · Big find</p></div>
+<div class="still rise" style="--i:4"><img style="width:328px; height:583px" src="media/fdf153ba208b5ede5c2451460a8fa310.jpg" alt="Faction chat alert that a teammate found a treasure chest"><p>3 · Faction alert</p></div>
+<div class="still rise" style="--i:5"><img style="width:328px; height:583px" src="media/1e6567d05b2851f443320ab5a3ef9f57.jpg" alt="Faction members claiming a share, up to 999 claims within 24 hours, with the possible rewards list"><p>4 · Everyone claims</p></div>
+</div>
+</section>
+<section id="asyncpvp" data-transition="fade">
+<div class="step">
+<div class="media">
+<img class="phone rise" style="--i:0; width:380px" src="media/a5e3eb9281f7e1d718a2a4334f8eacb1.webp" alt="Ship-to-ship battle with hull counters flipping on each hit">
+<img class="phone sm rise" style="--i:1; width:355px" src="media/9bff303d7389fe38601483e696ebab05.jpg" alt="Island raid: deploying units against an enemy player’s defended island">
+</div>
+<div class="words">
+<p class="tag t-pvp rise" style="--i:2">Enemy territory · Async PvP</p>
+<h2 class="rise" style="--i:3">Raid players who aren’t online</h2>
+<div class="points">
+<div class="pt rise" style="--i:4"><div class="dot"></div><p><b>Ship battle:</b> exchange volleys, hull numbers flip with each hit, the loser sinks.</p></div>
+<div class="pt rise" style="--i:5"><div class="dot"></div><p><b>Island raid:</b> land troops and break another player’s defenses.</p></div>
+<div class="pt rise" style="--i:6"><div class="dot"></div><p><b>No waiting</b> for an opponent: their island or ship defends itself.</p></div>
+</div>
+<div class="chips rise" style="--i:7"><p class="chip earn">▲ Gold</p><p class="chip earn">▲ Ship planks</p><p class="chip earn">▲ Hull parts</p></div>
+</div>
+</div>
+</section>
+<section id="bossraid" data-transition="fade">
+<div class="step">
+<div class="media">
+<img class="phone rise" style="--i:0; width:380px" src="media/2c955d2bc170a0f136f1940025fc0d1d.webp" alt="The Kraken rising in its maelstrom on the sea chart">
+<img class="phone sm rise" style="--i:1; width:331px" src="media/64afada15724198465b9fb5d11a396a7.jpg" alt="Kraken boss battle mockup with boss health bar, allied ships firing and a tentacle slam warning">
+</div>
+<div class="words">
+<div class="stepno rise" style="--i:2"><p class="num">6</p><p class="eyebrow">Step 6 of 6 · PVE boss raid</p></div>
+<h2 class="rise" style="--i:3">Team up against a sea boss</h2>
+<div class="points">
+<div class="pt rise" style="--i:4"><div class="dot"></div><p><b>Async PvE:</b> fight the Kraken on your own schedule, alongside allied ships.</p></div>
+<div class="pt rise" style="--i:5"><div class="dot"></div><p><b>Shared boss health</b> and an enrage timer make every player’s hits count.</p></div>
+<div class="pt rise" style="--i:6"><div class="dot"></div><p><b>Then the skill tree:</b> raid rewards feed long-term perks.</p></div>
+</div>
+<div class="chips rise" style="--i:7"><p class="chip earn">▲ Gold</p><p class="chip earn">▲ Ship hammers</p><p class="chip earn">▲ Skill points</p></div>
+</div>
+</div>
+</section>
+<section id="ship" data-transition="fade">
+<div class="step">
+<div class="media">
+<img class="phone rise" style="--i:0; width:380px" src="media/095f049404e551c770b7d61675c4ec79.webp" alt="Cutaway of The Wayfarer with crew working in each room, calm seas">
+<img class="phone rise" style="--i:1; width:380px" src="media/d7b728941c2bd1bd94f2e7fd8daf9b53.webp" alt="The same ship cutaway in rain and rough seas">
+</div>
+<div class="words">
+<p class="tag t-meta rise" style="--i:2">Side mode · Ship gameplay</p>
+<h2 class="rise" style="--i:3">Your ship is your progression</h2>
+<p class="lede rise" style="--i:4">Crew in matching rooms give perks; build and upgrade rooms; swap between naval, cruise, sailboat and alien hulls.</p>
+<div style="display:flex; flex-direction:row; gap:16px" class="rise" >
+<img style="width:136px; height:300px; border-radius:14px; object-fit:cover" src="media/7a694f3e3e4b26a59d786f768c6bc506.jpg" alt="Crew assignment">
+<img style="width:136px; height:300px; border-radius:14px; object-fit:cover" src="media/75eb948848fe9c827768328f7fc73446.jpg" alt="Room upgrade">
+<img style="width:136px; height:300px; border-radius:14px; object-fit:cover" src="media/a3d9c4e060ba061dcd211a129535226d.jpg" alt="Build rooms">
+<img style="width:136px; height:300px; border-radius:14px; object-fit:cover" src="media/10b516a89242049afaa1cd1f80e1a244.jpg" alt="Shipyard ship swap">
+</div>
+<div class="chips rise" style="--i:6"><p class="chip spend">▼ Gold</p><p class="chip spend">▼ Planks · Hull</p><p class="chip spend">▼ Hammers</p></div>
+</div>
+</div>
+</section>
+<section id="lobby" class="light" data-transition="fade">
+<p class="tag t-social rise" style="--i:0">Social · PVP Lobby → Synchronous PvP</p>
+<h2 class="rise" style="--i:1; margin-top:16px">Hang out, show off, queue, fight live</h2>
+<div class="strip" style="margin-top:40px">
+<div class="still rise" style="--i:2"><img style="width:304px; height:540px" src="media/899e8683bc1f66104b553670d14d1eb4.jpg" alt="Boardwalk lobby with players chatting and ribbon nameplates showing rank badges"><p>Boardwalk lobby</p></div>
+<div class="still rise" style="--i:3"><img style="width:304px; height:540px" src="media/f4cc63b41def0bfcd2286afc977e5315.jpg" alt="Plaza lobby in queue, finding a match while players keep chatting"><p>Queue while you hang out</p></div>
+<div class="still rise" style="--i:4"><img style="width:304px; height:540px" src="media/321ae20a6c6ac31b67e2c0708dc43557.jpg" alt="Amphitheater walk to your seat to watch a live match on the big screen"><p>Watch in the amphitheater</p></div>
+<div class="still rise" style="--i:5"><img style="width:295px; height:540px" src="media/ae89e900729c11fcd6c01addce00e6e1.jpg" alt="Live ship-deck battle between two players"><p>Live ship battle</p></div>
+<div class="still rise" style="--i:6"><img style="width:304px; height:540px" src="media/58b0244bb5f86813c18ed8e825ee7f1a.jpg" alt="Victory screen with stars, rank progress and rewards"><p>Victory and rank</p></div>
+</div>
+<div class="chips rise" style="--i:7; margin-top:28px; justify-content:center"><p class="chip earn" style="background:#D5F0DF; color:#1F6B37">▲ Gold · Rank trophies · Chests · Cards</p></div>
+</section>
+<section id="arcade" data-transition="fade">
+<div class="step">
+<div class="media" style="gap:24px">
+<img class="phone rise" style="--i:0; height:660px; width:299px" src="media/8fb722bca9eeea35898ba727fd1873e2.jpg" alt="Carnival Cove, a minigame island on the chart with minigame icon bubbles">
+<img class="phone rise" style="--i:1; height:660px; width:249px" src="media/d0a43e63c16173d77757aa7261da0953.jpg" alt="Treasure Bay gallery of player-made games grouped by type">
+<img class="phone rise" style="--i:2; height:660px; width:248px" src="media/43facd3a5db7309fc8708cd8ab2535e5.jpg" alt="Treasure Bay feed showing one game at a time with a big PLAY button">
+</div>
+<div class="words">
+<p class="tag t-social rise" style="--i:3">Side mode · UGC Harbor Arcade</p>
+<h2 class="rise" style="--i:4">Endless minigames, made by players</h2>
+<div class="points">
+<div class="pt rise" style="--i:5"><div class="dot"></div><p><b>Carnival Cove</b> on the chart: dock and play.</p></div>
+<div class="pt rise" style="--i:6"><div class="dot"></div><p><b>Gallery</b> to browse by type; <b>feed</b> to swipe one game at a time.</p></div>
+<div class="pt rise" style="--i:7"><div class="dot"></div><p><b>Snackable</b> filler between voyages, with likes and favorites.</p></div>
+</div>
+<div class="chips rise" style="--i:8"><p class="chip earn">▲ Cards</p><p class="chip earn">▲ Hammers</p><p class="chip earn">▲ Cosmetic shards</p></div>
+</div>
+</div>
+</section>
+<section id="progression" class="light" data-transition="fade">
+<p class="tag t-meta rise" style="--i:0">Progression & meta</p>
+<h2 class="rise" style="--i:1; margin-top:16px">Where everything you earn goes</h2>
+<div style="display:flex; flex-direction:row; gap:28px; margin-top:40px; align-items:flex-start">
+<div class="still rise" style="--i:2"><img style="width:358px; height:560px" src="media/ed587e73c072eb55b94b9d3f8047fbef.jpg" alt="Deck screen with hero and minion cards and upgrade progress"><p>Deck: upgrade cards</p></div>
+<div class="still rise" style="--i:3"><img style="width:252px; height:560px" src="media/6e1a11e2d83df3e93450a93161f9f99f.jpg" alt="Shop with free daily supplies and a daily card shop priced in gold"><p>Shop: daily deals</p></div>
+<div class="still rise" style="--i:4"><img style="width:252px; height:560px" src="media/aead8fefcd2c7ab0e79f3a65f514f5d9.jpg" alt="Level journey with rewards at each account level"><p>Account rewards</p></div>
+<div class="still rise" style="--i:5"><img style="width:690px; height:388px" src="media/da2955fa377b0c96eca8ea583d158786.jpg" alt="Constellation-style skill tree reference with skill points and power"><p>Skill tree: permanent perks (reference)</p></div>
+</div>
+</section>
+<section id="monthly" data-transition="fade">
+<div class="step">
+<div class="media">
+<img class="phone rise" style="--i:0; width:464px" src="media/838f4a0cae7bcb6aadc6a41e94d35527.jpg" alt="Monthly ruleset screen: Storm Season with reset timer, unit-type and faction buffs, combat rule changes and month rotation">
+<img class="phone sm rise" style="--i:1; width:394px" src="media/b5f56616ed1f6faad6d9db0e15cb5de6.jpg" alt="Faction war leaderboard with weekly rewards for the top three factions">
+</div>
+<div class="words">
+<p class="tag t-event rise" style="--i:2">Live events · Monthly Storm competition</p>
+<h2 class="rise" style="--i:3">A new ruleset every month</h2>
+<div class="points">
+<div class="pt rise" style="--i:4"><div class="dot"></div><p><b>Rotating rules:</b> buffs for unit types and factions, plus combat twists like lightning strikes.</p></div>
+<div class="pt rise" style="--i:5"><div class="dot"></div><p><b>Faction war:</b> every mode you play scores points for your faction.</p></div>
+<div class="pt rise" style="--i:6"><div class="dot"></div><p><b>Month-end:</b> trophies soft-reset; limited rewards go out by rank.</p></div>
+</div>
+<div class="chips rise" style="--i:7"><p class="chip earn">▲ Limited cosmetic shards</p><p class="chip earn">▲ Limited event cards</p><p class="chip earn">▲ Skill points</p></div>
+</div>
+</div>
+</section>
+<section id="flywheel" data-transition="fade">
+<p class="eyebrow rise" style="--i:0">Why play every mode</p>
+<h2 class="rise" style="--i:1; margin-top:8px">Gold is needed everywhere, and each mode has its own specialty material</h2>
+<div style="display:flex; flex-direction:row; align-items:center; justify-content:center; gap:40px; margin-top:28px">
+<div class="rise" style="--i:2; display:flex; flex-direction:column; gap:14px; width:360px">
+<p class="small" style="font-weight:800; letter-spacing:2px">EARN GOLD IN</p>
+<p class="chip earn">Synchronous PvP</p><p class="chip earn">Async PvP</p><p class="chip earn">Async PvE</p><p class="chip earn">Digging for Treasure</p>
+</div>
+<div class="xs xs-arrow-right rise" style="--i:3; width:120px; height:60px; background:#2E8F4C"></div>
+<div class="rise" style="--i:4; display:flex; flex-direction:column; align-items:center; gap:10px; width:300px">
+<img style="width:200px; height:200px; object-fit:contain" src="media/a25ef46c3558b50c471e93311411a1ba.png" alt="Gold coin">
+<p style="font-family:'Fredoka', Verdana, sans-serif; font-size:44px; font-weight:700; color:#9A6A0E">GOLD</p>
+</div>
+<div class="xs xs-arrow-right rise" style="--i:5; width:120px; height:60px; background:#D9682C"></div>
+<div class="rise" style="--i:6; display:flex; flex-direction:column; gap:14px; width:360px">
+<p class="small" style="font-weight:800; letter-spacing:2px">SPEND GOLD ON</p>
+<p class="chip spend">Ship rooms and upgrades</p><p class="chip spend">Skill tree perks</p><p class="chip spend">Merchant and shop</p><p class="chip spend">Deck upgrades</p>
+</div>
+</div>
+<div style="display:grid; grid-template-columns:repeat(6, 1fr); gap:20px; margin-top:32px">
+<div class="spec rise" style="--i:7"><img src="media/277febc9ca73e4a7acb1ac3a26441450.png" alt=""><h3>Sync PvP</h3><p>Trophies and chests: rank and status</p></div>
+<div class="spec rise" style="--i:8"><img src="media/39d8a8971c76b166d30898bb1cc627c8.png" alt=""><h3>Async PvP</h3><p>Planks and hull parts for the ship</p></div>
+<div class="spec rise" style="--i:9"><img src="media/934ee1718b30b47dfea22f7a792575f9.png" alt=""><h3>Async PvE</h3><p>Hammers and skill points for upgrades</p></div>
+<div class="spec rise" style="--i:10"><img src="media/a0cf3813976eb2b3f54ef296329d8afe.png" alt=""><h3>Digging</h3><p>0.5% rare limited drops, shared</p></div>
+<div class="spec rise" style="--i:11"><img src="media/a844292f75d83130460428968c9af210.png" alt=""><h3>Arcade</h3><p>Cosmetic shards for style</p></div>
+<div class="spec rise" style="--i:12"><img src="media/c7d5c40ead316b7545e14b60a05490ef.png" alt=""><h3>Monthly</h3><p>Limited event cards and cosmetics</p></div>
+</div>
+</section>
+<section id="close" class="statement">
+<p class="eyebrow rise" style="--i:0; color:#14213D">The full loop</p>
+<h1 class="rise" style="--i:1; margin-top:16px; color:#14213D; width:1500px">Sail out, play every mode, come home stronger.</h1>
+<div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:28px; margin-top:72px">
+<div class="take rise" style="--i:2"><h3>One main loop</h3><p>Six steps from Home to the boss raid, with the hub always one sail away.</p></div>
+<div class="take rise" style="--i:3"><h3>Six distinct modes</h3><p>Live, async, PvE, social and UGC, each in its own place on the chart.</p></div>
+<div class="take rise" style="--i:4"><h3>One shared economy</h3><p>Gold everywhere, plus one specialty material per mode, so every mode matters.</p></div>
+</div>
+</section>
+</div>
+<div id="nav"><button id="pv" aria-label="Previous slide">‹</button><span id="ct"></span><button id="nx" aria-label="Next slide">›</button></div>
+<script>
+const S=[...document.querySelectorAll('#stage>section')],st=document.getElementById('stage'),ct=document.getElementById('ct');let i=0;
+function fit(){const k=Math.min(innerWidth/1920,innerHeight/1080);st.style.transform=`scale(${k}) translate(-50%,-50%)`;}
+function go(n){i=Math.max(0,Math.min(S.length-1,n));S.forEach((s,j)=>s.classList.toggle('on',j===i));ct.textContent=(i+1)+' / '+S.length;history.replaceState(null,'','#'+(i+1));}
+addEventListener('resize',fit);fit();
+addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();go(i+1)}else if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();go(i-1)}else if(e.key==='Home')go(0);else if(e.key==='End')go(S.length-1);else if(e.key==='f')document.documentElement.requestFullscreen?.()});
+document.getElementById('pv').onclick=()=>go(i-1);document.getElementById('nx').onclick=()=>go(i+1);
+st.addEventListener('click',e=>{go(e.clientX<innerWidth/3?i-1:i+1)});
+let tx=null;addEventListener('touchstart',e=>tx=e.touches[0].clientX);addEventListener('touchend',e=>{if(tx===null)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>40)go(d<0?i+1:i-1);tx=null});
+go((parseInt(location.hash.slice(1))||1)-1);
+</script>
+</body></html>
