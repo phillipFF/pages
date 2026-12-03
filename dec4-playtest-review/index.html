@@ -522,7 +522,7 @@ function fit(){const k=Math.min(innerWidth/1920,innerHeight/1080);stage.style.tr
 function show(n){i=Math.max(0,Math.min(S.length-1,n));S.forEach((s,j)=>s.classList.toggle('on',j===i));
 document.getElementById('count').textContent=(i+1)+' / '+S.length;history.replaceState(null,'','#slide-'+(i+1));
 const a=S[i].querySelector('aside.notes');const nb=document.getElementById('notes');nb.textContent=a?a.textContent.trim():'';nb.style.display=notes&&a?'block':'none';}
-addEventListener('resize',fit);fit();show(i);
+addEventListener('resize',fit);addEventListener('hashchange',()=>{const m=location.hash.match(/slide-(\d+)/);if(m)show(+m[1]-1)});fit();show(i);
 addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();show(i+1)}else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();show(i-1)}else if(e.key==='Home')show(0);else if(e.key==='End')show(S.length-1);else if(e.key==='n')toggle();});
 function toggle(){notes=!notes;show(i)}
 document.getElementById('prev').onclick=()=>show(i-1);document.getElementById('next').onclick=()=>show(i+1);document.getElementById('nbtn').onclick=toggle;
