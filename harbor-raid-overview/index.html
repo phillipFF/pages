@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Harbor Raid · Product Overview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400..700&family=Nunito+Sans:wght@400;700;800&display=swap">
+<style>:root {
+  --bg: #F4EEE2;
+  --card: #FBF8F1;
+  --ink: #14213D;
+  --soft: #4A5568;
+  --muted: #8A7660;
+  --gold: #F2B53A;
+  --teal: #1F7F86;
+  --red: #C23B31;
+  --green: #23804A;
+  --purple: #6B4FD8;
+}
+body { font-family: 'Nunito Sans', Verdana, sans-serif; color: var(--ink); }
+section { background: var(--bg); color: var(--ink); padding: 128px; box-sizing: border-box; }
+h1, h2, h3 { font-family: 'Fredoka', Verdana, sans-serif; margin: 0; color: var(--ink); }
+h1 { font-size: 120px; font-weight: 700; line-height: 1.0; }
+h2 { font-size: 64px; font-weight: 600; line-height: 1.08; }
+h3 { font-size: 40px; font-weight: 600; line-height: 1.15; }
+p { margin: 0; font-size: 32px; line-height: 1.4; }
+.eyebrow { font-size: 24px; font-weight: 800; letter-spacing: 3px; text-transform: uppercase; color: var(--teal); }
+.lede { font-size: 34px; color: var(--soft); line-height: 1.45; }
+.small { font-size: 24px; color: var(--soft); line-height: 1.4; }
+
+/* phone frames */
+.phone { border-radius: 32px; border: 6px solid var(--ink); box-shadow: 0 18px 44px rgba(20,33,61,0.22); object-fit: cover; box-sizing: border-box; }
+
+/* media + words */
+.split { display: flex; flex-direction: row; gap: 80px; align-items: center; height: 824px; }
+.words { display: flex; flex-direction: column; gap: 28px; flex: 1; }
+.points { display: flex; flex-direction: column; gap: 18px; }
+.pt { display: flex; flex-direction: row; gap: 18px; align-items: flex-start; }
+.pt .dot { flex-shrink: 0; width: 14px; height: 14px; border-radius: 7px; background: var(--gold); margin-top: 16px; }
+.pt p { font-size: 30px; color: var(--soft); }
+.pt b { color: var(--ink); }
+
+/* glance tiles */
+.tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-top: 36px; }
+.tile { background: var(--card); border-radius: 24px; padding: 20px 20px 28px; display: flex; flex-direction: column; gap: 14px; }
+.tile img { width: 100%; height: 430px; object-fit: cover; border-radius: 16px; border: 4px solid var(--ink); box-sizing: border-box; }
+.tile .big { font-family: 'Fredoka', Verdana, sans-serif; font-size: 60px; font-weight: 700; line-height: 1; color: var(--gold); }
+.tile h3 { font-size: 36px; }
+.tile p { font-size: 26px; color: var(--soft); line-height: 1.35; }
+
+/* compare boxes */
+.cmp { display: flex; flex-direction: column; gap: 14px; background: var(--card); border-radius: 22px; padding: 24px 28px; }
+.cmp .lbl { font-size: 24px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); }
+.cmp p { font-size: 28px; color: var(--soft); line-height: 1.35; }
+.cmp b { color: var(--ink); }
+
+/* origin grid */
+.ogrid { display: grid; grid-template-columns: 170px repeat(4, 1fr); gap: 16px 24px; margin-top: 28px; align-items: center; }
+.ogrid .colh { font-family: 'Fredoka', Verdana, sans-serif; font-size: 30px; font-weight: 600; line-height: 1.1; text-align: center; }
+.ogrid .rowh { font-size: 24px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); line-height: 1.2; }
+.ogrid img { width: 100%; height: 270px; object-fit: cover; border-radius: 18px; border: 4px solid var(--ink); box-sizing: border-box; }
+
+/* step cards */
+.steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; margin-top: 36px; }
+.stepc { display: flex; flex-direction: column; gap: 14px; }
+.stepc img { width: 100%; height: 470px; object-fit: cover; border-radius: 24px; border: 5px solid var(--ink); box-sizing: border-box; box-shadow: 0 12px 30px rgba(20,33,61,0.18); }
+.stepc .row { display: flex; flex-direction: row; gap: 14px; align-items: center; }
+.num { flex-shrink: 0; width: 52px; height: 52px; border-radius: 26px; background: var(--gold); color: var(--ink); font-family: 'Fredoka', Verdana, sans-serif; font-size: 30px; font-weight: 700; line-height: 52px; text-align: center; }
+.stepc h3 { font-size: 32px; line-height: 1.1; }
+.stepc p { font-size: 24px; color: var(--soft); line-height: 1.35; }
+.stepc .row .num { font-size: 30px; line-height: 52px; color: var(--ink); text-align: center; }
+
+/* modes */
+.mgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin-top: 36px; }
+.mcard { display: flex; flex-direction: column; gap: 18px; background: var(--card); border-radius: 24px; padding: 20px 20px 28px; }
+.mcard img { width: 100%; height: 470px; object-fit: cover; border-radius: 18px; border: 5px solid; box-sizing: border-box; flex-shrink: 0; }
+.mcard .mt { display: flex; flex-direction: column; gap: 10px; padding: 0 8px; }
+.mcard .kind { font-size: 24px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; }
+.mcard h3 { font-size: 36px; }
+.mcard p { font-size: 26px; color: var(--soft); line-height: 1.35; }
+
+/* growth diagram */
+.flow { display: flex; flex-direction: row; align-items: center; justify-content: space-between; height: 640px; }
+.fcol { display: flex; flex-direction: column; gap: 16px; width: 380px; }
+.fchip { font-family: 'Fredoka', Verdana, sans-serif; font-size: 36px; font-weight: 600; color: var(--card); border-radius: 20px; padding: 24px 28px; }
+.fbox { background: var(--card); border: 4px solid var(--ink); border-radius: 26px; padding: 28px; display: flex; flex-direction: row; gap: 24px; align-items: center; width: 640px; box-sizing: border-box; }
+.fbox img { width: 150px; height: 150px; object-fit: contain; flex-shrink: 0; }
+.fbox .ph { width: 150px; height: 260px; object-fit: cover; border-radius: 14px; }
+.fbox h3 { font-size: 40px; }
+.fbox p { font-size: 28px; color: var(--soft); line-height: 1.35; }
+.fout { background: var(--ink); border-radius: 26px; padding: 36px; width: 380px; box-sizing: border-box; display: flex; flex-direction: column; gap: 12px; }
+.fout h3 { color: var(--gold); font-size: 44px; }
+.fout p { color: #E8E1D2; font-size: 28px; line-height: 1.35; }
+
+/* world halves */
+.halves { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 32px; }
+.half { background: var(--card); border-radius: 26px; padding: 24px; display: flex; flex-direction: row; gap: 26px; align-items: center; }
+.half .imgs { display: flex; flex-direction: row; gap: 14px; flex-shrink: 0; }
+.half img { width: 220px; height: 520px; object-fit: cover; border-radius: 18px; border: 5px solid var(--ink); box-sizing: border-box; }
+.half .ht { display: flex; flex-direction: column; gap: 14px; }
+.half h3 { font-size: 36px; }
+.half p { font-size: 26px; color: var(--soft); line-height: 1.35; }
+.tagp { font-size: 24px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; }
+
+/* closing */
+section.statement { background: var(--gold); }
+.takes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 64px; }
+.take { background: #FBEFCF; border-radius: 24px; padding: 36px; display: flex; flex-direction: column; gap: 14px; }
+.take p { font-size: 28px; color: #3A3426; line-height: 1.4; }
+
+/* arrival */
+.rise { animation: rise 600ms cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(var(--i, 0) * 110ms); }
+@keyframes rise { from { opacity: 0; transform: translate(0, 24px); } to { opacity: 1; transform: translate(0, 0); } }
+
+
+html,body{margin:0;height:100%;background:#0f1726;overflow:hidden}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:0 0}
+#stage>section{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden;visibility:hidden;opacity:0;transition:opacity .35s}
+#stage>section.on{visibility:visible;opacity:1}
+.rise{animation:none !important}
+section.on .rise{animation:rise 600ms cubic-bezier(.2,.7,.2,1) both !important;animation-delay:calc(var(--i,0)*110ms) !important}
+video{display:block}
+.xs{display:block}
+.xs-arrow-right{clip-path:polygon(0 30%,62% 30%,62% 0,100% 50%,62% 100%,62% 70%,0 70%)}
+#nav{position:fixed;right:16px;bottom:14px;display:flex;gap:8px;align-items:center;font:600 14px 'Nunito Sans',sans-serif;color:#cfd6e4;z-index:5;opacity:.35;transition:opacity .2s}
+#nav:hover{opacity:1}
+#nav button{background:#1e2a44;color:#fff;border:0;border-radius:8px;width:34px;height:30px;font-size:16px;cursor:pointer}
+</style></head><body>
+<div id="stage">
+<section id="cover" data-transition="fade">
+<div class="split">
+<div class="words">
+<p class="eyebrow rise" style="--i:0">Product overview</p>
+<h1 class="rise" style="--i:1">Harbor Raid</h1>
+<p class="lede rise" style="--i:2">A real-time ship battle game, built on the formula that made Clash Royale a long-running hit, with a Turf Master &amp; sea-exploration spin.</p>
+</div>
+<video muted loop playsinline preload="auto" class="phone rise" style="--i:2; width:420px; height:830px" poster="media/91acc89759a802ef8efcb23148413a9b.jpg" src="media/819c41015c7abf5d4ab6ece9b8995d5a.mp4" aria-label="Harbor Raid gameplay: two ships face off, players drop units onto the deck and board the enemy ship"></video>
+</div>
+</section>
+<section id="core" data-transition="fade">
+<div class="split" style="gap:64px">
+<div class="rise" style="--i:0; flex-shrink:0; display:flex; flex-direction:column; gap:14px; width:740px">
+<video muted loop playsinline preload="auto" style="display:block; width:868px; height:818px; margin:-64px -64px -64px -64px; max-width:none" poster="media/pairposter.jpg" src="media/d1bd1ae674f0a9b4541382a839cb76fd.mp4" aria-label="Side by side, in sync: on the left, Harbor Rush, where the tide falls and the enemy island collides with the player's island; on the right, Harbor Raid, where a ship turns and rams the enemy ship at the same moment"></video>
+<div style="display:flex; flex-direction:row; gap:20px"><p class="small" style="width:360px; font-weight:800; text-align:center; color:#8A7660">Harbor Rush: islands collide</p><p class="small" style="width:360px; font-weight:800; text-align:center; color:#14213D">Harbor Raid: ships ram</p></div>
+</div>
+<div class="words">
+<p class="eyebrow rise" style="--i:2">The core game mode</p>
+<h2 class="rise" style="--i:3">Harbor Raid: Clash Royale’s formula, at sea</h2>
+<div class="cmp rise" style="--i:4"><p class="lbl">What we keep from Clash Royale</p><p><b>Short live 1v1 matches.</b> Build a deck, drop units from your hand, destroy the enemy base to win.</p></div>
+<div class="cmp rise" style="--i:5"><p class="lbl">What’s new</p><p><b>Two ships, not one arena.</b> Units board the enemy ship, and ships can ram each other to open new attack routes.</p></div>
+</div>
+</div>
+</section>
+<section id="origin" data-transition="fade">
+<p class="eyebrow">Where it came from</p>
+<h2 style="margin-top:12px">Harbor Raid grew out of Harbor Rush</h2>
+<div class="ogrid">
+<p></p>
+<p class="colh">Two separate sides</p>
+<p class="colh">Drag to place</p>
+<p class="colh">Destroy the HQ to win</p>
+<p class="colh">Automatic resources</p>
+<p class="rowh">Harbor Rush</p>
+<img src="media/b57c2788999f2f37a338cad7afee2fc6.jpg" alt="Harbor Rush: the player’s island and the enemy island, split apart">
+<img src="media/564125dcff4510a4523d3b2e9a6a0111.jpg" alt="Harbor Rush: an arrow shows a gold mine being dragged from the building panel onto the island">
+<img src="media/94667f141c0cbe6d1e8b2a91c0391f36.jpg" alt="Harbor Rush: units smashing the enemy HQ, the last building before victory">
+<img src="media/8254489ad256983e6d8545284edf9f99.jpg" alt="Harbor Rush: the gold counter in the top corner, which fills over time">
+<div style="grid-column:1 / -1; height:3px; border-radius:2px; background:#D9CDB8; margin:6px 0"></div>
+<p class="rowh">Harbor Raid</p>
+<img src="media/73bfd8f52757322b91c380f15d8bbb4d.jpg" alt="Harbor Raid: the player’s ship and the enemy ship, each with its own deck">
+<img src="media/154406457eae77d853586bda644bc0f9.jpg" alt="Harbor Raid: a dotted line runs from a unit card in the hand to the drop marker on the ship deck">
+<img src="media/12b4cf00212b1c81afae1e0c05369e24.jpg" alt="Harbor Raid: the boarding army swarms the enemy ship’s last core, moments before victory">
+<img src="media/c3b6537f263313fa3fdfd05062c93704.jpg" alt="Harbor Raid: the mana bar under the card hand, which fills over time">
+</div>
+</section>
+<section id="changes" data-transition="fade">
+<p class="eyebrow">What we changed</p>
+<h2 style="margin-top:12px">Where we moved away from Harbor Rush</h2>
+<div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:32px; margin-top:36px">
+<div class="rise" style="--i:0; background:#FBF8F1; border-radius:24px; padding:20px 20px 28px; display:flex; flex-direction:column; gap:16px">
+<div style="display:flex; flex-direction:row; gap:12px">
+<div style="flex:1; display:flex; flex-direction:column; gap:8px"><img style="width:100%; height:460px; object-fit:cover; border-radius:16px; border:4px solid #8A7660; box-sizing:border-box" src="media/b57c2788999f2f37a338cad7afee2fc6.jpg" alt="Harbor Rush: two islands fighting"><p class="small" style="font-weight:800; text-align:center">Rush: islands</p></div>
+<div style="flex:1; display:flex; flex-direction:column; gap:8px"><img style="width:100%; height:460px; object-fit:cover; border-radius:16px; border:4px solid #14213D; box-sizing:border-box" src="media/73bfd8f52757322b91c380f15d8bbb4d.jpg" alt="Harbor Raid: two ships fighting"><p class="small" style="font-weight:800; text-align:center; color:#14213D">Raid: ships</p></div>
+</div>
+<h3 style="font-size:36px; padding:0 8px">Ship theme</h3>
+<p style="font-size:26px; color:#4A5568; line-height:1.35; padding:0 8px">Fights moved from islands to ships at sea.</p>
+</div>
+<div class="rise" style="--i:1; background:#FBF8F1; border-radius:24px; padding:20px 20px 28px; display:flex; flex-direction:column; gap:16px">
+<div style="display:flex; flex-direction:row; gap:12px">
+<div style="flex:1; display:flex; flex-direction:column; gap:8px"><img style="width:100%; height:460px; object-fit:cover; border-radius:16px; border:4px solid #8A7660; box-sizing:border-box" src="media/0b8948f3a728ef84d69c3cad4b395631.jpg" alt="Harbor Rush: Moving Arena, where islands join and split on a tide clock"><p class="small" style="font-weight:800; text-align:center">Rush: on a timer</p></div>
+<div style="flex:1; display:flex; flex-direction:column; gap:8px"><img style="width:100%; height:460px; object-fit:cover; border-radius:16px; border:4px solid #14213D; box-sizing:border-box" src="media/37ca1d221b93a9f6b085120373b00e2f.jpg" alt="Harbor Raid: the player’s ship rams the enemy ship and units cross over to board"><p class="small" style="font-weight:800; text-align:center; color:#14213D">Raid: any time</p></div>
+</div>
+<h3 style="font-size:36px; padding:0 8px">Player choice</h3>
+<p style="font-size:26px; color:#4A5568; line-height:1.35; padding:0 8px">Players choose when to fight, instead of waiting for the island rotation.</p>
+</div>
+<div class="rise" style="--i:2; background:#FBF8F1; border-radius:24px; padding:20px 20px 28px; display:flex; flex-direction:column; gap:16px">
+<div style="display:flex; flex-direction:row; gap:12px">
+<div style="flex:1; display:flex; flex-direction:column; gap:8px"><img style="width:100%; height:460px; object-fit:cover; border-radius:16px; border:4px solid #8A7660; box-sizing:border-box" src="media/bed61abc1e1e70b09cb1a8bd1c4da30c.jpg" alt="Harbor Rush mid-fight: dozens of buildings, units, star ratings, effects and labels on screen at once"><p class="small" style="font-weight:800; text-align:center">Rush: busy</p></div>
+<div style="flex:1; display:flex; flex-direction:column; gap:8px"><img style="width:100%; height:460px; object-fit:cover; border-radius:16px; border:4px solid #14213D; box-sizing:border-box" src="media/7abe8a2c8d133b8ab64b03aca4dbfcc1.jpg" alt="Harbor Raid mid-fight with the ships side by side: units fighting on the enemy deck, still easy to read"><p class="small" style="font-weight:800; text-align:center; color:#14213D">Raid: easy to read</p></div>
+</div>
+<h3 style="font-size:36px; padding:0 8px">Simplification</h3>
+<p style="font-size:26px; color:#4A5568; line-height:1.35; padding:0 8px">Less clutter in combat, so the fight is easy to follow at all times.</p>
+</div>
+</div>
+</section>
+<section id="next" data-transition="fade">
+<p class="eyebrow">What’s next</p>
+<h2 style="margin-top:12px">Two changes on the way</h2>
+<div style="display:grid; grid-template-columns:repeat(2, 1fr); gap:40px; margin-top:36px">
+<div class="rise" style="--i:0; background:#FBF8F1; border-radius:24px; padding:24px; display:flex; flex-direction:row; gap:32px; align-items:center">
+<div style="display:flex; flex-direction:column; gap:10px; flex-shrink:0"><img style="width:300px; height:580px; object-fit:cover; border-radius:16px; border:4px solid #14213D; box-sizing:border-box" src="media/00e1cea2f0b5d7e0ab0af2079db8f876.jpg" alt="Harbor Raid match countdown against a bot opponent"><p class="small" style="font-weight:800; text-align:center; color:#14213D">Today: in web</p></div>
+<div style="display:flex; flex-direction:column; gap:16px">
+<h3 style="font-size:40px">Import to Unity</h3>
+<p style="font-size:28px; color:#4A5568; line-height:1.4">Getting ready for A/B testing against Turf Master on our Unity client - Harbor Rush.<br><br>Currently in progress.</p>
+</div>
+</div>
+<div class="rise" style="--i:1; background:#FBF8F1; border-radius:24px; padding:24px; display:flex; flex-direction:row; gap:32px; align-items:center">
+<div style="display:flex; flex-direction:column; gap:10px; flex-shrink:0"><img style="width:300px; height:580px; object-fit:cover; border-radius:16px; border:4px solid #14213D; box-sizing:border-box" src="media/da9ad8f1f717293dccd14eecfc0a5744.jpg" alt="Harbor Raid’s current victory screen, plain and unpolished"><p class="small" style="font-weight:800; text-align:center; color:#14213D">Today: victory screen</p></div>
+<div style="display:flex; flex-direction:column; gap:16px">
+<h3 style="font-size:40px">Polish to match Harbor Rush</h3>
+<p style="font-size:28px; color:#4A5568; line-height:1.4">Bring Harbor Raid’s look and feel up to the level Harbor Rush already has.<br><br>Include tutorial FTUE.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="backups" data-transition="fade" style="padding:96px 128px">
+<p class="eyebrow">A/B test plan</p>
+<div style="display:flex; flex-direction:row; justify-content:space-between; align-items:flex-end; margin-top:12px"><h2>Harbor Rush vs. Harbor Raid</h2><div style="display:flex; flex-direction:column; align-items:flex-end; gap:2px; padding-bottom:6px"><p class="small"><b style="color:#14213D">Dec 2 internal playtest</b> · 12 players rated all three</p><p class="small"><b style="color:#1F7F86">Teal</b> = best of the three prototypes</p></div></div>
+<div style="display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:24px; margin-top:28px; height:720px">
+<div class="rise" style="--i:0; background:#FBF8F1; border-radius:24px; padding:20px; display:flex; flex-direction:column; gap:12px">
+<div style="display:flex; flex-direction:row; gap:14px; align-items:flex-start"><img style="flex-shrink:0; width:176px; height:356px; object-fit:cover; border-radius:16px; border:4px solid #14213D; box-sizing:border-box" src="media/bed61abc1e1e70b09cb1a8bd1c4da30c.jpg" alt="Harbor Rush mid-fight: buildings and units fighting across two islands">
+<div style="display:flex; flex-direction:column; gap:12px; min-width:0"><div style="display:flex; flex-direction:row; align-items:center; gap:10px"><p style="flex-shrink:0; width:40px; height:40px; border-radius:20px; background:#8A7660; color:#FBF8F1; font-family:'Fredoka', Verdana, sans-serif; font-size:24px; font-weight:700; line-height:40px; text-align:center">A</p><p class="small" style="font-weight:800; letter-spacing:1px; text-transform:uppercase; color:#8A7660">Control</p></div>
+<div style="display:flex; flex-direction:column; gap:6px"><p style="font-size:18px; font-weight:800; letter-spacing:2px; text-transform:uppercase; color:#8A7660">Current gameplay</p><h3 style="font-size:30px; line-height:1.1">Harbor Rush</h3><p style="font-size:21px; color:#4A5568; line-height:1.35">Build on your island and attack the enemy HQ.</p></div></div></div>
+<div style="display:flex; flex-direction:column; gap:12px; margin-top:10px; padding-top:18px; border-top:2px solid #E6DCCB"><p style="font-size:16px; font-weight:800; letter-spacing:2px; text-transform:uppercase; color:#8A7660">Baseline</p><p style="font-family:'Fredoka', Verdana, sans-serif; font-size:30px; font-weight:700; line-height:1.1; color:#14213D">The game to beat</p><p style="font-size:20px; color:#4A5568; line-height:1.35">Not in the internal playtest. Harbor Raid is measured against it.</p></div>
+<p style="font-size:20px; color:#4A5568; line-height:1.35; border-left:5px solid #F2B53A; padding-left:14px; margin-top:auto"><b style="color:#14213D">Why:</b> the proven original we compare against.</p>
+</div>
+<div class="rise" style="--i:1; background:#FBF8F1; border-radius:24px; padding:20px; display:flex; flex-direction:column; gap:12px">
+<div style="display:flex; flex-direction:row; gap:14px; align-items:flex-start"><video muted loop playsinline preload="auto" style="flex-shrink:0; width:176px; height:356px; object-fit:cover; border-radius:16px; border:4px solid #14213D; box-sizing:border-box" poster="media/91acc89759a802ef8efcb23148413a9b.jpg" src="media/819c41015c7abf5d4ab6ece9b8995d5a.mp4" aria-label="Harbor Raid: two ships face off, players drop units onto the deck and board the enemy ship"></video>
+<div style="display:flex; flex-direction:column; gap:12px; min-width:0"><div style="display:flex; flex-direction:row; align-items:center; gap:10px"><p style="flex-shrink:0; width:40px; height:40px; border-radius:20px; background:#C23B31; color:#FBF8F1; font-family:'Fredoka', Verdana, sans-serif; font-size:24px; font-weight:700; line-height:40px; text-align:center">B</p><p class="small" style="font-weight:800; letter-spacing:1px; text-transform:uppercase; color:#C23B31">Test</p></div>
+<div style="display:flex; flex-direction:column; gap:6px"><p style="font-size:18px; font-weight:800; letter-spacing:2px; text-transform:uppercase; color:#8A7660">12 players · Dec 2</p><h3 style="font-size:30px; line-height:1.1">Harbor Raid</h3><p style="font-size:21px; color:#4A5568; line-height:1.35">Real-time 1v1 ship battles, built on Clash Royale’s formula.</p></div></div></div>
+<div style="display:flex; flex-direction:column; gap:12px; margin-top:10px; padding-top:18px; border-top:2px solid #E6DCCB"><p style="font-size:16px; font-weight:800; letter-spacing:2px; text-transform:uppercase; color:#8A7660">Internal playtest</p><div style="display:grid; grid-template-columns:1fr 1fr; gap:12px 14px"><div><p style="font-family:'Fredoka', Verdana, sans-serif; font-size:40px; font-weight:700; line-height:1; color:#14213D">75%</p><p style="font-size:20px; color:#4A5568; line-height:1.25">rated fun 4–5</p></div><div><p style="font-family:'Fredoka', Verdana, sans-serif; font-size:40px; font-weight:700; line-height:1; color:#1F7F86">42%</p><p style="font-size:20px; color:#4A5568; line-height:1.25">“Extremely fun”</p></div><div><p style="font-family:'Fredoka', Verdana, sans-serif; font-size:40px; font-weight:700; line-height:1; color:#1F7F86">50%</p><p style="font-size:20px; color:#4A5568; line-height:1.25">would play a month+</p></div><div><p style="font-family:'Fredoka', Verdana, sans-serif; font-size:40px; font-weight:700; line-height:1; color:#1F7F86">67%</p><p style="font-size:20px; color:#4A5568; line-height:1.25">picked as favorite</p></div></div></div>
+<p style="font-size:20px; color:#4A5568; line-height:1.35; border-left:5px solid #F2B53A; padding-left:14px; margin-top:auto"><b style="color:#14213D">Next:</b> give each card a clear job and speed up sailing.</p>
+</div>
+<div class="rise" style="--i:2; background:#FBF8F1; border-radius:24px; padding:20px; display:flex; flex-direction:column; gap:12px">
+<div style="display:flex; flex-direction:row; gap:14px; align-items:flex-start"><video muted loop playsinline preload="auto" style="flex-shrink:0; width:176px; height:356px; object-fit:cover; border-radius:16px; border:4px solid #14213D; box-sizing:border-box" poster="media/8b1899a2cb9e7e7d184a87077261a328.jpg" src="media/21f392938866b1c8604075843f8298e4.mp4" aria-label="Boarding Bid: the player spins a 3 by 3 grid of weapons, matches light up, and the ship fires them at the enemy ship"></video>
+<div style="display:flex; flex-direction:column; gap:12px; min-width:0"><div style="display:flex; flex-direction:row; align-items:center; height:40px"><p class="small" style="font-weight:800; letter-spacing:1px; text-transform:uppercase; color:#8A7660; background:#EFE7D8; border-radius:20px; padding:6px 14px; white-space:nowrap; font-size:20px; line-height:1">Edged out</p></div>
+<div style="display:flex; flex-direction:column; gap:6px"><p style="font-size:18px; font-weight:800; letter-spacing:2px; text-transform:uppercase; color:#8A7660">By Harbor Raid</p><h3 style="font-size:30px; line-height:1.1">Boarding Bid</h3><p style="font-size:21px; color:#4A5568; line-height:1.35">Spin a grid of weapons, then fire the matches at the enemy ship.</p></div></div></div>
+<div style="display:flex; flex-direction:column; gap:12px; margin-top:10px; padding-top:18px; border-top:2px solid #E6DCCB"><p style="font-size:16px; font-weight:800; letter-spacing:2px; text-transform:uppercase; color:#8A7660">Internal playtest</p><div style="display:grid; grid-template-columns:1fr 1fr; gap:12px 14px"><div><p style="font-family:'Fredoka', Verdana, sans-serif; font-size:40px; font-weight:700; line-height:1; color:#1F7F86">92%</p><p style="font-size:20px; color:#4A5568; line-height:1.25">rated fun 4–5</p></div><div><p style="font-family:'Fredoka', Verdana, sans-serif; font-size:40px; font-weight:700; line-height:1; color:#14213D">33%</p><p style="font-size:20px; color:#4A5568; line-height:1.25">“Extremely fun”</p></div><div><p style="font-family:'Fredoka', Verdana, sans-serif; font-size:40px; font-weight:700; line-height:1; color:#14213D">8%</p><p style="font-size:20px; color:#4A5568; line-height:1.25">would play a month+</p></div><div><p style="font-family:'Fredoka', Verdana, sans-serif; font-size:40px; font-weight:700; line-height:1; color:#14213D">33%</p><p style="font-size:20px; color:#4A5568; line-height:1.25">picked as favorite</p></div></div></div>
+<p style="font-size:20px; color:#4A5568; line-height:1.35; border-left:5px solid #F2B53A; padding-left:14px; margin-top:auto"><b style="color:#14213D">Takeaway:</b> the strongest hook. Could live on as a minigame.</p>
+</div>
+<div class="rise" style="--i:3; background:#FBF8F1; border-radius:24px; padding:20px; display:flex; flex-direction:column; gap:12px">
+<div style="display:flex; flex-direction:row; gap:14px; align-items:flex-start"><video muted loop playsinline preload="auto" style="flex-shrink:0; width:176px; height:356px; object-fit:cover; border-radius:16px; border:4px solid #14213D; box-sizing:border-box" poster="media/03f0e7ff18d0288a36c59462964d8e9c.jpg" src="media/0d3983610bec4fbc979170ed3fcda1f1.mp4" aria-label="Treasure Rush TD: raiders march along a winding path on the ship deck while the player's units blast them before they reach the treasure"></video>
+<div style="display:flex; flex-direction:column; gap:12px; min-width:0"><div style="display:flex; flex-direction:row; align-items:center; height:40px"><p class="small" style="font-weight:800; letter-spacing:1px; text-transform:uppercase; color:#8A7660; background:#EFE7D8; border-radius:20px; padding:6px 14px; white-space:nowrap; font-size:20px; line-height:1">Edged out</p></div>
+<div style="display:flex; flex-direction:column; gap:6px"><p style="font-size:18px; font-weight:800; letter-spacing:2px; text-transform:uppercase; color:#8A7660">By Harbor Raid</p><h3 style="font-size:30px; line-height:1.1">Treasure Rush TD</h3><p style="font-size:21px; color:#4A5568; line-height:1.35">Build a path and place units to stop raiders reaching your treasure.</p></div></div></div>
+<div style="display:flex; flex-direction:column; gap:12px; margin-top:10px; padding-top:18px; border-top:2px solid #E6DCCB"><p style="font-size:16px; font-weight:800; letter-spacing:2px; text-transform:uppercase; color:#8A7660">Internal playtest</p><div style="display:grid; grid-template-columns:1fr 1fr; gap:12px 14px"><div><p style="font-family:'Fredoka', Verdana, sans-serif; font-size:40px; font-weight:700; line-height:1; color:#14213D">50%</p><p style="font-size:20px; color:#4A5568; line-height:1.25">rated fun 4–5</p></div><div><p style="font-family:'Fredoka', Verdana, sans-serif; font-size:40px; font-weight:700; line-height:1; color:#14213D">17%</p><p style="font-size:20px; color:#4A5568; line-height:1.25">“Extremely fun”</p></div><div><p style="font-family:'Fredoka', Verdana, sans-serif; font-size:40px; font-weight:700; line-height:1; color:#14213D">17%</p><p style="font-size:20px; color:#4A5568; line-height:1.25">would play a month+</p></div><div><p style="font-family:'Fredoka', Verdana, sans-serif; font-size:40px; font-weight:700; line-height:1; color:#14213D">0%</p><p style="font-size:20px; color:#4A5568; line-height:1.25">picked as favorite</p></div></div></div>
+<p style="font-size:20px; color:#4A5568; line-height:1.35; border-left:5px solid #F2B53A; padding-left:14px; margin-top:auto"><b style="color:#14213D">Takeaway:</b> the deepest strategy, but too busy for most.</p>
+</div>
+</div>
+</section>
+<section id="px" data-transition="fade" style="background:#14213D; display:flex; flex-direction:column; justify-content:center">
+<p class="eyebrow rise" style="--i:0; color:#F2B53A">Up next</p>
+<h1 class="rise" style="--i:1; margin-top:20px; color:#FBF8F1">Player experience</h1>
+<p class="lede rise" style="--i:2; margin-top:28px; width:1300px; color:#C9C2B3">What it’s like to play Harbor Raid, from the first tap to the long game.</p>
+<div class="rise" style="--i:3; display:grid; grid-template-columns:repeat(4, 1fr); gap:24px; margin-top:80px">
+<div style="border-top:4px solid #F2B53A; padding-top:20px; display:flex; flex-direction:column; gap:8px"><p style="font-family:'Fredoka', Verdana, sans-serif; font-size:28px; font-weight:700; color:#F2B53A">01</p><h3 style="font-size:36px; color:#FBF8F1">First session</h3><p style="font-size:24px; color:#C9C2B3; line-height:1.35">From level 1 to the open sea.</p></div>
+<div style="border-top:4px solid #F2B53A; padding-top:20px; display:flex; flex-direction:column; gap:8px"><p style="font-family:'Fredoka', Verdana, sans-serif; font-size:28px; font-weight:700; color:#F2B53A">02</p><h3 style="font-size:36px; color:#FBF8F1">Game modes</h3><p style="font-size:24px; color:#C9C2B3; line-height:1.35">Three ways to play.</p></div>
+<div style="border-top:4px solid #F2B53A; padding-top:20px; display:flex; flex-direction:column; gap:8px"><p style="font-family:'Fredoka', Verdana, sans-serif; font-size:28px; font-weight:700; color:#F2B53A">03</p><h3 style="font-size:36px; color:#FBF8F1">Progression</h3><p style="font-size:24px; color:#C9C2B3; line-height:1.35">Every mode powers your cards and ship.</p></div>
+<div style="border-top:4px solid #F2B53A; padding-top:20px; display:flex; flex-direction:column; gap:8px"><p style="font-family:'Fredoka', Verdana, sans-serif; font-size:28px; font-weight:700; color:#F2B53A">04</p><h3 style="font-size:36px; color:#FBF8F1">The world</h3><p style="font-size:24px; color:#C9C2B3; line-height:1.35">Exploration and Harbor Arcade.</p></div>
+</div>
+</section>
+<section id="ftue1" data-transition="fade">
+<p class="eyebrow">A new player’s first session · part 1</p>
+<h2 style="margin-top:12px">FTUE: Straight into battle</h2>
+<div class="steps">
+<div class="stepc rise" style="--i:0"><img src="media/ae9e672d7a79cd6bfcbea3f7ddf47a93.jpg" alt="Home screen at account level 1 with the Battle button"><div class="row"><p class="num">1</p><h3>Start at level 1</h3></div><p>One clear button on the home screen: Battle.</p></div>
+<div class="stepc rise" style="--i:1"><img src="media/00e1cea2f0b5d7e0ab0af2079db8f876.jpg" alt="Match countdown: Merchant Brig versus Pirate King’s Galleon"><div class="row"><p class="num">2</p><h3>Play right away</h3></div><p>No setup. The first tap starts a Harbor Raid match.</p></div>
+<div class="stepc rise" style="--i:2"><img src="media/03b6d86de073032dcee7b2a633855d53.jpg" alt="Level journey screen with a new card at each account level"><div class="row"><p class="num">3</p><h3>New cards each level</h3></div><p>Every account level unlocks a new character card.</p></div>
+<div class="stepc rise" style="--i:3"><img src="media/65d86bfc57bfac1962b04ca4eecf9c60.jpg" alt="Deck screen with character cards and upgrade progress"><div class="row"><p class="num">4</p><h3>Upgrade cards</h3></div><p>Leveling up cards earns more account levels.</p></div>
+</div>
+</section>
+<section id="ftue2" data-transition="fade">
+<p class="eyebrow">A new player’s first session · part 2</p>
+<h2 style="margin-top:12px">At higher levels, the open sea unlocks</h2>
+<div class="steps">
+<div class="stepc rise" style="--i:0"><video muted loop playsinline preload="auto" poster="media/16dd4f4569501ea5d14a7300d6fd5812.webp" src="media/97317c63a4c55d8871a27bd60301ada0.mp4" aria-label="Home island switching to the stormy Mega Storm mode"></video><div class="row"><p class="num">5</p><h3>Mega Storm</h3></div><p>Island exploration opens up, with a new look for home.</p></div>
+<div class="stepc rise" style="--i:1"><video muted loop playsinline preload="auto" poster="media/397c0e46ee218a32b5b05094bd08f4a3.webp" src="media/90c21a32e4d1d1a6d9c797b5e7b7a5b2.mp4" aria-label="Ship sailing a cloud-covered map, revealing islands"></video><div class="row"><p class="num">6</p><h3>Sail and discover</h3></div><p>Clear the clouds on the map and find new islands.</p></div>
+<div class="stepc rise" style="--i:2"><img src="media/8d0ab22118e8906dab48497d38601611.jpg" alt="Ship screen assigning characters to rooms for bonuses"><div class="row"><p class="num">7</p><h3>Customize your ship</h3></div><p>Put characters into ship rooms for extra power.</p></div>
+<div class="stepc rise" style="--i:3"><img src="media/866dccab40fba0c9e1d90d465fb39534.jpg" alt="Digging for treasure on a faction beach: the player taps a marked X in the sand, with daily digs and the island's shared dig count shown"><div class="row"><p class="num">8</p><h3>Social Gameplay</h3></div><p>Work with your alliance and faction to win rewards.</p></div>
+</div>
+</section>
+<section id="growth" data-transition="fade">
+<p class="eyebrow">How it fits together</p>
+<h2 style="margin-top:12px">Every mode powers up your cards and your ship</h2>
+<div class="flow">
+<div class="fcol rise" style="--i:0">
+<p class="small" style="font-weight:800;letter-spacing:2px;transform:translate(0, 37px)">PLAY ANY MODE</p>
+<p class="fchip" style="background:#C23B31;transform:translate(0, 37px)">Harbor Raid</p>
+<p class="fchip" style="background:#C23B31;transform:translate(0, 37px)">Island raids</p>
+<p class="fchip" style="background:#23804A;transform:translate(0, 37px)">Boss fights</p>
+</div>
+<div class="fout rise" style="--i:4;translate:0 59px"><h3>↻ Stronger in every mode</h3><p>Better cards and a better ship win more battles, raids and boss fights, which earn more rewards.</p></div>
+</div>
+<div class="xs xs-arrow-right rise" style="--i:1;width:90px;height:46px;background:#B8925A;position:absolute;top:599px;left:529px"></div>
+<div class="fbox" style="position:absolute;top:288px;left:50%;height:324px;transform:translateX(-50%);box-sizing:border-box"><img class="ph" src="media/b67e4c95640ad9888c472bef3ff631a0.png" alt="Hero card collection with each character’s level and upgrade progress"><div><h3>Character cards</h3><p>Rewards level up your characters.</p></div></div>
+<div class="fbox" style="position:absolute;top:632px;left:640px;height:324px;box-sizing:border-box"><img class="ph" src="media/1181a9d3a1cbca8b3b3061a743942411.png" alt="Ship build screen with a character matched to each room"><div><h3>Your ship</h3><p>Slot characters into rooms. Each room gives a different advantage.</p></div></div>
+<div class="xs xs-arrow-right rise" style="--i:3;width:90px;height:46px;background:#B8925A;position:absolute;top:599px;left:1301px"></div>
+</section>
+<section id="world" data-transition="fade">
+<p class="eyebrow">Around the core</p>
+<h2 style="margin-top:12px">A world to explore, and extra games on the side</h2>
+<div class="halves">
+<div class="half rise" style="--i:0"><div class="imgs"><video muted loop playsinline preload="auto" poster="media/488eadd3ea8fb5c771df41d98736f415.webp" src="media/e6ab91ba75119ef4439d532c48e9a483.mp4" aria-label="Home island switching to the stormy Mega Storm mode"></video><video muted loop playsinline preload="auto" poster="media/397c0e46ee218a32b5b05094bd08f4a3.webp" src="media/90c21a32e4d1d1a6d9c797b5e7b7a5b2.mp4" aria-label="Sailing the Mega Storm map and revealing islands"></video></div><div class="ht"><p class="tagp" style="color:#1F7F86">Explore</p><h3>Discover new islands</h3><p>Sail the Mega Storm map to uncover islands. Each one leads to raids, boss fights or new rewards.</p></div></div>
+<div class="half rise" style="--i:1"><div class="imgs"><img src="media/b4bfb8abe6809eda9ee979f8fa32d7bb.jpg" alt="Carnival Cove, the arcade island on the sea map"><img src="media/c642a06147489c7d18d8e8b847fc0861.jpg" alt="Harbor Arcade feed of player-made minigames with a PLAY button"></div><div class="ht"><p class="tagp" style="color:#1D7F72">On the side</p><h3>Harbor Arcade</h3><p>Player-made minigames for extra rewards. Optional, and short enough to play between battles.</p></div></div>
+</div>
+</section>
+<section id="social" data-transition="fade" style="padding:96px 128px">
+<p class="eyebrow">Social gameplay</p>
+<h2 style="margin-top:12px">Play with and against thousands of real players</h2>
+<div style="display:grid; grid-template-columns:3fr 5fr; gap:40px; margin-top:32px">
+<div class="rise" style="--i:0; background:var(--card); border-radius:26px; padding:24px 26px 26px; display:flex; flex-direction:column; gap:18px">
+<p class="tagp" style="color:#C23B31">Faction war</p>
+<div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:14px">
+<img style="width:100%; height:330px; object-fit:cover; border-radius:18px; border:5px solid #C23B31; box-sizing:border-box" src="media/22fa0ac98a87da6db5cb22e6b2ec4591.jpg" alt="Faction map: red, blue, gold and green factions each hold a corner home harbor, their ships spread across the whole sea, all racing toward a storm-ringed citadel in the center, the hardest and most valuable territory">
+<img style="width:100%; height:330px; object-fit:cover; border-radius:18px; border:5px solid #C23B31; box-sizing:border-box" src="media/4ac7792aa272b78c0563301873b7f6a7.webp" alt="Volcano region on the sea chart, one of the territories factions fight over">
+<img style="width:100%; height:330px; object-fit:cover; border-radius:18px; border:5px solid #C23B31; box-sizing:border-box" src="media/77c7f8114eb8aa191e795e9e84cad4a0.jpg" alt="Island raid: deploying units against another faction's defended island">
+</div>
+<div class="points" style="gap:14px">
+<div class="pt"><p class="num" style="width:40px; height:40px; line-height:40px; font-size:24px; color:var(--card); background:#C23B31">1</p><p style="font-size:24px; line-height:1.3"><b>Huge factions.</b> Each one holds as many players as a normal server.</p></div>
+<div class="pt"><p class="num" style="width:40px; height:40px; line-height:40px; font-size:24px; color:var(--card); background:#C23B31">2</p><p style="font-size:24px; line-height:1.3"><b>Four factions</b> compete for the largest territory.</p></div>
+<div class="pt"><p class="num" style="width:40px; height:40px; line-height:40px; font-size:24px; color:var(--card); background:#C23B31">3</p><p style="font-size:24px; line-height:1.3"><b>Contest islands</b> in quick asynchronous battles against other factions.</p></div>
+</div>
+</div>
+<div class="rise" style="--i:1; background:var(--card); border-radius:26px; padding:24px 26px 26px; display:flex; flex-direction:column; gap:18px">
+<p class="tagp" style="color:#1F7F86">Play together</p>
+<div style="display:grid; grid-template-columns:repeat(5, 1fr); gap:14px">
+<img style="width:100%; height:330px; object-fit:cover; border-radius:18px; border:5px solid #1F7F86; box-sizing:border-box" src="media/04d841ba34bc9d438b731bef2abd3694.jpg" alt="Faction chat with teammates planning a raid and a shared treasure alert">
+<img style="width:100%; height:330px; object-fit:cover; border-radius:18px; border:5px solid #1F7F86; box-sizing:border-box" src="media/37b3181ab37645760051364685563a82.webp" alt="Sailing past newly discovered islands on the Mega Storm chart">
+<img style="width:100%; height:330px; object-fit:cover; border-radius:18px; border:5px solid #1F7F86; box-sizing:border-box" src="media/a36b6cf7d61ebfc98f2e6933dcb86462.jpg" alt="Giant Kraken world boss looming over the player’s ship and allied ships, with a card being dragged onto the deck">
+<img style="width:100%; height:330px; object-fit:cover; border-radius:18px; border:5px solid #1F7F86; box-sizing:border-box" src="media/9fbc22ac1b85eac698013434d29f9772.jpg" alt="Treasure chest found popup with a button to share it to faction chat">
+<img style="width:100%; height:330px; object-fit:cover; border-radius:18px; border:5px solid #1F7F86; box-sizing:border-box" src="media/dec3f4a422c4ce20811eb3e922b48fbb.jpg" alt="Season ruleset screen: Storm Season with unit and faction buffs, rule changes and the monthly rotation">
+</div>
+<div class="points" style="gap:14px">
+<div class="pt"><p class="num" style="width:40px; height:40px; line-height:40px; font-size:24px; color:var(--card); background:#1F7F86">4</p><p style="font-size:24px; line-height:1.3"><b>Alliances</b> team up on limited-time challenges and PvE tasks.</p></div>
+<div class="pt"><p class="num" style="width:40px; height:40px; line-height:40px; font-size:24px; color:var(--card); background:#1F7F86">5</p><p style="font-size:24px; line-height:1.3"><b>Discover new islands</b> with your friends.</p></div>
+<div class="pt"><p class="num" style="width:40px; height:40px; line-height:40px; font-size:24px; color:var(--card); background:#1F7F86">6</p><p style="font-size:24px; line-height:1.3"><b>Take down giant world bosses</b> together with your faction.</p></div>
+<div class="pt"><p class="num" style="width:40px; height:40px; line-height:40px; font-size:24px; color:var(--card); background:#1F7F86">7</p><p style="font-size:24px; line-height:1.3"><b>Dig for treasure</b> and share the rewards with your Alliance.</p></div>
+<div class="pt"><p class="num" style="width:40px; height:40px; line-height:40px; font-size:24px; color:var(--card); background:#1F7F86">8</p><p style="font-size:24px; line-height:1.3"><b>New seasons</b> regularly bring a new meta and rules, improved with player feedback.</p></div>
+</div>
+</div>
+</div>
+</section>
+<section id="glance" data-transition="fade">
+<p class="eyebrow">Summary</p>
+<h2 style="margin-top:12px">What we’re building</h2>
+<div class="tiles" style="grid-template-columns:repeat(5, minmax(0, 1fr)); gap:20px">
+<div class="tile rise" style="--i:0"><img style="height:410px" src="media/91acc89759a802ef8efcb23148413a9b.jpg" alt="Harbor Raid battle"><p class="big" style="font-size:46px">PvP CGP</p><h3>A proven core</h3><p>Real-time 1v1 ship battles, using Turf Master &amp; Clash Royale as the base.</p></div>
+<div class="tile rise" style="--i:1"><img style="height:410px" src="media/397c0e46ee218a32b5b05094bd08f4a3.webp" alt="Ship sailing the sea map, clearing the clouds to reveal islands"><p class="big" style="font-size:46px">Exploration</p><h3>Open sea unlocks</h3><p>New players battle right away and unlock the open sea by account level 3.</p></div>
+<div class="tile rise" style="--i:2"><img style="height:410px" src="media/bc73b86800dc327d27d021160222da10.jpg" alt="Treasure Bay feed showing a player-made beta game, Hexeroid, building on a hex planet, with likes, comments and a PLAY button"><p class="big" style="font-size:46px">UGC</p><h3>More gameplay</h3><p>Platform for playing all types of game modes and content.</p></div>
+<div class="tile rise" style="--i:3"><img style="height:410px" src="media/1181a9d3a1cbca8b3b3061a743942411.png" alt="Ship rooms with characters slotted in"><p class="big" style="font-size:46px">Meta</p><h3>Progression to grow</h3><p>Every mode powers up your character cards and your ship.</p></div>
+<div class="tile rise" style="--i:4"><img style="height:410px" src="media/8069904376747df60f7bc30b0ad227bb.jpg" alt="Faction members gathering at a treasure chest one player dug up, each claiming a share of the rewards"><p class="big" style="font-size:46px">Social</p><h3>Real player ties</h3><p>Creating social ties with other real players.</p></div>
+</div>
+</section>
+<section id="close" class="statement">
+<p class="eyebrow rise" style="--i:0; color:#14213D">Summary</p>
+<h1 class="rise" style="--i:1; margin-top:16px; width:1500px">A real time strategy game, with a world to grow in.</h1>
+<div class="takes">
+<div class="take rise" style="--i:2"><h3 style="transform:translate(-2px, -1px)">Established core</h3><p>Clash Royale’s formula with Turf Master learnings as ship battles.</p></div>
+<div class="take rise" style="--i:3"><h3>Easing into first session</h3><p>PvP battling as the main experience, the open sea after CGP.</p></div>
+<div class="take rise" style="--i:4"><h3>One progression</h3><p>Three modes, all powering the same cards and ship.</p></div>
+</div>
+</section>
+</div>
+<div id="nav"><button id="pv" aria-label="Previous slide">‹</button><span id="ct"></span><button id="nx" aria-label="Next slide">›</button></div>
+<script>
+const S=[...document.querySelectorAll('#stage>section')],st=document.getElementById('stage'),ct=document.getElementById('ct');let i=0;
+function fit(){const k=Math.min(innerWidth/1920,innerHeight/1080);st.style.transform=`scale(${k}) translate(-50%,-50%)`;}
+function go(n){i=Math.max(0,Math.min(S.length-1,n));S.forEach((s,j)=>{s.classList.toggle('on',j===i);s.querySelectorAll('video').forEach(v=>{if(j===i){v.currentTime=0;v.play().catch(()=>{})}else v.pause()})});ct.textContent=(i+1)+' / '+S.length;history.replaceState(null,'','#'+(i+1));}
+addEventListener('resize',fit);fit();
+addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();go(i+1)}else if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();go(i-1)}else if(e.key==='Home')go(0);else if(e.key==='End')go(S.length-1);else if(e.key==='f')document.documentElement.requestFullscreen?.()});
+document.getElementById('pv').onclick=()=>go(i-1);document.getElementById('nx').onclick=()=>go(i+1);
+st.addEventListener('click',e=>{go(e.clientX<innerWidth/3?i-1:i+1)});
+let tx=null;addEventListener('touchstart',e=>tx=e.touches[0].clientX);addEventListener('touchend',e=>{if(tx===null)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>40)go(d<0?i+1:i-1);tx=null});
+go((parseInt(location.hash.slice(1))||1)-1);
+</script>
+</body></html>
