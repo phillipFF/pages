@@ -1,0 +1,530 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dec 4 Playtest Review</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400..800&family=Inter:wght@400;600&display=swap">
+<style>
+html,body{margin:0;height:100%;background:#0B1F26;overflow:hidden}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center center}
+#stage>section{position:absolute;inset:0;width:1920px;height:1080px;display:none;overflow:hidden}
+#stage>section.on{display:block}
+#stage>section *{box-sizing:border-box}
+#stage>section img{display:block}
+aside.notes{display:none}
+#ui{position:fixed;bottom:14px;right:18px;display:flex;gap:8px;align-items:center;font:500 14px/1 Inter,Arial,sans-serif;color:#B9D0D4;z-index:5}
+#ui button{background:#173A45;color:#EEF3F2;border:0;border-radius:8px;padding:8px 12px;font:inherit;cursor:pointer}
+#ui button:focus-visible{outline:2px solid #F07A61}
+#notes{position:fixed;left:18px;right:18px;bottom:56px;max-height:30vh;overflow:auto;background:#0F2A33ee;color:#DCE8E9;font:15px/1.5 Inter,Arial,sans-serif;padding:14px 18px;border-radius:10px;display:none;z-index:5}
+:root {
+  --sea: #0F2A33;
+  --mist: #EEF3F2;
+  --foam: #FBFCFA;
+  --coral: #D9472F;
+  --teal: #1A7F86;
+  --ink: #12303A;
+  --body: #3E5560;
+  --body-dark: #B9D0D4;
+  --r5: #D9472F;
+  --r4: #1A7F86;
+  --r3: #9FBCC1;
+  --r2: #CCDADD;
+  --r1: #E2EAEC;
+  --line: #CFDCDF;
+}
+body { font-family: 'Inter', Arial, sans-serif; color: var(--ink); }
+section { padding: 128px; background: var(--mist); box-sizing: border-box; }
+section.dark { background: var(--sea); color: var(--foam); }
+section.foam { background: var(--foam); }
+section.foot { padding: 128px 128px 160px; }
+
+h1, h2, h3 { font-family: 'Bricolage Grotesque', Georgia, sans-serif; margin: 0; }
+h1 { font-size: 120px; font-weight: 800; line-height: 1.0; letter-spacing: -2px; }
+h2 { font-size: 64px; font-weight: 700; line-height: 1.08; color: var(--ink); }
+.dark h2 { color: var(--foam); }
+h3 { font-size: 40px; font-weight: 700; line-height: 1.15; }
+p { margin: 0; font-size: 28px; line-height: 1.4; color: var(--body); }
+.dark p { color: var(--body-dark); }
+.eyebrow { font-size: 24px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; color: var(--coral); }
+.dark .eyebrow { color: #F07A61; }
+.lede { font-size: 32px; line-height: 1.4; }
+.small { font-size: 24px; line-height: 1.35; }
+.source { position: absolute; left: 128px; bottom: 64px; width: 1664px; font-size: 24px; color: #5E747D; }
+.dark .source { color: #8FAAB0; }
+
+.head { display: flex; flex-direction: column; gap: 16px; }
+.stack { display: flex; flex-direction: column; gap: 40px; height: 100%; }
+
+/* Cover */
+.cover-wrap { display: flex; gap: 72px; height: 100%; align-items: center; }
+.cover-text { display: flex; flex-direction: column; gap: 32px; width: 760px; }
+.cover-shots { display: flex; gap: 20px; align-items: center; }
+.cover-shots img { object-fit: contain; border-radius: 20px; }
+
+/* Big numbers */
+.bigs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
+.big { display: flex; flex-direction: column; gap: 12px; border-top: 4px solid var(--teal); padding-top: 28px; }
+.big .num { font-family: 'Bricolage Grotesque', Georgia, sans-serif; font-size: 120px; font-weight: 800; line-height: 1; color: var(--ink); }
+.big .num.hot { color: var(--coral); }
+.big .lbl { font-size: 32px; line-height: 1.3; color: var(--ink); font-weight: 600; }
+.big .sub { font-size: 24px; color: var(--body); }
+
+/* Horizontal score bars */
+.hbars { display: flex; flex-direction: column; gap: 36px; }
+.hrow { display: grid; grid-template-columns: 360px 1fr 160px; gap: 32px; align-items: center; }
+.hrow .gname { font-size: 36px; font-weight: 600; color: var(--ink); }
+.hrow .gname .was { display: block; font-size: 24px; font-weight: 400; color: var(--body); margin-top: 4px; }
+.track { height: 64px; background: var(--r1); border-radius: 8px; overflow: hidden; display: flex; }
+.fill { height: 64px; }
+.hrow .val { font-family: 'Bricolage Grotesque', Georgia, sans-serif; font-size: 64px; font-weight: 800; text-align: right; color: var(--ink); }
+.fill.grow { animation: grow 700ms cubic-bezier(.2,.7,.2,1) both; transform-origin: left center; }
+@keyframes grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+/* Table */
+table.score { width: 100%; font-size: 26px; color: var(--ink); font-variant-numeric: tabular-nums; }
+table.score th { text-align: right; font-weight: 600; color: var(--body); }
+table.score th.l, table.score td.l { text-align: left; }
+table.score td { text-align: right; }
+table.score tr.band { background: #E3ECEC; }
+.best { color: var(--coral); font-weight: 700; }
+
+/* Profile cards */
+.cards3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+.pcard { background: var(--foam); border-radius: 20px; padding: 40px; display: flex; flex-direction: column; gap: 22px; }
+.pcard .tag { font-size: 24px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--teal); }
+.pcard .tag.low { color: var(--coral); }
+.pcard .stat { font-family: 'Bricolage Grotesque', Georgia, sans-serif; font-size: 72px; font-weight: 800; line-height: 1; color: var(--ink); }
+.pcard .what { font-size: 28px; line-height: 1.35; color: var(--ink); }
+.pcard hr { border: 0; border-top: 2px solid var(--line); margin: 6px 0; width: 100%; }
+
+/* Stacked distribution bars */
+.legend { display: flex; gap: 32px; flex-wrap: wrap; }
+.legend .k { display: flex; gap: 12px; align-items: center; }
+.legend .sw { width: 28px; height: 28px; border-radius: 6px; }
+.legend p { font-size: 24px; }
+.dist { display: flex; flex-direction: column; gap: 20px; }
+.dgroup { display: flex; flex-direction: column; gap: 16px; }
+.drow { display: grid; grid-template-columns: 330px 1fr 200px; gap: 28px; align-items: center; }
+.drow .gname { font-size: 28px; font-weight: 600; color: var(--ink); }
+.drow .val { font-size: 28px; font-weight: 600; text-align: right; color: var(--ink); }
+.stackbar { display: flex; height: 52px; border-radius: 8px; overflow: hidden; background: var(--r1); }
+.seg { height: 52px; }
+.seg.s5 { background: var(--r5); }
+.seg.s4 { background: var(--r4); }
+.seg.s3 { background: var(--r3); }
+.seg.s2 { background: var(--r2); }
+.seg.s1 { background: var(--r1); }
+.thin .stackbar, .thin .seg { height: 40px; }
+.qhead { font-size: 28px; font-weight: 600; color: var(--teal); letter-spacing: 1px; }
+
+/* Game deep dives */
+.deep { display: flex; gap: 64px; height: 100%; }
+.shots { display: flex; gap: 16px; align-items: flex-start; }
+.shots img { height: 824px; object-fit: contain; border-radius: 18px; background: var(--sea); }
+.deep-text { display: flex; flex-direction: column; gap: 28px; flex: 1; min-width: 0; }
+.chips { display: flex; flex-wrap: wrap; gap: 12px; }
+.chip { font-size: 24px; padding: 8px 18px; border-radius: 999px; background: #DCE8E9; color: var(--ink); }
+.chip.warn { background: #F6DDD6; }
+.col2 { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+.blk { display: flex; flex-direction: column; gap: 14px; }
+.blk .lab { font-size: 24px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--teal); }
+.blk .lab.warn { color: var(--coral); }
+.quote { font-family: 'Bricolage Grotesque', Georgia, sans-serif; font-size: 36px; font-weight: 600; line-height: 1.25; color: var(--ink); border-left: 6px solid var(--coral); padding-left: 28px; }
+.kpis { display: flex; gap: 40px; }
+.kpi { display: flex; flex-direction: column; gap: 4px; }
+.kpi .n { font-family: 'Bricolage Grotesque', Georgia, sans-serif; font-size: 56px; font-weight: 800; line-height: 1; color: var(--ink); }
+.kpi .t { font-size: 24px; color: var(--body); }
+
+/* Next steps */
+.steps { display: grid; grid-template-columns: repeat(2, 1fr); gap: 32px; }
+.step { background: #173A45; border-radius: 20px; padding: 40px; display: flex; flex-direction: column; gap: 16px; }
+.step h3 { color: var(--foam); }
+.step p { color: var(--body-dark); }
+.step .who { font-size: 24px; font-weight: 600; color: #F07A61; letter-spacing: 2px; text-transform: uppercase; }
+
+.rise { animation: rise 600ms ease-out both; animation-delay: calc(var(--i, 0) * 120ms); }
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+
+section{margin:0}
+h1,h2,h3,p,ul,ol{margin:0}
+</style></head><body>
+<div id="stage">
+<section id="cover" class="dark" data-transition="fade">
+<div class="cover-wrap">
+<div class="cover-text">
+<p class="eyebrow">Internal prototype playtest · Dec 2, 2026</p>
+<h1>Dec 4 Playtest Review</h1>
+<p class="lede">Harbor Raid, Boarding Bid and Treasure Rush TD, rated by 12 teammates on fun, replay, depth, D1 retention and how happy we’d be to keep building each one.</p>
+</div>
+<div class="cover-shots">
+<img class="rise" style="--i:1;width:240px;height:480px" src="img/hr_3v3.jpg" alt="Harbor Raid 3v3 battle with three ships">
+<img class="rise" style="--i:2;width:197px;height:480px" src="img/bb.jpg" alt="Boarding Bid slot board with two ships fighting">
+<img class="rise" style="--i:3;width:334px;height:480px" src="img/tr.jpg" alt="Treasure Rush TD ship deck with a tower defense path">
+</div>
+</div>
+<aside class="notes">Survey: Internal Prototype Feedback Form, Dec 04 round. 12 responses, all submitted Dec 2. Every respondent rated all three games. This round asked more than the November forms: strategic depth, one-more-match hook, meta progression room, theme fit, product positioning fit, a D1 retention estimate, and three team-enthusiasm questions.</aside>
+</section>
+<section id="verdict" class="foam">
+<div class="stack" style="justify-content:space-between">
+<div class="head">
+<p class="eyebrow">The verdict</p>
+<h2>Harbor Raid is the team’s pick</h2>
+</div>
+<div class="bigs">
+<div class="big rise" style="--i:1">
+<p class="num hot">8 of 12</p>
+<p class="lbl">picked Harbor Raid as their favorite game this week</p>
+<p class="sub">Boarding Bid got the other 4. Treasure Rush TD got none.</p>
+</div>
+<div class="big rise" style="--i:2">
+<p class="num">4.58</p>
+<p class="lbl">theme fit out of 5, the best score of any game on any question</p>
+<p class="sub">11 of 12 rated it 4 or 5.</p>
+</div>
+<div class="big rise" style="--i:3">
+<p class="num">6 of 12</p>
+<p class="lbl">would keep playing Harbor Raid for a month or more</p>
+<p class="sub">Boarding Bid: 1. Treasure Rush TD: 2.</p>
+</div>
+</div>
+<p class="lede">Boarding Bid has the strongest “one more match” hook and Treasure Rush TD the most strategic depth, but Harbor Raid is the only game strong across fun, replay, theme and team enthusiasm.</p>
+</div>
+<aside class="notes">Favorite was a single choice this round (in November it was multi-select), so 8 of 12 is a clear majority. Theme fit 4.58 is the highest average on any rating question for any game.</aside>
+</section>
+<section id="score" class="foot">
+<div class="stack">
+<div class="head">
+<p class="eyebrow">Overall score</p>
+<h2>Same weights as November: Harbor Raid pulls ahead</h2>
+</div>
+<div class="hbars" style="margin-top:24px">
+<div class="hrow">
+<p class="gname">Harbor Raid<span class="was">Nov 27: 72.4</span></p>
+<div class="track"><div class="fill grow" style="width:75.4%;background:var(--coral)"></div></div>
+<p class="val">75.4</p>
+</div>
+<div class="hrow">
+<p class="gname">Boarding Bid<span class="was">Nov 27: 67.7</span></p>
+<div class="track"><div class="fill grow" style="width:65.7%;background:var(--teal);animation-delay:120ms"></div></div>
+<p class="val">65.7</p>
+</div>
+<div class="hrow">
+<p class="gname">Treasure Rush TD<span class="was">Nov 20: 65.3</span></p>
+<div class="track"><div class="fill grow" style="width:51.8%;background:var(--teal);animation-delay:240ms"></div></div>
+<p class="val">51.8</p>
+</div>
+</div>
+<p class="small" style="margin-top:16px">Score out of 100: fun average 30% · rated fun 4–5 20% · replay 25% · favorite vote 15% · theme fit + meta room 10%. Each part is scaled so its lowest possible answer is 0 and its highest is 100.</p>
+</div>
+<p class="source">Theme fit and meta room stand in for November’s “fit” and “potential” questions. Favorite was multi-pick in November and single-pick now, and each round had a different group.</p>
+<aside class="notes">Harbor Raid: fun 4.17, 75% rated 4–5, replay average 3.92 on the five-step scale, 8 of 12 favorite votes, theme fit 4.58, meta room 4.17. Boarding Bid: fun 4.17, 92% rated 4–5, replay 3.17, 4 favorite votes, theme 3.00, meta 3.08. Treasure Rush TD: fun 3.58, 50% rated 4–5, replay 3.42, no favorite votes, theme 3.67, meta 4.17. Treasure Rush’s drop is mostly the favorite vote: it had 5 of 8 picks in November when players could choose several games.</aside>
+</section>
+<section id="scorecard" class="foam">
+<div class="stack" style="gap:24px">
+<h2>Scorecard: every question, every game</h2>
+<table class="score">
+<tr><th class="l" style="width:46%;padding:7px 16px">Question (averages out of 5)</th><th style="width:18%">Harbor Raid</th><th style="width:18%">Boarding Bid</th><th style="width:18%">Treasure Rush TD</th></tr>
+<tr><td class="l">Fun</td><td class="best">4.17 ▲</td><td class="best">4.17 ▲</td><td>3.58</td></tr>
+<tr><td class="l">Rated fun 4–5</td><td>75%</td><td class="best">92% ▲</td><td>50%</td></tr>
+<tr><td class="l">Would play a week or more</td><td class="best">50% ▲</td><td class="best">50% ▲</td><td>42%</td></tr>
+<tr><td class="l">Would play a month or more</td><td class="best">50% ▲</td><td>8%</td><td>17%</td></tr>
+<tr><td class="l">Strategic depth</td><td>3.17</td><td>2.92</td><td class="best">4.42 ▲</td></tr>
+<tr><td class="l">“One more match” hook</td><td>3.42</td><td class="best">4.50 ▲</td><td>2.83</td></tr>
+<tr><td class="l">Room for meta progression</td><td class="best">4.17 ▲</td><td>3.08</td><td class="best">4.17 ▲</td></tr>
+<tr><td class="l">Fit with our theme</td><td class="best">4.58 ▲</td><td>3.00</td><td>3.67</td></tr>
+<tr><td class="l">Fit with product positioning</td><td class="best">4.33 ▲</td><td>2.90</td><td>3.67</td></tr>
+<tr><td class="l">D1 retention estimate (average)</td><td class="best">30% ▲</td><td>27%</td><td>23%</td></tr>
+<tr><td class="l">Happy to keep developing it</td><td class="best">4.17 ▲</td><td>3.67</td><td>3.75</td></tr>
+<tr><td class="l">Would show friends and family</td><td class="best">3.67 ▲</td><td>3.42</td><td>3.50</td></tr>
+<tr><td class="l">Would play it every day</td><td class="best">4.08 ▲</td><td>3.50</td><td>3.83</td></tr>
+<tr><td class="l">Favorite game votes</td><td class="best">8 ▲</td><td>4</td><td>0</td></tr>
+</table>
+<p class="small">▲ marks the best score on each row. 12 responses per game.</p>
+</div>
+<aside class="notes">Product positioning: 3 people answered “I don’t know the product positioning” for Harbor Raid and Treasure Rush TD, and 2 for Boarding Bid, so those averages come from 9–10 answers. D1 retention is the average of the midpoints of each person’s range (for example 20–29% counts as 25%); one person answered “Not enough information” for Boarding Bid and Treasure Rush TD.</aside>
+</section>
+<section id="profiles">
+<div class="stack" style="gap:48px">
+<div class="head">
+<p class="eyebrow">Three different strengths</p>
+<h2>Each game wins a different test</h2>
+</div>
+<div class="cards3">
+<div class="pcard rise" style="--i:1">
+<h3>Harbor Raid</h3>
+<p class="tag">Strongest · Theme fit</p>
+<p class="stat">4.58</p>
+<p class="what">11 of 12 rated it 4 or 5. Ships, open sea and raiding feel like our game.</p>
+<hr>
+<p class="tag low">Weakest · Strategic depth</p>
+<p class="stat">3.17</p>
+<p class="what">Players place cards “when they are available” rather than for a reason.</p>
+</div>
+<div class="pcard rise" style="--i:2">
+<h3>Boarding Bid</h3>
+<p class="tag">Strongest · “One more match”</p>
+<p class="stat">4.50</p>
+<p class="what">7 of 12 gave the hook a 5, the most of any game on any question.</p>
+<hr>
+<p class="tag low">Weakest · Strategic depth</p>
+<p class="stat">2.92</p>
+<p class="what">Matches come down to “RNG and spamming rerolls”. Positioning fit is low too (2.90).</p>
+</div>
+<div class="pcard rise" style="--i:3">
+<h3>Treasure Rush TD</h3>
+<p class="tag">Strongest · Strategic depth</p>
+<p class="stat">4.42</p>
+<p class="what">All 12 rated it 4 or 5. Sun and moon abilities and ship blueprints stand out.</p>
+<hr>
+<p class="tag low">Weakest · “One more match”</p>
+<p class="stat">2.83</p>
+<p class="what">Half the group rated the hook a 2. Matches feel busy and tiring.</p>
+</div>
+</div>
+</div>
+<aside class="notes">The three games are close to complementary: Harbor Raid has the setting and social appeal, Boarding Bid the moment-to-moment pull, Treasure Rush TD the depth. That shapes the next-steps slide.</aside>
+</section>
+<section id="funhook" class="foam">
+<div class="stack" style="gap:36px">
+<div class="head">
+<p class="eyebrow">Fun and pull</p>
+<h2>Boarding Bid hooks hardest; Harbor Raid has the most 5s for fun</h2>
+</div>
+<div class="legend">
+<div class="k"><div class="sw" style="background:var(--r5)"></div><p>5</p></div>
+<div class="k"><div class="sw" style="background:var(--r4)"></div><p>4</p></div>
+<div class="k"><div class="sw" style="background:var(--r3)"></div><p>3</p></div>
+<div class="k"><div class="sw" style="background:var(--r2)"></div><p>2</p></div>
+<div class="k"><div class="sw" style="background:var(--r1);border:2px solid var(--line)"></div><p>1</p></div>
+</div>
+<div class="dgroup">
+<p class="qhead">How fun is the core gameplay?</p>
+<div class="drow"><p class="gname">Harbor Raid</p><div class="stackbar"><div class="seg s5" style="width:41.67%"></div><div class="seg s4" style="width:33.33%"></div><div class="seg s3" style="width:25%"></div></div><p class="val">4.17 · 5 fives</p></div>
+<div class="drow"><p class="gname">Boarding Bid</p><div class="stackbar"><div class="seg s5" style="width:33.33%"></div><div class="seg s4" style="width:58.33%"></div><div class="seg s2" style="width:8.34%"></div></div><p class="val">4.17 · 4 fives</p></div>
+<div class="drow"><p class="gname">Treasure Rush TD</p><div class="stackbar"><div class="seg s5" style="width:16.67%"></div><div class="seg s4" style="width:33.33%"></div><div class="seg s3" style="width:41.67%"></div><div class="seg s2" style="width:8.33%"></div></div><p class="val">3.58 · 2 fives</p></div>
+</div>
+<div class="dgroup">
+<p class="qhead">How strong is the “one more match” hook?</p>
+<div class="drow"><p class="gname">Harbor Raid</p><div class="stackbar"><div class="seg s5" style="width:8.33%"></div><div class="seg s4" style="width:50%"></div><div class="seg s3" style="width:25%"></div><div class="seg s2" style="width:8.33%"></div><div class="seg s1" style="width:8.34%"></div></div><p class="val">3.42 · 1 five</p></div>
+<div class="drow"><p class="gname">Boarding Bid</p><div class="stackbar"><div class="seg s5" style="width:58.33%"></div><div class="seg s4" style="width:33.33%"></div><div class="seg s3" style="width:8.34%"></div></div><p class="val">4.50 · 7 fives</p></div>
+<div class="drow"><p class="gname">Treasure Rush TD</p><div class="stackbar"><div class="seg s5" style="width:8.33%"></div><div class="seg s4" style="width:16.67%"></div><div class="seg s3" style="width:25%"></div><div class="seg s2" style="width:50%"></div></div><p class="val">2.83 · 1 five</p></div>
+</div>
+</div>
+<aside class="notes">Bars show the share of the 12 players who gave each rating, highest rating on the left. Boarding Bid has the most consistent fun: 11 of 12 rated it 4 or 5. Harbor Raid has more 5s (5 vs 4) but also three 3s.</aside>
+</section>
+<section id="replay">
+<div class="stack" style="gap:44px">
+<div class="head">
+<p class="eyebrow">Replayability</p>
+<h2>Half the team would play Harbor Raid for a month or more</h2>
+</div>
+<div class="legend">
+<div class="k"><div class="sw" style="background:var(--r5)"></div><p>A month or more</p></div>
+<div class="k"><div class="sw" style="background:var(--r4)"></div><p>A week</p></div>
+<div class="k"><div class="sw" style="background:var(--r3)"></div><p>A few days</p></div>
+<div class="k"><div class="sw" style="background:var(--r2)"></div><p>A day</p></div>
+<div class="k"><div class="sw" style="background:var(--r1);border:2px solid var(--line)"></div><p>Less than a day</p></div>
+</div>
+<div class="dgroup" style="gap:28px">
+<div class="drow"><p class="gname">Harbor Raid</p><div class="stackbar"><div class="seg s5" style="width:50%"></div><div class="seg s3" style="width:41.67%"></div><div class="seg s2" style="width:8.33%"></div></div><p class="val">6 month+</p></div>
+<div class="drow"><p class="gname">Boarding Bid</p><div class="stackbar"><div class="seg s5" style="width:8.33%"></div><div class="seg s4" style="width:41.67%"></div><div class="seg s3" style="width:16.67%"></div><div class="seg s2" style="width:25%"></div><div class="seg s1" style="width:8.33%"></div></div><p class="val">1 month+</p></div>
+<div class="drow"><p class="gname">Treasure Rush TD</p><div class="stackbar"><div class="seg s5" style="width:16.67%"></div><div class="seg s4" style="width:25%"></div><div class="seg s3" style="width:50%"></div><div class="seg s1" style="width:8.33%"></div></div><p class="val">2 month+</p></div>
+</div>
+<div class="cards3" style="margin-top:12px">
+<p class="small"><b>Harbor Raid splits in two.</b> Six players see a month or more, five see only a few days. The long-term group points to sea exploration and team battles.</p>
+<p class="small"><b>Boarding Bid peaks at a week.</b> Players expect a strong first week but worry about long-term retention: “like a mini game when I have time”.</p>
+<p class="small"><b>Treasure Rush TD lasts a few days</b> for most. Fans of the genre would stay; others find it “very brain intensive”.</p>
+</div>
+</div>
+<aside class="notes">Question: How much replayability does this gameplay offer? Harbor Raid answers: 6 a month or more, 5 a few days, 1 a day. Boarding Bid: 1 month or more, 5 a week, 2 a few days, 3 a day, 1 less than a day. Treasure Rush TD: 2 month or more, 3 a week, 6 a few days, 1 less than a day. In the November rounds the same idea was asked with slightly different labels.</aside>
+</section>
+<section id="d1" class="foam">
+<div class="stack" style="gap:40px">
+<div class="head">
+<p class="eyebrow">D1 retention estimate</p>
+<h2>Only Harbor Raid drew guesses of 40% or more from several people</h2>
+</div>
+<table class="score" style="font-size:28px">
+<tr><th class="l" style="width:22%;padding:10px 16px">Responses per range</th><th style="width:11%">Below 10%</th><th style="width:11%">10–19%</th><th style="width:11%">20–29%</th><th style="width:11%">30–39%</th><th style="width:11%">40–49%</th><th style="width:11%">50%+</th><th style="width:12%">Average</th></tr>
+<tr><td class="l">Harbor Raid</td><td>0</td><td>4</td><td>2</td><td>3</td><td class="best">2</td><td class="best">1</td><td class="best">30%</td></tr>
+<tr><td class="l">Boarding Bid</td><td>0</td><td>2</td><td>7</td><td>0</td><td>2</td><td>0</td><td>27%</td></tr>
+<tr><td class="l">Treasure Rush TD</td><td>1</td><td>4</td><td>2</td><td>4</td><td>0</td><td>0</td><td>23%</td></tr>
+</table>
+<div class="cards3">
+<div class="blk"><p class="lab">Harbor Raid</p><p class="small">“Being able to jump into combat that’s already started is very innovative and a big selling point.”</p></div>
+<div class="blk"><p class="lab">Boarding Bid</p><p class="small">“Many players might see the mechanic and uninstall quickly.” Others call it easy to start but worry about the long term.</p></div>
+<div class="blk"><p class="lab">Treasure Rush TD</p><p class="small">“The people who love the genre will love this. Everyone else will think it is too hard.”</p></div>
+</div>
+</div>
+<aside class="notes">Question: With this as the main gameplay, what D1 retention could a complete product realistically achieve? Average uses each range’s midpoint (Below 10% = 5%, 50%+ = 55%). One person answered “Not enough information” for Boarding Bid and Treasure Rush TD. Harbor Raid’s guesses spread widely, from 10–19% to 50%+: the low guesses mention combat polish and keeping D3 and D7 retention, the high ones mention social play and how many modes the sea can hold.</aside>
+</section>
+<section id="team">
+<div class="stack" style="gap:32px">
+<div class="head">
+<p class="eyebrow">Team enthusiasm</p>
+<h2>The team most wants to keep building Harbor Raid</h2>
+</div>
+<div class="dist thin" style="gap:32px">
+<div class="dgroup" style="gap:10px">
+<p class="qhead">How happy would you be to keep developing it over the next few months?</p>
+<div class="drow"><p class="gname">Harbor Raid</p><div class="stackbar"><div class="seg grow" style="width:83.4%;background:var(--coral)"></div></div><p class="val">4.17 · 9 of 12</p></div>
+<div class="drow"><p class="gname">Boarding Bid</p><div class="stackbar"><div class="seg grow" style="width:73.4%;background:var(--teal)"></div></div><p class="val">3.67 · 6 of 12</p></div>
+<div class="drow"><p class="gname">Treasure Rush TD</p><div class="stackbar"><div class="seg grow" style="width:75%;background:var(--teal)"></div></div><p class="val">3.75 · 7 of 12</p></div>
+</div>
+<div class="dgroup" style="gap:10px">
+<p class="qhead">How likely are you to play it every day while you work here?</p>
+<div class="drow"><p class="gname">Harbor Raid</p><div class="stackbar"><div class="seg grow" style="width:81.6%;background:var(--coral)"></div></div><p class="val">4.08 · 9 of 12</p></div>
+<div class="drow"><p class="gname">Boarding Bid</p><div class="stackbar"><div class="seg grow" style="width:70%;background:var(--teal)"></div></div><p class="val">3.50 · 5 of 12</p></div>
+<div class="drow"><p class="gname">Treasure Rush TD</p><div class="stackbar"><div class="seg grow" style="width:76.6%;background:var(--teal)"></div></div><p class="val">3.83 · 8 of 12</p></div>
+</div>
+<div class="dgroup" style="gap:10px">
+<p class="qhead">How likely are you to show it to friends and family?</p>
+<div class="drow"><p class="gname">Harbor Raid</p><div class="stackbar"><div class="seg grow" style="width:73.4%;background:var(--coral)"></div></div><p class="val">3.67 · 6 of 12</p></div>
+<div class="drow"><p class="gname">Boarding Bid</p><div class="stackbar"><div class="seg grow" style="width:68.4%;background:var(--teal)"></div></div><p class="val">3.42 · 6 of 12</p></div>
+<div class="drow"><p class="gname">Treasure Rush TD</p><div class="stackbar"><div class="seg grow" style="width:70%;background:var(--teal)"></div></div><p class="val">3.50 · 6 of 12</p></div>
+</div>
+</div>
+</div>
+<aside class="notes">Bars show the average out of 5; the number after the dot is how many of 12 rated it 4 or 5. Harbor Raid leads all three questions. Showing friends and family is the weakest of the three for every game, which is normal for internal prototypes with placeholder art.</aside>
+</section>
+<section id="harbor" class="foam">
+<div class="deep">
+<div class="shots">
+<img src="img/hr_3v3.jpg" alt="Harbor Raid 3v3 team battle between ships" style="width:349px;height:700px">
+<img src="img/hr_boss.jpg" alt="Harbor Raid co-op Kraken boss fight" style="width:349px;height:700px">
+</div>
+<div class="deep-text" style="gap:24px">
+<h2>Harbor Raid</h2>
+<p class="lede">Keep the sea and the co-op battles. Make every card placement a real choice.</p>
+<div class="kpis">
+<div class="kpi"><p class="n">4.17</p><p class="t">fun</p></div>
+<div class="kpi"><p class="n">4.58</p><p class="t">theme fit</p></div>
+<div class="kpi"><p class="n">3.17</p><p class="t">strategic depth</p></div>
+<div class="kpi"><p class="n">8</p><p class="t">favorite votes</p></div>
+</div>
+<div class="col2">
+<div class="blk"><p class="lab">Keep</p><div class="chips"><p class="chip">Open-sea exploration ×4</p><p class="chip">Co-op and team battles ×4</p><p class="chip">Boss and PvE fights ×2</p></div></div>
+<div class="blk"><p class="lab warn">Fix</p><div class="chips"><p class="chip warn">No clear reason to place a card ×3</p><p class="chip warn">Too many options to read ×2</p><p class="chip warn">Slow sailing, small map ×2</p></div></div>
+</div>
+<div class="blk"><p class="lab">Who it’s for</p><div class="chips"><p class="chip">Social and party players ×4</p><p class="chip">Clash Royale players ×3</p><p class="chip">SLG and 4X players ×3</p></div></div>
+<p class="quote">“This seems like the best bet for the future of the company.”</p>
+</div>
+</div>
+<aside class="notes">×N is how many players brought up that theme in “If you could keep only one part”, “If you could improve only one part” and “Who is the strongest target audience”. Other requests: voice chat, ship customization, better boarding controls, a story or IP background, and giving alliance-level orders in team fights. One player noted that adding so many Mega Storm variations makes this a less even comparison with single-mode prototypes.</aside>
+</section>
+<section id="boarding" class="foam">
+<div class="deep">
+<div class="shots">
+<img src="img/bb.jpg" alt="Boarding Bid slot board with hero symbols and the two ships fighting above" style="width:288px;height:700px">
+<img src="img/bb2.jpg" alt="Boarding Bid mid-match with a mostly empty slot board" style="width:288px;height:700px">
+</div>
+<div class="deep-text" style="gap:24px">
+<h2>Boarding Bid</h2>
+<p class="lede">The strongest pull of the three, but players see it as a feature more than a full game.</p>
+<div class="kpis">
+<div class="kpi"><p class="n">4.50</p><p class="t">“one more match”</p></div>
+<div class="kpi"><p class="n">92%</p><p class="t">rated fun 4–5</p></div>
+<div class="kpi"><p class="n">2.92</p><p class="t">strategic depth</p></div>
+<div class="kpi"><p class="n">2.90</p><p class="t">positioning fit</p></div>
+</div>
+<div class="col2">
+<div class="blk"><p class="lab">Keep</p><div class="chips"><p class="chip">Slot spinning with auto-lock ×4</p><p class="chip">Custom signature ×2</p><p class="chip">Hero combos ×1</p></div></div>
+<div class="blk"><p class="lab warn">Fix</p><div class="chips"><p class="chip warn">Rerolling beats strategy ×4</p><p class="chip warn">Readability and UI ×2</p><p class="chip warn">Deck doesn’t change play ×1</p></div></div>
+</div>
+<div class="blk"><p class="lab">Who it’s for</p><div class="chips"><p class="chip">Casual, easy-to-learn players ×5</p><p class="chip">Gambling-adjacent players ×3</p></div></div>
+<p class="quote">“Really good side feature.” Three players suggested it as a minigame inside a bigger game.</p>
+</div>
+</div>
+<aside class="notes">Minigame suggestions: “integrate as a minigame into the core game”, “Really good side feature”, and using the slot as “mini game templates for UGC”. Fix ideas from players: smarter auto-lock (one tap to save all matching icons, never reroll crystals), abilities or power-ups between spins, more hero synergy such as bonuses for a line of three different heroes, an easier bot, and a bigger board than 3×3.</aside>
+</section>
+<section id="treasure" class="foam">
+<div class="deep">
+<div class="shots" style="flex-direction:column">
+<img src="img/tr.jpg" alt="Treasure Rush TD battle on the ship deck, wave 5" style="width:281px;height:404px">
+<img src="img/tr_blueprint.jpg" alt="Treasure Rush TD ship blueprint editor with a path to the chest" style="width:281px;height:404px">
+</div>
+<div class="deep-text" style="gap:24px">
+<h2>Treasure Rush TD</h2>
+<p class="lede">The deepest game, built for tower defense fans. Most players found it too busy to want another match.</p>
+<div class="kpis">
+<div class="kpi"><p class="n">4.42</p><p class="t">strategic depth</p></div>
+<div class="kpi"><p class="n">4.17</p><p class="t">meta progression room</p></div>
+<div class="kpi"><p class="n">2.83</p><p class="t">“one more match”</p></div>
+<div class="kpi"><p class="n">0</p><p class="t">favorite votes</p></div>
+</div>
+<div class="col2">
+<div class="blk"><p class="lab">Keep</p><div class="chips"><p class="chip">Sun and moon abilities ×3</p><p class="chip">Ship blueprint customization ×2</p><p class="chip">Defend + harass ability split ×2</p></div></div>
+<div class="blk"><p class="lab warn">Fix</p><div class="chips"><p class="chip warn">Too busy, too much to read ×6</p><p class="chip warn">Constant repositioning is tiring ×2</p><p class="chip warn">Ability effects unclear ×1</p></div></div>
+</div>
+<div class="blk"><p class="lab">Who it’s for</p><div class="chips"><p class="chip">Tower defense players, 9 of 9 answers</p><p class="chip">Hardcore strategy players ×3</p></div></div>
+<p class="quote">“The people who love the genre will love this. Everyone else will think it is too hard.”</p>
+</div>
+</div>
+<aside class="notes">Ideas from players: an auto-cast option so players can relax while experts still micro, sun and moon as a separate mode with plain TD as the core, a wave preview like Plants vs. Zombies to slow the pacing, one map on screen instead of two, and a clearer view of the enemy ship. One player noted the day-night cycle doesn’t feel tied to the nautical setting.</aside>
+</section>
+<section id="trend" class="foot">
+<div class="stack" style="gap:44px">
+<div class="head">
+<p class="eyebrow">Since November</p>
+<h2>Harbor Raid and Boarding Bid gained; Treasure Rush TD slipped</h2>
+</div>
+<table class="score" style="font-size:30px">
+<tr><th class="l" style="width:24%;padding:14px 16px">Game</th><th style="width:19%">Fun average</th><th style="width:19%">Rated fun 4–5</th><th style="width:19%">Would play a week+</th><th style="width:19%">Overall score</th></tr>
+<tr><td class="l">Harbor Raid</td><td class="best">3.92 → 4.17</td><td>83% → 75%</td><td>58% → 50%</td><td class="best">72.4 → 75.4</td></tr>
+<tr><td class="l">Boarding Bid</td><td class="best">4.08 → 4.17</td><td class="best">67% → 92%</td><td class="best">33% → 50%</td><td>67.7 → 65.7</td></tr>
+<tr><td class="l">Treasure Rush TD</td><td>3.88 → 3.58</td><td>63% → 50%</td><td>38% → 42%</td><td>65.3 → 51.8</td></tr>
+</table>
+<div class="cards3">
+<p class="small"><b>Harbor Raid’s long-term pull doubled:</b> players who’d stay a month or more went from 3 of 12 to 6 of 12.</p>
+<p class="small"><b>Boarding Bid’s fun firmed up</b> (11 of 12 now rate it 4–5), but its overall score fell with fewer favorite votes.</p>
+<p class="small"><b>Treasure Rush TD lost the most:</b> 5 of 8 picked it as a favorite in November, none this round.</p>
+</div>
+</div>
+<p class="source">Coral marks a gain. November: Harbor Raid and Boarding Bid from Nov 27 (12 responses), Treasure Rush TD from Nov 20 (8). Groups, question wording and the favorite question (multi-pick then, single-pick now) differ between rounds.</p>
+<aside class="notes">Treat these as directional. The November rounds asked a smaller set of questions and let people pick several favorites, which inflates favorite shares compared with this single-pick round.</aside>
+</section>
+<section id="next" class="dark">
+<div class="stack" style="gap:48px">
+<div class="head">
+<p class="eyebrow">Suggested next steps</p>
+<h2>Build on Harbor Raid and borrow the best of the other two</h2>
+</div>
+<div class="steps">
+<div class="step rise" style="--i:1">
+<p class="who">Harbor Raid</p>
+<h3>Make it the lead prototype</h3>
+<p class="small">8 of 12 favorite votes, best theme fit, and the game the team most wants to build. First fix: give each card a clear job (ram, board, defend) so placing it is a decision.</p>
+</div>
+<div class="step rise" style="--i:2">
+<p class="who">Boarding Bid</p>
+<h3>Fold the slot into Harbor Raid</h3>
+<p class="small">It has the strongest hook (4.50) but the weakest positioning fit (2.90). Three players already suggested it as a minigame or side feature.</p>
+</div>
+<div class="step rise" style="--i:3">
+<p class="who">Treasure Rush TD</p>
+<h3>Carry over the ship blueprints</h3>
+<p class="small">Blueprint customization was a top “keep”, and Harbor Raid players asked for ship customization. Pause the full TD or simplify it with auto-cast and fewer abilities.</p>
+</div>
+<div class="step rise" style="--i:4">
+<p class="who">Whole team</p>
+<h3>Share the product positioning</h3>
+<p class="small">2–3 people per game answered “I don’t know the product positioning”. A one-page brief before the next playtest makes that question count.</p>
+</div>
+</div>
+</div>
+<aside class="notes">These are suggestions drawn from the survey answers, not decisions. The Boarding Bid and Treasure Rush TD steps come directly from players’ own “keep” and “add” answers.</aside>
+</section>
+</div>
+<div id="notes"></div>
+<div id="ui"><button id="prev" aria-label="Previous slide">&#8592;</button><span id="count"></span><button id="next" aria-label="Next slide">&#8594;</button><button id="nbtn" aria-label="Toggle speaker notes">Notes</button></div>
+<script>
+const S=[...document.querySelectorAll('#stage>section')];const stage=document.getElementById('stage');
+let i=Math.max(0,Math.min(S.length-1,(parseInt((location.hash.match(/slide-(\d+)/)||[])[1])||1)-1));let notes=false;
+function fit(){const k=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform=`translate(-50%,-50%) scale(${k})`;}
+function show(n){i=Math.max(0,Math.min(S.length-1,n));S.forEach((s,j)=>s.classList.toggle('on',j===i));
+document.getElementById('count').textContent=(i+1)+' / '+S.length;history.replaceState(null,'','#slide-'+(i+1));
+const a=S[i].querySelector('aside.notes');const nb=document.getElementById('notes');nb.textContent=a?a.textContent.trim():'';nb.style.display=notes&&a?'block':'none';}
+addEventListener('resize',fit);fit();show(i);
+addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();show(i+1)}else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();show(i-1)}else if(e.key==='Home')show(0);else if(e.key==='End')show(S.length-1);else if(e.key==='n')toggle();});
+function toggle(){notes=!notes;show(i)}
+document.getElementById('prev').onclick=()=>show(i-1);document.getElementById('next').onclick=()=>show(i+1);document.getElementById('nbtn').onclick=toggle;
+stage.addEventListener('click',()=>show(i+1));
+</script></body></html>
