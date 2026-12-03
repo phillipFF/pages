@@ -267,7 +267,7 @@ add("foam", `<div class="stack" style="gap:30px">
 add("", `<div class="stack" style="gap:30px">
   <div class="head"><p class="eyebrow">Replayability</p><h2>How long would you keep playing?</h2></div>
   ${legend(REPL)}
-  <div class="drows">${SHORT.map(g => `<div class="drow"><p class="g">${g.name}</p>${bar(g.rep, g.name, REPL)}<p class="v"><b>${pct(hi(g.rep), sum(g.rep))}%</b> week+</p></div>`).join('')}</div>
+  <div class="drows">${SHORT.map(g => `<div class="drow"><p class="g">${g.name}</p>${bar(g.rep, g.name, REPL)}<p class="v"><b>${Math.round(100 * hi(g.rep))}%</b> week+</p></div>`).join('')}</div>
 </div>`, "Harbor Raid is the most replayable: 58% would play a week or more, and 3 of 12 a month or longer. Harbor Survivors is the clearest gap between fun and replay: highest fun, but only 17% would play a week or more.");
 
 const COLS = [
@@ -299,7 +299,7 @@ SHORT.forEach((g, i) => {
       <div class="kpis">
         <div class="kpi"><p class="n">${pct(g.fun[3]+g.fun[4], n)}%</p><p class="t">rated fun 4–5</p></div>
         <div class="kpi"><p class="n hot">${g.fun[4]}</p><p class="t">“Extremely fun” votes</p></div>
-        <div class="kpi"><p class="n">${pct(hi(g.rep), n)}%</p><p class="t">would play a week+</p></div>
+        <div class="kpi"><p class="n">${Math.round(100 * hi(g.rep))}%</p><p class="t">would play a week+</p></div>
         <div class="kpi"><p class="n">${g.fav}</p><p class="t">favorite picks</p></div>
       </div>
       <div class="col2">
