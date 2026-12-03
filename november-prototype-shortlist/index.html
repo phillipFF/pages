@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>November Prototype Shortlist</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400..800&family=Inter:wght@400;600&display=swap">
+<style>
+:root {
+  --sea: #0F2A33; --mist: #EEF3F2; --foam: #FBFCFA; --coral: #D9472F; --teal: #1A7F86;
+  --ink: #12303A; --body: #3E5560; --body-dark: #B9D0D4;
+  --r5: #D9472F; --r4: #1A7F86; --r3: #9FBCC1; --r2: #CCDADD; --r1: #E2EAEC; --line: #CFDCDF;
+  --fav: #D9912A; --fp: #7C929A;
+}
+html, body { margin: 0; height: 100%; background: #0B1F26; overflow: hidden; }
+#stage { position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px; transform-origin: center center; font-family: 'Inter', Arial, sans-serif; color: var(--ink); }
+#stage > section { position: absolute; inset: 0; width: 1920px; height: 1080px; display: none; overflow: hidden; padding: 128px; background: var(--mist); box-sizing: border-box; }
+#stage > section.on { display: block; }
+#stage * { box-sizing: border-box; }
+#stage img { display: block; }
+section.dark { background: var(--sea) !important; color: var(--foam); }
+section.foam { background: var(--foam) !important; }
+aside.notes { display: none; }
+
+h1, h2, h3, p, ul { margin: 0; }
+h1, h2, h3 { font-family: 'Bricolage Grotesque', Georgia, sans-serif; }
+h1 { font-size: 120px; font-weight: 800; line-height: 1; letter-spacing: -2px; }
+h2 { font-size: 64px; font-weight: 700; line-height: 1.08; }
+.dark h2 { color: var(--foam); }
+h3 { font-size: 40px; font-weight: 700; line-height: 1.15; }
+p { font-size: 28px; line-height: 1.4; color: var(--body); }
+.dark p { color: var(--body-dark); }
+.eyebrow { font-size: 24px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; color: var(--coral); }
+.dark .eyebrow { color: #F07A61; }
+.lede { font-size: 32px; }
+.small { font-size: 24px; line-height: 1.35; }
+.source { position: absolute; left: 128px; bottom: 64px; width: 1664px; font-size: 22px; color: #5E747D; }
+.dark .source { color: #8FAAB0; }
+.head { display: flex; flex-direction: column; gap: 16px; }
+.stack { display: flex; flex-direction: column; gap: 40px; height: 100%; }
+
+.cover-wrap { display: flex; gap: 64px; height: 100%; align-items: center; }
+.cover-text { display: flex; flex-direction: column; gap: 32px; width: 820px; }
+.cover-shots { display: flex; gap: 20px; align-items: center; }
+.cover-shots img { height: 520px; object-fit: contain; border-radius: 18px; }
+
+.bigs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 36px; }
+.big { display: flex; flex-direction: column; gap: 12px; border-top: 4px solid var(--teal); padding-top: 24px; }
+.big .rk { font-size: 24px; font-weight: 600; color: var(--teal); letter-spacing: 2px; text-transform: uppercase; }
+.big .nm { font-family: 'Bricolage Grotesque', Georgia, sans-serif; font-size: 44px; font-weight: 800; line-height: 1.05; color: var(--ink); }
+.big .num { font-family: 'Bricolage Grotesque', Georgia, sans-serif; font-size: 96px; font-weight: 800; line-height: 1; color: var(--coral); }
+.big .sub { font-size: 24px; line-height: 1.35; }
+
+.legend { display: flex; gap: 28px; flex-wrap: wrap; }
+.legend span { display: inline-flex; gap: 10px; align-items: center; font-size: 24px; color: var(--body); }
+.legend i { width: 26px; height: 26px; border-radius: 6px; display: inline-block; }
+.drows { display: flex; flex-direction: column; gap: 14px; }
+.drow { display: grid; grid-template-columns: 330px 1fr 220px; gap: 28px; align-items: center; }
+.drow .g { font-size: 28px; font-weight: 600; color: var(--ink); }
+.drow .g small { font-size: 22px; font-weight: 400; color: var(--body); margin-left: 8px; }
+.drow .v { font-size: 28px; font-weight: 600; text-align: right; color: var(--ink); font-variant-numeric: tabular-nums; }
+.drow .v b { color: var(--coral); }
+.sbar { display: flex; height: 52px; border-radius: 8px; overflow: hidden; background: var(--r1); }
+.sbar > div { height: 100%; display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 600; color: #fff; overflow: hidden; }
+.sbar .s3, .sbar .s2, .sbar .s1 { color: var(--ink); }
+.grow { animation: grow 700ms cubic-bezier(.2,.7,.2,1) both; transform-origin: left center; }
+@keyframes grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+table.score { width: 100%; border-collapse: collapse; font-size: 26px; color: var(--ink); font-variant-numeric: tabular-nums; }
+table.score th { text-align: right; font-weight: 600; font-size: 22px; color: var(--body); padding: 10px 14px; vertical-align: bottom; border-bottom: 2px solid var(--line); }
+table.score td { text-align: right; padding: 14px 14px; border-bottom: 1px solid var(--line); }
+table.score th:first-child, table.score td:first-child { text-align: left; }
+table.score td:first-child { font-weight: 600; }
+td.best { color: var(--coral); font-weight: 700; }
+
+.deep { display: flex; gap: 64px; height: 100%; }
+.shotbox { width: 600px; height: 824px; flex: none; background: var(--sea); border-radius: 22px; display: flex; align-items: center; justify-content: center; padding: 24px; position: relative; }
+.shotbox img { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 10px; }
+.shotbox .rank { position: absolute; top: 20px; left: 20px; width: 64px; height: 64px; border-radius: 50%; background: var(--coral); color: #fff; font: 800 32px/64px 'Bricolage Grotesque', sans-serif; text-align: center; }
+.deep-text { display: flex; flex-direction: column; gap: 26px; flex: 1; min-width: 0; }
+.deep-text .verdict { font-size: 30px; font-weight: 600; color: var(--teal); }
+.kpis { display: flex; gap: 44px; }
+.kpi { display: flex; flex-direction: column; gap: 4px; }
+.kpi .n { font-family: 'Bricolage Grotesque', Georgia, sans-serif; font-size: 60px; font-weight: 800; line-height: 1; color: var(--ink); }
+.kpi .n.hot { color: var(--coral); }
+.kpi .t { font-size: 22px; color: var(--body); }
+.col2 { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; }
+.blk { display: flex; flex-direction: column; gap: 12px; }
+.lab { font-size: 22px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--teal); }
+.lab.warn { color: var(--coral); }
+.blk ul { padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.blk li { font-size: 26px; line-height: 1.3; color: var(--ink); padding-left: 30px; position: relative; }
+.blk li::before { content: "+"; position: absolute; left: 0; top: 0; font-weight: 700; color: var(--teal); }
+.chips { display: flex; flex-wrap: wrap; gap: 10px; }
+.chip { font-size: 22px; padding: 6px 16px; border-radius: 999px; background: #DCE8E9; color: var(--ink); }
+.quote { font-family: 'Bricolage Grotesque', Georgia, sans-serif; font-size: 34px; font-weight: 600; line-height: 1.25; color: var(--ink); border-left: 6px solid var(--coral); padding-left: 26px; }
+.nexttxt { font-size: 24px; line-height: 1.4; }
+
+.lists { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; }
+.trow { display: grid; grid-template-columns: 40px 300px 1fr 80px; gap: 16px; align-items: center; }
+.trow .n { font-size: 24px; color: var(--body); text-align: right; font-variant-numeric: tabular-nums; }
+.trow .nm { font-size: 26px; font-weight: 600; color: var(--ink); line-height: 1.15; }
+.trow .nm small { display: block; font-size: 20px; font-weight: 400; color: var(--body); }
+.trow.out .nm { color: var(--body); font-weight: 400; }
+.trow .v { font-size: 26px; font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
+.trow .sbar { height: 34px; }
+.lrows { display: flex; flex-direction: column; gap: 12px; }
+
+.steps { display: grid; grid-template-columns: repeat(2, 1fr); gap: 32px; }
+.step { background: #173A45; border-radius: 20px; padding: 40px; display: flex; flex-direction: column; gap: 14px; }
+.step h3 { color: var(--foam); }
+.step .who { font-size: 22px; font-weight: 600; color: #F07A61; letter-spacing: 2px; text-transform: uppercase; }
+
+.rise { animation: rise 600ms ease-out both; animation-delay: calc(var(--i, 0) * 120ms); }
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+@media (prefers-reduced-motion: reduce) { .rise, .grow { animation: none; } }
+
+#ui { position: fixed; bottom: 14px; right: 18px; display: flex; gap: 8px; align-items: center; font: 500 14px/1 Inter, Arial, sans-serif; color: #B9D0D4; z-index: 5; }
+#ui button { background: #173A45; color: #EEF3F2; border: 0; border-radius: 8px; padding: 8px 12px; font: inherit; cursor: pointer; }
+#ui button:focus-visible { outline: 2px solid #F07A61; }
+#notes { position: fixed; left: 18px; right: 18px; bottom: 56px; max-height: 30vh; overflow: auto; background: #0F2A33ee; color: #DCE8E9; font: 15px/1.5 Inter, Arial, sans-serif; padding: 14px 18px; border-radius: 10px; display: none; z-index: 5; }
+</style></head><body>
+<div id="stage"></div>
+<div id="notes"></div>
+<div id="ui"><button id="prev" aria-label="Previous slide">&#8592;</button><span id="count"></span><button id="next" aria-label="Next slide">&#8594;</button><button id="nbtn" aria-label="Toggle speaker notes">Notes</button></div>
+<script>
+{
+// ---------- Data (Nov 20 and Nov 27 internal prototype feedback forms) ----------
+const SHORT = [
+  { name: "Harbor Raid", img: "img/2.webp", alt: "Harbor Raid island battles and ship-to-ship fight", wk: "Nov 27", fun: [0,1,1,8,2], rep: [0,2,3,4,3], fit: 4.42, pot: 4.33, fav: 7,
+    verdict: "The most consistent fun, the best replay and the best fit.",
+    why: ["Exploring islands and fighting different boats", "Ship customization and building", "Clash Royale-style strategy at sea; ramming is a lot of fun"],
+    tags: [["Combat", 3], ["Exploration", 2], ["Ship customization", 1], ["Strategy", 1]],
+    quote: "Strategy, Clash Royale mechanics in a ship context, ramming is a lot of fun.",
+    next: "Refine ship battle, fix island-defense bugs, add more units and card customization, and work out the Megastorm integration." },
+  { name: "Boarding Bid", img: "img/1.png", alt: "Boarding Bid slot board under two fighting ships", wk: "Nov 27", fun: [0,0,4,3,5], rep: [0,2,6,3,1], fit: 3.33, pot: 3.42, fav: 9,
+    verdict: "The most “Extremely fun” votes and the most-picked favorite.",
+    why: ["A simple, addictive slot loop anyone can play right away", "Randomness makes every spin feel different", "Quick rounds make you feel you can do better next time"],
+    tags: [["Randomness", 4], ["Simple to play", 3], ["Addictive", 1]],
+    quote: "Slot mechanic is addicting and simple.",
+    next: "Replay is the weak spot (“could get repetitive”). Let characters and cards change what the slot rolls, and add more gold sinks." },
+  { name: "Treasure Rush TD", img: "img/3.png", alt: "Treasure Rush TD path on the ship deck with heroes and troops", wk: "Nov 20", fun: [0,0,3,3,2], rep: [0,2,3,1,2], fit: 3.71, pot: 3.88, fav: 5,
+    verdict: "The highest share of 5s for fun among the Nov 20 games.",
+    why: ["Many ways to build an optimal layout", "Path setup, unit placement and upgrade paths", "PvP against different opponents was really fun"],
+    tags: [["Strategy and layout", 4], ["PvP and opponents", 2], ["Progression", 2], ["Randomness", 1]],
+    quote: "Lots of different ways to strategize and create an optimal layout. PvP was really fun.",
+    next: "Players may settle on one optimal build. Add attack options in the async loop, more map and pathing choices, and late-game balance." },
+  { name: "Slot Squad", img: "img/4.png", alt: "Slot Squad slot reels with heroes fighting on a ship", wk: "Nov 20", fun: [0,0,2,5,1], rep: [0,1,4,3,0], fit: 3.38, pot: 3.75, fav: 4,
+    verdict: "Steady fun: three in four players rated it 4 or 5.",
+    why: ["Slot randomness keeps each round fresh", "Chasing the perfect jackpot combo", "Relaxing to play"],
+    tags: [["Randomness", 4], ["Combos", 2], ["Builds", 1], ["Relaxing", 1]],
+    quote: "RNG RNG RNG.",
+    next: "The quick ship mode works; island mode felt like “too much”. Show players how well they're doing, and let them edit the slot between rounds." },
+  { name: "Harbor Survivors", img: "img/7.webp", alt: "Harbor Survivors squad of riders charging across a grassy field", wk: "Nov 27", fun: [0,0,2,6,4], rep: [0,2,8,2,0], fit: 2.67, pot: 3.17, fav: 3,
+    verdict: "The highest fun average of any game, but most expect to play it only a few days.",
+    why: ["Fast arcade action: clearing the whole screen feels great", "Ability synergies and build variety", "Colorful and easy to pick up"],
+    tags: [["Builds and synergies", 2], ["Arcade feel", 2], ["Easy to play", 1], ["Characters", 1]],
+    quote: "Really fun killing everything on the screen and moving fast.",
+    next: "Weakest fit with the existing game on the shortlist. Players want more and crazier abilities, screen-wide effects, character selection and deeper combat." },
+  { name: "Wreck the Ship", img: "img/5.png", alt: "Wreck the Ship multi-deck pirate ship with cannons", wk: "Nov 27", fun: [0,0,4,7,1], rep: [0,3,4,4,1], fit: 4.17, pot: 4.25, fav: 3,
+    verdict: "Second-best fit and potential: a strong idea held back by controls.",
+    why: ["A unique ship combat experience", "Ship building combined with combat micro", "Easy to start, with more to learn underneath"],
+    tags: [["Ship combat", 3], ["Ship building", 1], ["Easy to learn", 1], ["Visuals", 1]],
+    quote: "Can see a path here. Very fun and interesting.",
+    next: "Controls, camera and UX. Players also suggested a first-person aiming mode for firing cannons." },
+  { name: "Match-3 Broadside", img: "img/8.png", alt: "Match-3 Broadside gem board below two ships", wk: "Nov 20", fun: [0,1,2,4,1], rep: [0,1,5,2,0], fit: 2.88, pot: 3.12, fav: 2,
+    verdict: "Solid fun, but a weak fit with the existing game.",
+    why: ["Every board is different, so it takes a while to feel old", "Feels like you can always do better", "Randomness and breaking the opponent's combos"],
+    tags: [["Randomness", 2], ["Unique boards", 1], ["Combos", 1], ["Strategy", 1]],
+    quote: "Feels like you can always do better.",
+    next: "Some found it too fast and timing-heavy, and the enemy's garbage blocks frustrated one player. Try hero cards in place of the four colors, and special blocks." },
+  { name: "Lane Clash", img: "img/6.png", alt: "Lane Clash three lanes with cards to play", wk: "Nov 20", fun: [0,1,3,4,0], rep: [1,2,2,2,1], fit: 3.62, pot: 3.50, fav: 4,
+    verdict: "Liked by half the group, but nobody rated it Extremely fun.",
+    why: ["Easy to play with a low barrier to entry", "Fast async rounds play like a guessing game", "Chasing the perfect card combo and draw"],
+    tags: [["Randomness", 3], ["Card combos", 2], ["Strategy", 2], ["Easy to play", 1]],
+    quote: "Easy to play with low barrier of entry.",
+    next: "Card text is hard to read. Add card variety and deeper strategy, such as more information about the opponent." },
+];
+const ALL = [
+  { name: "Harbor Raid", fun: [0,1,1,8,2], rep: [0,2,3,4,3], wk: "Nov 27", fav: 7, fit: 4.42, pot: 4.33 },
+  { name: "Boarding Bid", fun: [0,0,4,3,5], rep: [0,2,6,3,1], wk: "Nov 27", fav: 9, fit: 3.33, pot: 3.42 },
+  { name: "Dream Voyage", fun: [0,0,8,4,0], rep: [0,4,5,1,2], wk: "Nov 27", fav: 1, fit: 3.92, pot: 3.83 },
+  { name: "Dice Armada", fun: [1,1,6,4,0], rep: [2,3,6,1,0], wk: "Nov 27", fav: 1, fit: 3.08, pot: 3.25 },
+  { name: "Battleship Volley", fun: [1,4,7,0,0], rep: [2,4,5,1,0], wk: "Nov 27", fav: 0, fit: 3.67, pot: 3.33 },
+  { name: "Harbor Survivors", fun: [0,0,2,6,4], rep: [0,2,8,2,0], wk: "Nov 27", fav: 3, fit: 2.67, pot: 3.17 },
+  { name: "Tide Duel", fun: [0,2,9,1,0], rep: [0,3,9,0,0], wk: "Nov 27", fav: 3, fit: 3.50, pot: 3.33 },
+  { name: "Plank Raiders", fun: [0,5,5,9,1], rep: [1,6,5,6,2], wk: "Nov 20 & 27", fav: 5, fit: 4.25, pot: 3.90 },
+  { name: "Fleet Wars", fun: [1,2,5,4,0], rep: [1,5,6,0,0], wk: "Nov 27", fav: 1, fit: 3.50, pot: 3.17 },
+  { name: "Wreck the Ship", fun: [0,0,4,7,1], rep: [0,3,4,4,1], wk: "Nov 27", fav: 3, fit: 4.17, pot: 4.25 },
+  { name: "Treasure Rush TD", fun: [0,0,3,3,2], rep: [0,2,3,1,2], wk: "Nov 20", fav: 5, fit: 3.71, pot: 3.88 },
+  { name: "Lane Clash", fun: [0,1,3,4,0], rep: [1,2,2,2,1], wk: "Nov 20", fav: 4, fit: 3.62, pot: 3.50 },
+  { name: "Match-3 Broadside", fun: [0,1,2,4,1], rep: [0,1,5,2,0], wk: "Nov 20", fav: 2, fit: 2.88, pot: 3.12 },
+  { name: "Slot Squad", fun: [0,0,2,5,1], rep: [0,1,4,3,0], wk: "Nov 20", fav: 4, fit: 3.38, pot: 3.75 },
+];
+
+// ---------- Helpers ----------
+const sum = a => a.reduce((x, y) => x + y, 0);
+const pct = (a, n) => Math.round(100 * a / n);
+const avg = d => d.reduce((s, c, i) => s + c * (i + 1), 0) / sum(d);
+const hi = d => (d[3] + d[4]) / sum(d);
+const sc = v => (v - 1) / 4;
+const parts = g => [
+  ["Fun average", "var(--r5)", 30 * sc(avg(g.fun))],
+  ["Rated fun 4–5", "var(--r4)", 20 * hi(g.fun)],
+  ["Replay average", "var(--r3)", 25 * sc(avg(g.rep))],
+  ["Favorite", "var(--fav)", 15 * g.fav / sum(g.fun)],
+  ["Fit + potential", "var(--fp)", 5 * sc(g.fit) + 5 * sc(g.pot)],
+];
+const score = g => sum(parts(g).map(p => p[2]));
+SHORT.sort((a, b) => score(b) - score(a));
+const SET = new Set(SHORT.map(g => g.name));
+const FUNL = ["1 Not fun", "2", "3", "4", "5 Extremely fun"];
+const REPL = ["Not even one round", "One day", "A few days", "One week", "A month or longer"];
+const bar = (d, name, labels, cls = "") => {
+  const n = sum(d);
+  return `<div class="sbar ${cls}" role="img" aria-label="${name}: ${[4,3,2,1,0].filter(i => d[i]).map(i => `${d[i]} ${labels[i]}`).join(', ')}">` +
+    [4,3,2,1,0].filter(i => d[i]).map(i => `<div class="s${i+1}" style="width:${100*d[i]/n}%;background:var(--r${i+1})">${pct(d[i], n)}%</div>`).join('') + `</div>`;
+};
+const legend = labels => `<div class="legend">${[4,3,2,1,0].map(i => `<span><i style="background:var(--r${i+1})${i === 0 ? ';outline:2px solid var(--line)' : ''}"></i>${labels[i]}</span>`).join('')}</div>`;
+const rankBy = (list, key) => [...list].sort((a, b) => {
+  const x = [avg(a[key]), a[key][4] / sum(a[key]), hi(a[key])], y = [avg(b[key]), b[key][4] / sum(b[key]), hi(b[key])];
+  for (let i = 0; i < 3; i++) if (Math.abs(x[i] - y[i]) > 1e-9) return y[i] - x[i];
+  return 0;
+});
+
+// ---------- Slides ----------
+const slides = [];
+const add = (cls, html, notes) => slides.push(`<section class="${cls}">${html}${notes ? `<aside class="notes">${notes}</aside>` : ''}</section>`);
+
+add("dark", `<div class="cover-wrap">
+  <div class="cover-text">
+    <p class="eyebrow">Internal prototype playtests · Nov 20 &amp; Nov 27, 2026</p>
+    <h1>November Prototype Shortlist</h1>
+    <p class="lede">Eight prototypes from two playtest rounds, ranked with fun first, then replay, favorite picks, and fit with the existing game.</p>
+  </div>
+  <div class="cover-shots">
+    <img class="rise" style="--i:1;width:218px" src="img/1.png" alt="Boarding Bid">
+    <img class="rise" style="--i:2;width:388px" src="img/3.png" alt="Treasure Rush TD">
+    <img class="rise" style="--i:3;width:290px" src="img/4.png" alt="Slot Squad">
+  </div>
+</div>`, "Sources: Internal Prototype Feedback Form, Nov 20 round (8 responses: Treasure Rush TD, Lane Clash, Match-3 Broadside, Slot Squad, Plank Raiders) and Nov 27 round (12 responses: Harbor Raid, Boarding Bid, Dream Voyage, Dice Armada, Battleship Volley, Harbor Survivors, Tide Duel, Plank Raiders, Fleet Wars, Wreck the Ship). The shortlist is the eight games picked for review; More Details covers all 14.");
+
+const top4 = SHORT.slice(0, 4);
+const blurbs = {
+  "Harbor Raid": "83% rated fun 4–5; best replay and fit",
+  "Boarding Bid": "5 “Extremely fun” votes and 9 of 12 favorite picks",
+  "Treasure Rush TD": "25% rated it a 5; 5 of 8 favorite picks",
+  "Slot Squad": "75% rated fun 4–5; driven by slot randomness",
+};
+add("foam", `<div class="stack" style="justify-content:space-between">
+  <div class="head"><p class="eyebrow">The verdict</p><h2>The top four, ranked by overall score</h2></div>
+  <div class="bigs">${top4.map((g, i) => `<div class="big rise" style="--i:${i+1}"><p class="rk">#${i+1}</p><p class="nm">${g.name}</p><p class="num">${score(g).toFixed(1)}</p><p class="sub">${blurbs[g.name]}</p></div>`).join('')}</div>
+  <p class="lede">Harbor Raid leads because it is strong on every measure. Boarding Bid draws the most extreme fun, but players expect it to get repetitive.</p>
+</div>`, "Overall score out of 100: fun average 30%, share rating fun 4–5 20%, replay average 25%, share picking it as a favorite 15%, fit with the existing game and iteration potential 10% (5% each). Each part is scaled so its lowest possible answer is 0 and its highest 100.");
+
+add("", `<div class="stack" style="gap:34px">
+  <div class="head"><p class="eyebrow">Overall score</p><h2>All eight shortlisted games</h2></div>
+  <div class="legend">${parts(SHORT[0]).map(p => `<span><i style="background:${p[1]}"></i>${p[0]}</span>`).join('')}</div>
+  <div class="lrows" style="gap:16px">${SHORT.map((g, i) => `<div class="trow"><span class="n">${i+1}</span><p class="nm">${g.name}<small>${sum(g.fun)} players · ${g.wk}</small></p><div class="sbar grow" style="animation-delay:${i*80}ms" role="img" aria-label="${g.name} score ${score(g).toFixed(1)}">${parts(g).map(p => `<div style="width:${p[2]}%;background:${p[1]}"></div>`).join('')}</div><span class="v">${score(g).toFixed(1)}</span></div>`).join('')}</div>
+</div>
+<p class="source">Weights: fun average 30% · rated fun 4–5 20% · replay average 25% · favorite 15% · fit + potential 10%.</p>`, "Match-3 Broadside and Lane Clash both round to 54.2; treat them as tied.");
+
+add("foam", `<div class="stack" style="gap:30px">
+  <div class="head"><p class="eyebrow">Fun</p><h2>How fun is the core gameplay?</h2></div>
+  ${legend(FUNL)}
+  <div class="drows">${SHORT.map(g => `<div class="drow"><p class="g">${g.name}</p>${bar(g.fun, g.name, FUNL)}<p class="v"><b>${g.fun[4]} fives</b> · ${avg(g.fun).toFixed(2)}</p></div>`).join('')}</div>
+</div>`, "Boarding Bid has the most 5s (5 of 12). Harbor Raid and Harbor Survivors both have 83% rating 4–5; Harbor Survivors has the highest average (4.17).");
+
+add("", `<div class="stack" style="gap:30px">
+  <div class="head"><p class="eyebrow">Replayability</p><h2>How long would you keep playing?</h2></div>
+  ${legend(REPL)}
+  <div class="drows">${SHORT.map(g => `<div class="drow"><p class="g">${g.name}</p>${bar(g.rep, g.name, REPL)}<p class="v"><b>${pct(hi(g.rep), sum(g.rep))}%</b> week+</p></div>`).join('')}</div>
+</div>`, "Harbor Raid is the most replayable: 58% would play a week or more, and 3 of 12 a month or longer. Harbor Survivors is the clearest gap between fun and replay: highest fun, but only 17% would play a week or more.");
+
+const COLS = [
+  ["Fun avg", g => avg(g.fun), v => v.toFixed(2)],
+  ["Fun 5s", g => g.fun[4] / sum(g.fun), v => Math.round(v*100) + "%"],
+  ["Fun 4–5", g => hi(g.fun), v => Math.round(v*100) + "%"],
+  ["Replay avg", g => avg(g.rep), v => v.toFixed(2)],
+  ["Week+", g => hi(g.rep), v => Math.round(v*100) + "%"],
+  ["Favorite", g => g.fav / sum(g.fun), v => Math.round(v*100) + "%"],
+  ["Fit", g => g.fit, v => v.toFixed(2)],
+  ["Potential", g => g.pot, v => v.toFixed(2)],
+  ["Players", g => sum(g.fun), v => v, true],
+];
+const colVals = COLS.map(c => SHORT.map(c[1]));
+add("foam", `<div class="stack" style="gap:28px">
+  <h2>Scorecard</h2>
+  <table class="score"><tr><th>Game</th>${COLS.map(c => `<th>${c[0]}</th>`).join('')}</tr>
+  ${SHORT.map((g, r) => `<tr><td>${g.name}</td>${COLS.map((c, k) => { const v = colVals[k][r]; const best = !c[3] && c[2](v) === c[2](Math.max(...colVals[k])); return `<td class="${best ? 'best' : ''}">${c[2](v)}${best ? ' ▲' : ''}</td>`; }).join('')}</tr>`).join('')}</table>
+  <p class="small">▲ marks the best score in each column. Fit and potential are averages out of 5.</p>
+</div>`, "Week+ means the player expects to keep playing for a week or longer. Favorite is the share who listed the game among their favorites; the November forms allowed several picks.");
+
+SHORT.forEach((g, i) => {
+  const n = sum(g.fun);
+  add(i % 2 ? "" : "foam", `<div class="deep">
+    <div class="shotbox"><span class="rank">${i+1}</span><img src="${g.img}" alt="${g.alt}"></div>
+    <div class="deep-text">
+      <div class="head" style="gap:10px"><p class="eyebrow">${g.wk} · ${n} players · score ${score(g).toFixed(1)}</p><h2>${g.name}</h2></div>
+      <p class="verdict">${g.verdict}</p>
+      <div class="kpis">
+        <div class="kpi"><p class="n">${pct(g.fun[3]+g.fun[4], n)}%</p><p class="t">rated fun 4–5</p></div>
+        <div class="kpi"><p class="n hot">${g.fun[4]}</p><p class="t">“Extremely fun” votes</p></div>
+        <div class="kpi"><p class="n">${pct(hi(g.rep), n)}%</p><p class="t">would play a week+</p></div>
+        <div class="kpi"><p class="n">${g.fav}</p><p class="t">favorite picks</p></div>
+      </div>
+      <div class="col2">
+        <div class="blk"><p class="lab">Why players like it</p><ul>${g.why.map(w => `<li>${w}</li>`).join('')}</ul></div>
+        <div class="blk"><p class="lab">What drives replay</p><div class="chips">${g.tags.map(t => `<p class="chip">${t[0]} ×${t[1]}</p>`).join('')}</div></div>
+      </div>
+      <p class="quote">“${g.quote}”</p>
+      <div class="blk"><p class="lab warn">Iterate next</p><p class="nexttxt">${g.next}</p></div>
+    </div>
+  </div>`, `${g.name}: fun average ${avg(g.fun).toFixed(2)}, replay average ${avg(g.rep).toFixed(2)}, fit ${g.fit.toFixed(2)}, potential ${g.pot.toFixed(2)}. Tags count how many players mentioned each theme in “What drives its replayability?”; the grouping is approximate.`);
+});
+
+const tlist = (key, labels) => rankBy(ALL, key).slice(0, 10).map((g, i) => `<div class="trow${SET.has(g.name) ? '' : ' out'}"><span class="n">${i+1}</span><p class="nm">${g.name}<small>${sum(g[key])} players · ${g.wk}${SET.has(g.name) ? ' · shortlist' : ''}</small></p>${bar(g[key], g.name, labels)}<span class="v">${avg(g[key]).toFixed(2)}</span></div>`).join('');
+add("foam", `<div class="stack" style="gap:30px">
+  <div class="head"><p class="eyebrow">More details · all 14 games</p><h2>Top 10 most fun and most replayable</h2></div>
+  <div class="lists">
+    <div class="lrows"><p class="lab">Most fun</p>${tlist('fun', FUNL)}</div>
+    <div class="lrows"><p class="lab">Most replayable</p>${tlist('rep', REPL)}</div>
+  </div>
+</div>`, "Ranked by average rating; ties go to the larger share of top ratings (5s), then 4–5s. Plank Raiders was in both rounds, so its 20 responses are combined. Bold names are on the shortlist.");
+
+const best10 = [...ALL].sort((a, b) => score(b) - score(a)).slice(0, 10);
+add("", `<div class="stack" style="gap:30px">
+  <div class="head"><p class="eyebrow">More details · all 14 games</p><h2>Top 10 best choices</h2></div>
+  <div class="legend">${parts(ALL[0]).map(p => `<span><i style="background:${p[1]}"></i>${p[0]}</span>`).join('')}</div>
+  <div class="lrows">${best10.map((g, i) => `<div class="trow${SET.has(g.name) ? '' : ' out'}"><span class="n">${i+1}</span><p class="nm">${g.name}<small>${sum(g.fun)} players · ${g.wk}</small></p><div class="sbar" role="img" aria-label="${g.name} score ${score(g).toFixed(1)}">${parts(g).map(p => `<div style="width:${p[2]}%;background:${p[1]}"></div>`).join('')}</div><span class="v">${score(g).toFixed(1)}</span></div>`).join('')}</div>
+</div>`, "Same weighted score as the overall-score slide, applied to every game from both rounds. Plank Raiders (9th) and Dream Voyage (10th) are the only top-10 games not on the shortlist.");
+
+add("dark", `<div class="stack" style="gap:48px">
+  <div class="head"><p class="eyebrow">What to take forward</p><h2>Four games to keep testing, one to watch</h2></div>
+  <div class="steps">
+    <div class="step rise" style="--i:1"><p class="who">#1 Harbor Raid</p><h3>Strong on every measure</h3><p class="small">Best replay (58% week+), best fit (4.42) and best potential (4.33).</p></div>
+    <div class="step rise" style="--i:2"><p class="who">#2 Boarding Bid</p><h3>The most extreme fun</h3><p class="small">5 “Extremely fun” votes and 9 of 12 favorite picks. Watch replay: only 33% would play a week+.</p></div>
+    <div class="step rise" style="--i:3"><p class="who">#3 Treasure Rush TD · #4 Slot Squad</p><h3>Strong Nov 20 performers</h3><p class="small">Treasure Rush TD for strategy and PvP, Slot Squad for steady, relaxed fun.</p></div>
+    <div class="step rise" style="--i:4"><p class="who">Watch: Wreck the Ship</p><h3>Fix the controls, then retest</h3><p class="small">Second-best fit (4.17) and potential (4.25). Players liked the idea; controls and camera held it back.</p></div>
+  </div>
+</div>
+<p class="source">8–12 responses per game: one rating moves a percentage by 8–13 points. The two rounds had different groups of players.</p>`, "Suggested takeaways from the November data, not decisions.");
+
+// ---------- Player ----------
+const stage = document.getElementById('stage');
+stage.innerHTML = slides.join('');
+const S = [...stage.children];
+let i = Math.max(0, Math.min(S.length - 1, (parseInt((location.hash.match(/slide-(\d+)/) || [])[1]) || 1) - 1));
+let notes = false;
+const fit = () => { const k = Math.min(innerWidth / 1920, innerHeight / 1080); stage.style.transform = `translate(-50%,-50%) scale(${k})`; };
+function show(n) {
+  i = Math.max(0, Math.min(S.length - 1, n));
+  S.forEach((s, j) => s.classList.toggle('on', j === i));
+  document.getElementById('count').textContent = (i + 1) + ' / ' + S.length;
+  history.replaceState(null, '', '#slide-' + (i + 1));
+  const a = S[i].querySelector('aside.notes'), nb = document.getElementById('notes');
+  nb.textContent = a ? a.textContent.trim() : '';
+  nb.style.display = notes && a ? 'block' : 'none';
+}
+const toggle = () => { notes = !notes; show(i); };
+addEventListener('resize', fit);
+addEventListener('hashchange', () => { const m = location.hash.match(/slide-(\d+)/); if (m) show(+m[1] - 1); });
+addEventListener('keydown', e => {
+  if (['ArrowRight', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); show(i + 1); }
+  else if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); show(i - 1); }
+  else if (e.key === 'Home') show(0);
+  else if (e.key === 'End') show(S.length - 1);
+  else if (e.key === 'n') toggle();
+});
+document.getElementById('prev').onclick = () => show(i - 1);
+document.getElementById('next').onclick = () => show(i + 1);
+document.getElementById('nbtn').onclick = toggle;
+stage.addEventListener('click', () => show(i + 1));
+fit(); show(i);
+}
+</script>
+</body></html>
