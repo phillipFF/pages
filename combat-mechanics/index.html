@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Combat mechanics: locked vs flexible</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@400..700&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700&display=swap">
+<style>
+html,body{margin:0;height:100%;background:#0b141c;overflow:hidden}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:0 0}
+#stage>section{position:absolute;inset:0;width:1920px;height:1080px;display:none}
+#stage>section.on{display:flex}
+#bar{position:fixed;right:16px;bottom:12px;font:14px/1 'Public Sans',Arial,sans-serif;color:#8b98a5;display:flex;gap:8px;align-items:center;z-index:5}
+#bar button{background:#1c2b38;color:#dfe6ec;border:0;border-radius:6px;padding:6px 10px;font:inherit;cursor:pointer}
+@media print{html,body{overflow:visible;height:auto;background:#fff}#bar{display:none}#stage{position:static;transform:none!important}#stage>section{position:relative;display:flex!important;page-break-after:always}@page{size:1920px 1080px;margin:0}}
+section {
+  padding: 128px;
+  background: #F5F0E6;
+  color: #13212E;
+  font-family: 'Public Sans', Arial, sans-serif;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  box-sizing: border-box;
+}
+h1 { font-family: 'Oswald', 'Trebuchet MS', sans-serif; font-size: 112px; line-height: 1.05; font-weight: 600; margin: 0; color: #13212E; }
+h2 { font-family: 'Oswald', 'Trebuchet MS', sans-serif; font-size: 64px; line-height: 1.1; font-weight: 600; margin: 0; color: #13212E; }
+h3 { font-family: 'Oswald', 'Trebuchet MS', sans-serif; font-size: 32px; line-height: 1.2; font-weight: 500; margin: 0; color: #13212E; }
+p, li { font-size: 28px; line-height: 1.45; color: #46525E; margin: 0; }
+ul { margin: 0; padding-left: 32px; }
+li { margin-bottom: 8px; }
+.eyebrow { font-size: 24px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: #8A5A00; }
+.eyebrow.muted { color: #46525E; }
+.lead { font-size: 32px; color: #2E3A45; max-width: 1400px; }
+
+/* dark and accent slides */
+.dark { background: #13212E; }
+.dark h1, .dark h2, .dark h3 { color: #F5F0E6; }
+.dark p { color: #C9D4DC; }
+.dark .eyebrow { color: #E8B23A; }
+.accent { background: #E8B23A; }
+.accent h1, .accent h2 { color: #13212E; }
+.accent p { color: #2B2A22; }
+.accent .eyebrow { color: #13212E; }
+.center { justify-content: center; }
+.spacer { flex: 1; }
+
+/* locked mechanic slides */
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; }
+.col { display: flex; flex-direction: column; gap: 16px; }
+.seen { display: flex; flex-direction: column; gap: 16px; }
+.games { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.game { background: #EAE2D2; border-radius: 16px; padding: 16px 16px 24px; display: flex; flex-direction: column; gap: 8px; }
+.game h3 { padding: 4px 8px 0; }
+.game p { font-size: 24px; padding: 0 8px; }
+
+/* screenshot slots: an <img> with no src shows as a tinted box until a screenshot is dropped in */
+.shot { display: block; width: 100%; height: 170px; object-fit: cover; border-radius: 10px; background: #D4C9B4; }
+.thumbs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.thumb { display: flex; flex-direction: column; gap: 8px; }
+.thumb .shot { height: 110px; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; }
+.pair .shot { height: 450px; }
+.pair p { font-size: 24px; }
+
+/* tables */
+table { border-collapse: collapse; width: 100%; }
+th { font-family: 'Public Sans', Arial, sans-serif; font-size: 24px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: #46525E; text-align: left; padding: 12px 24px 12px 0; border-bottom: 3px solid #13212E; }
+td { font-size: 28px; line-height: 1.35; color: #46525E; padding: 16px 24px 16px 0; border-bottom: 1px solid #CFC5B2; vertical-align: top; }
+td.key { font-family: 'Oswald', 'Trebuchet MS', sans-serif; font-size: 30px; color: #13212E; }
+td.pick { font-weight: 700; color: #13212E; }
+
+/* counters split */
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+.tight p, .tight li { font-size: 24px; }
+.tight .eyebrow { margin-top: 8px; }
+
+/* pain point cards */
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.pain { background: #EAE2D2; border-radius: 16px; padding: 28px 32px; display: flex; flex-direction: column; gap: 10px; }
+.pain p { font-size: 24px; }
+.pain .answer { color: #13212E; font-weight: 600; }
+
+/* case study slides */
+.three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px; }
+.three li { font-size: 24px; }
+.lesson { background: #13212E; border-radius: 16px; padding: 28px 40px; }
+.lesson p { color: #F5F0E6; }
+.lesson b { color: #E8B23A; }
+
+/* flexible slide */
+.opts { display: flex; flex-wrap: wrap; gap: 12px; }
+.opt { font-size: 24px; color: #13212E; background: #EAE2D2; border-radius: 999px; padding: 6px 20px; }
+
+/* merged case study: screenshots + lesson on top */
+.case-top { display: grid; grid-template-columns: 356px 356px 1fr; gap: 24px; align-items: stretch; }
+.case-top .lesson { display: flex; align-items: center; margin-left: 24px; }
+.fig { position: relative; margin: 0; }
+.fig .shot { width: 356px; height: 200px; }
+.fig figcaption { position: absolute; left: 12px; bottom: 12px; background: #13212E; color: #F5F0E6; font-family: 'Oswald', 'Trebuchet MS', sans-serif; font-size: 24px; line-height: 1.2; padding: 4px 14px; border-radius: 8px; }
+
+/* Captain's Test comparison */
+.cmp th { font-size: 20px; padding: 8px 24px 8px 0; }
+.cmp td { font-size: 22px; line-height: 1.3; padding: 10px 24px 10px 0; }
+.cmp td.key { font-size: 24px; width: 240px; }
+.cmp td.pick { font-weight: 600; }
+.cols li b { color: #13212E; }
+
+/* Mega Storm multiplayer: fixed pixel sizes */
+.mrow { display: flex; gap: 48px; align-items: center; }
+.mtext { flex: 1 1 auto; min-width: 0; }
+.mtext li { font-size: 26px; margin-bottom: 20px; }
+.mtext li b { color: #13212E; }
+.mshots { flex: 0 0 auto; display: flex; gap: 24px; align-items: flex-start; }
+.mstack { display: flex; flex-direction: column; gap: 24px; }
+.mfig { position: relative; margin: 0; flex: 0 0 auto; overflow: hidden; border-radius: 10px; }
+.mfig img { display: block; object-fit: cover; border-radius: 10px; max-width: none; }
+.mfig figcaption { position: absolute; left: 12px; bottom: 12px; background: #13212E; color: #F5F0E6; font-family: 'Oswald', 'Trebuchet MS', sans-serif; font-size: 24px; line-height: 1.2; padding: 4px 14px; border-radius: 8px; }
+
+/* Capture: thumbnail grid */
+.capg { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 48px; }
+.capi { display: grid; grid-template-columns: 240px 1fr; gap: 24px; align-items: center; }
+.capi-img { display: block; width: 240px; height: 137px; object-fit: cover; border-radius: 10px; background: #D4C9B4; }
+.capi-txt { display: flex; flex-direction: column; gap: 4px; }
+.capi h3 { font-size: 28px; }
+.capi p { font-size: 22px; line-height: 1.35; }
+
+</style></head><body>
+<div id="stage">
+<section id="cover" class="dark center">
+<p class="eyebrow">Combat design review · December 2026</p>
+<h1>Combat Mechanics: What We Lock, What Stays Flexible</h1>
+<p class="lead">Six locked mechanics, why we chose them, and how three successor games won back players who had stopped playing.</p>
+</section>
+<section id="goal" class="accent center">
+<p class="eyebrow">The goal</p>
+<h1>Win Back Veteran Clash Royale Players Who Stopped Playing</h1>
+<p class="lead">From the first match it should feel familiar, but it shouldn’t feel like the same game. Counter-Strike → Valorant, Magic → Riftbound and Hearthstone → Marvel Snap all pulled this off.</p>
+</section>
+<section id="map">
+<p class="eyebrow">At a glance</p>
+<h2>Six Locked Mechanics, One per Pillar</h2>
+<table>
+<tr><th>Pillar</th><th>Locked choice ★</th><th>Why</th></tr>
+<tr><td class="key">Captain gameplay</td><td class="pick">Abilities only</td><td>Skill comes from timing, not from steering a hero</td></tr>
+<tr><td class="key">Unit deploy</td><td class="pick">Drop card</td><td>Clash Royale players already know how to do it</td></tr>
+<tr><td class="key">Economy</td><td class="pick">Passive generation</td><td>One less thing to look after</td></tr>
+<tr><td class="key">Ship</td><td class="pick">Layout choices (preset)</td><td>Hundreds of distinct ships, with no editor to learn</td></tr>
+<tr><td class="key">Main strategy</td><td class="pick">Unit counters</td><td>A simple triangle with a fixed 30% edge</td></tr>
+<tr><td class="key">Objective</td><td class="pick">Territory control</td><td>Losing one fight no longer ends the match</td></tr>
+</table>
+</section>
+<section id="captain">
+<p class="eyebrow">★ Locked · Captain gameplay</p>
+<h2>Captain: Auto Controls</h2>
+<div class="cols tight">
+<div class="col"><h3>What It Means</h3><p style="flex:0 0 auto; font-family:'Public Sans', Arial, sans-serif; font-size:24px; line-height:1.45; color:#46525e">The captain has no movement controls. The captain moves and attacks by themselves. All of the player’s input goes into <b>when</b> and <b>where</b>.&nbsp;<br><br>It does not mean the captain needs to appear in combat.</p></div>
+<div class="col"><h3>What the Player Can Do</h3><ul><li>Choose when and where the captain enters the battle</li><li>Time each ability for big effect or answer the opponent’s play</li><li>Passive only is okay too</li></ul></div>
+</div>
+<div class="seen">
+<p class="eyebrow muted">Seen in</p>
+<div class="games">
+<div class="game"><img class="shot" src="img/7c123becae9003a387b2f9ef1dac88d7.jpg" width="507" height="170" alt="Clash Royale arena from above, with a Champion’s ability button glowing beside the elixir counter"><h3>Clash Royale</h3><p>Champions are placed like a card, and one button fires their ability.</p></div>
+<div class="game"><img class="shot" src="img/2ef62d8a2677bd54ccd755ddd6ba229c.jpg" width="507" height="170" alt="Hearthstone board full of minions, with the player’s Mage portrait and hero power button at the bottom"><h3>Hearthstone</h3><p>The hero never moves. The one decision is when to use the hero power.</p></div>
+<div class="game"><img class="shot" src="img/d670c9313a9d00ed069ad96bc2b73bef.jpg" width="507" height="170" alt="Warcraft Rumble portrait screen: a jungle map with the leader and mini cards in the bar along the bottom"><h3>Warcraft Rumble</h3><p>You pick when and where the leader enters. The AI handles movement.</p></div>
+</div>
+</div>
+</section>
+<section id="deploy">
+<p class="eyebrow">★ Locked · Unit deploy</p>
+<h2>Unit Deploy: Drop Card</h2>
+<div class="cols tight">
+<div class="col"><h3>What It Means</h3><p>To deploy a unit, you drag its card from your hand and drop it on your side of the battlefield. The unit spawns there and acts on its own. It works the same as Clash Royale, so it’s easy to understand and easy to do.</p></div>
+<div class="col"><h3>What the Player Can Do</h3><ul><li>Choose which unit to play, and when</li><li>Choose the exact drop spot: lane, distance, angle</li><li>Play units together for a push, or alone to defend</li></ul></div>
+</div>
+<div class="seen">
+<p class="eyebrow muted">Seen in</p>
+<div class="games">
+<div class="game"><img class="shot" src="img/72d4b4343a4bd587b51822e25173908e.jpg" width="507" height="170" alt="Clash Royale portrait screen: the full arena with the four-card hand and elixir bar along the bottom"><h3>Clash Royale</h3><p>The reference: a 4-card hand, dropped anywhere on your side.</p></div>
+<div class="game"><img class="shot" src="img/252c584cc22ec027d86164ffede23e8d.jpg" width="507" height="170" alt="Warcraft Rumble jungle map with deployed minis fighting under a match timer"><h3>Warcraft Rumble</h3><p>Drop a minion card into a lane, and it fights automatically.</p></div>
+<div class="game"><img class="shot" src="img/cc2d22fc322dba599482a2e4a881bd50.jpg" width="507" height="170" alt="Plants vs. Zombies 2 seed packets down the left side with sun costs, next to a lawn of placed plants"><h3>Plants vs. Zombies</h3><p>Choose a seed packet and place it on a lane tile.</p></div>
+</div>
+</div>
+</section>
+<section id="economy">
+<p class="eyebrow">★ Locked · Economy</p>
+<h2>Economy: Passive Generation</h2>
+<div class="cols tight">
+<div class="col"><h3>What It Means</h3><p>Resource fills up by itself on a fixed timer. There’s nothing to mine, collect or protect, so it’s one less thing to look after. Decisions go into what you spend, not into how you earn.</p></div>
+<div class="col"><h3>What the Player Can Do</h3><ul><li>Spend now, or bank resource for a bigger push</li><li>Track the opponent’s spending to find an opening</li><li>Win value trades: answer a big play for less</li></ul></div>
+</div>
+<div class="seen">
+<p class="eyebrow muted">Seen in</p>
+<div class="games">
+<div class="game"><img class="shot" src="img/9fa798f7c3876ebacc889598e9c3d001.jpg" width="507" height="170" alt="Clash Royale hand of four cards with elixir costs, above a full elixir bar reading 10, Max: 10"><h3>Clash Royale</h3><p>Elixir refills on a timer and speeds up in overtime.</p></div>
+<div class="game"><img class="shot" src="img/30234d83005b53a2f69f3c29baf8caee.jpg" width="507" height="170" alt="Marvel Snap board mid-turn, with the blue energy counter on the left"><h3>Marvel Snap</h3><p>Energy equals the turn number. There’s nothing to build.</p></div>
+<div class="game"><img class="shot" src="img/0a12386422ee4cb8f7f343de512829db.jpg" width="507" height="170" alt="Hearthstone board with the mana crystal bar at 8/8 highlighted in the bottom right"><h3>Hearthstone</h3><p>You gain one mana crystal a turn, up to a cap of 10.</p></div>
+</div>
+</div>
+</section>
+<section id="layout">
+<p class="eyebrow">★ Locked · Ship</p>
+<h2>Ship: Preset Layout Choices</h2>
+<div class="cols tight">
+<div class="col"><h3>What It Means</h3><p>We provide hundreds of ships, each with its own fixed layout. Players choose a ship but can’t edit it. The layout sets where the cannons are, what can be boarded, and which passives and interactions the ship has.</p></div>
+<div class="col"><h3>What the Player Can Do</h3><ul><li>Choose a ship that suits their deck and plan</li><li>Read the enemy layout: find blind spots and boarding points</li><li>Collect and master ships, with no editor to learn</li></ul></div>
+</div>
+<div class="seen">
+<p class="eyebrow muted">Seen in</p>
+<div class="games">
+<div class="game"><img class="shot" src="img/302bc1269b61896d3686e9b421cde1ff.jpg" width="507" height="170" alt="FTL hangar screen showing a ship’s room layout, with Layout A/B/C buttons on the left"><h3>FTL: Faster Than Light</h3><p>Preset ship layouts decide systems, weapons and how boarding plays out.</p></div>
+<div class="game"><img class="shot" src="img/1edc4b61218d32e70ce2c85f15188bee.jpg" width="507" height="170" alt="World of Warships battleship deck with its main gun turrets in fixed positions"><h3>World of Warships</h3><p>Fixed turret placement gives each ship its own firing arcs.</p></div>
+<div class="game"><img class="shot" src="img/4b8227fc4ee6d859e0ca91dfb8e33e5f.jpg" width="507" height="170" alt="Clash Royale Tower Troop screen: King Tower and two crown towers with the Tower Princess card at level 11"><h3>Clash Royale</h3><p>Tower Troops: choose a preset tower defender, with no customising.</p></div>
+</div>
+</div>
+</section>
+<section id="counters">
+<p class="eyebrow">★ Locked · Main strategy</p>
+<h2>Unit Counters: One Simple Triangle</h2>
+<div class="split">
+<div class="col tight">
+<h3>What It Means</h3>
+<p>Each unit belongs to one of three classes. The class that has the edge deals <b>30% more damage</b>, so 100 damage becomes 130. Nothing is immune: melee can still hit flying units.</p>
+<h3>What the Player Can Do</h3>
+<ul><li>See the counter at a glance, before playing a card</li><li>Answer a push with the right class</li><li>Win a bad matchup through numbers, timing or position</li></ul>
+<p class="eyebrow muted">Seen in</p>
+<div class="thumbs">
+<div class="thumb"><img class="shot" src="img/9eb587caffe6144e02d1fa71bfc09500.jpg" width="256" height="110" alt="Fire Emblem Heroes in-game weapon triangle: sword beats axe, axe beats lance, lance beats sword"><p><b>Fire Emblem Heroes</b>: weapon triangle</p></div>
+<div class="thumb"><img class="shot" src="img/a206eb584e387163b0c2b06aef92e084.jpg" width="256" height="110" alt="Pokémon type cycle as three badges with arrows: Water beats Fire, Fire beats Grass, Grass beats Water"><p><b>Pokémon</b>: fire, grass, water</p></div>
+<div class="thumb"><img class="shot" src="img/f32d766e50957b64f74cafb83463e525.jpg" width="256" height="110" alt="Age of Empires IV counter chart: a grid of strong and weak shields beside a cycle of archer, spearman and horseman"><p><b>Age of Empires IV</b>: unit counters</p></div>
+</div>
+</div>
+<svg aria-label="Counter triangle. Melee beats ranged, ranged beats flying, flying beats melee. The winning side deals 30% more damage." viewBox="0 0 760 640" width="684" height="576">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#8A5A00"/></marker></defs>
+<line x1="434" y1="195" x2="581" y2="427" stroke="#8A5A00" stroke-width="6" marker-end="url(#ah)"/>
+<line x1="540" y1="520" x2="226" y2="520" stroke="#8A5A00" stroke-width="6" marker-end="url(#ah)"/>
+<line x1="174" y1="436" x2="321" y2="203" stroke="#8A5A00" stroke-width="6" marker-end="url(#ah)"/>
+<circle cx="380" cy="110" r="96" fill="#13212E"/>
+<circle cx="640" cy="520" r="96" fill="#13212E"/>
+<circle cx="120" cy="520" r="96" fill="#13212E"/>
+<text x="380" y="122" text-anchor="middle" font-family="Oswald, sans-serif" font-size="36" fill="#F5F0E6">Melee</text>
+<text x="640" y="532" text-anchor="middle" font-family="Oswald, sans-serif" font-size="36" fill="#F5F0E6">Ranged</text>
+<text x="120" y="532" text-anchor="middle" font-family="Oswald, sans-serif" font-size="36" fill="#F5F0E6">Flying</text>
+<text x="530" y="300" font-family="Public Sans, sans-serif" font-size="26" font-weight="700" fill="#13212E">DMG +30%</text>
+<text x="380" y="580" text-anchor="middle" font-family="Public Sans, sans-serif" font-size="26" font-weight="700" fill="#13212E">DMG +30%</text>
+<text x="230" y="300" text-anchor="end" font-family="Public Sans, sans-serif" font-size="26" font-weight="700" fill="#13212E">DMG +30%</text>
+</svg>
+</div>
+</section>
+<section id="objective">
+<p class="eyebrow">★ Locked · Objective</p>
+<h2>Objective: Territory Control</h2>
+<div class="cols tight">
+<div class="col"><h3>What It Means</h3><p>You win by holding territory, not by destroying the enemy ship. Losing your main ship parts doesn’t end the game. This applies to single-player 1v1 combat; multiplayer may have its own rules.</p></div>
+<div class="col"><h3>What the Player Can Do</h3><ul><li>Choose which territories to fight for and which to concede</li><li>Come back after a lost push or a lost ship part</li><li>Win by spreading out, not only by brute force</li></ul></div>
+</div>
+<div class="seen">
+<p class="eyebrow muted">Seen in: territory games are becoming popular and friendlier</p>
+<div class="games">
+<div class="game"><img class="shot" src="img/9e5ec89081a2517add5a584f5f827e69.jpg" width="507" height="170" alt="Marvel Snap board with cards played at its three locations and a 1.2k cube stake"><h3>Marvel Snap</h3><p>Three locations. Win two of them; losing one is fine.</p></div>
+<div class="game"><img class="shot" src="img/b310be0f713d308a6ea295ee9b92f406.jpg" width="507" height="170" alt="Riftbound cards on a playmat, labelled Battlefield, Legend Zone and Base"><h3>Riftbound</h3><p>Conquer and hold battlefields for points. First to 8 wins.</p></div>
+<div class="game"><img class="shot" src="img/6c66d0ccb2c83d99672436cfdaaeaa95.jpg" width="507" height="170" alt="Mechabellum 1v1 battle in round 8, with the players’ HP bars at 1591 and 172 above the battlefield"><h3>Mechabellum</h3><p>Each lost round drains your HP. Losing your base doesn’t end the match.</p></div>
+</div>
+</div>
+</section>
+<section id="painpoints">
+<p class="eyebrow">AI analysis · Why lapsed players left Clash Royale</p>
+<h2>Four Pain Points We Design Against</h2>
+<div class="grid2">
+<div class="pain"><h3>One Card Wipes Out a Whole Push</h3><p>Mega Knight lands on a push you spent heavily on and erases it. It’s seen as taking little skill and draws petitions to remove it. One outlet puts it in 2–3 of every 5 mid-ladder matches.</p></div>
+<div class="pain"><h3>One Mistake Decides the Match</h3><p>Player blogs describe one wrong placement or one baited spell ruining a whole match, with no way back.</p></div>
+<div class="pain"><h3>New Cards Arrive Overpowered</h3><p>Evolved Firecracker and Evolved Goblin Giant needed urgent nerfs. In a match, their stats sat far above everything else on the board.<br>We can't always avoid this, but winning a lane does not mean winning the game.</p></div>
+<div class="pain"><h3>Draws and Overtime</h3><p>Supercell said long draws feel unsatisfying for both players, and changed the rules so most games end with a clear winner. Faster matches from overwhelming opponents.</p></div>
+</div>
+</section>
+<section id="successors" class="dark center">
+<p class="eyebrow">Case studies</p>
+<h1>How Successor Games Won Back Lapsed Players</h1>
+<p class="lead">Three games each kept what veterans already loved, added a new layer on top, and removed the thing that made players quit.</p>
+</section>
+<section id="valorant">
+<p class="eyebrow">Case study 1 · Tactical shooters</p>
+<h2>Counter-Strike → Valorant</h2>
+<div class="case-top"><figure class="fig"><img class="shot" src="img/b3dd925d57b76df7f256ad5cc745e66e.jpg" width="356" height="200" alt="Counter-Strike 2 first-person view firing a rifle past barrels at a bombsite"><figcaption>Counter-Strike</figcaption></figure><figure class="fig"><img class="shot" src="img/d398d22d10fc76054aab4bddcbbd2210.jpg" width="356" height="200" alt="Valorant first-person view with a smoke, a fire wall and the ability bar along the bottom"><figcaption>Valorant</figcaption></figure><div class="lesson"><p><b>For us:</b> keep the skill veterans already have (lanes, drop card, elixir-style pacing) and put the newness in a layer on top: the captain’s abilities.</p></div></div>
+<div class="three">
+<div class="col"><h3>Kept: The Familiar Core</h3><ul><li>Attack and defend rounds, with a bomb (the Spike) to plant or defuse</li><li>A buy phase and round economy</li><li>One life per round</li><li>Precise gunplay that rewards aim</li></ul></div>
+<div class="col"><h3>Changed: The New Layer</h3><ul><li>Agents with ability kits for smokes, flashes and walls</li><li>Free to play, and runs on low-end PCs</li><li>Clean, stylised art that’s easy to read</li><li>A fresh ranked ladder where everyone starts even</li></ul></div>
+<div class="col"><h3>Why Lapsed Players Came</h3><ul><li>CS aim and game sense carried over from the first day</li><li>Abilities gave veterans new ways to outplay</li><li>Accessibility for new players with low FPS skills</li><li>Art theme had broader audience coverage</li><li>Bigger female audience appeal</li></ul></div>
+</div>
+</section>
+<section id="riftbound">
+<p class="eyebrow">Case study 2 · Trading card games</p>
+<h2>Magic: The Gathering → Riftbound</h2>
+<div class="case-top"><figure class="fig"><img class="shot" src="img/1836be1dcfed47c820abad11adb7f0fb.jpg" width="356" height="200" alt="MTG Arena board with lands and creatures on both sides and life totals 18 and 27"><figcaption>Magic: The Gathering</figcaption></figure><figure class="fig"><img class="shot" src="img/27c793a251fa5c5d64454f8e8156c33f.jpg" width="356" height="200" alt="Top-down view of a Riftbound tournament match, with two players’ cards on a playmat and a score overlay"><figcaption>Riftbound</figcaption></figure><div class="lesson"><p><b>For us:</b> take out the random feel-bad losses, and let objectives (territory) decide the game, not attrition.</p></div></div>
+<div class="three">
+<div class="col"><h3>Kept: The Familiar Core</h3><ul><li>Build a deck of units, spells and gear</li><li>Spend resource each turn to play cards</li><li>Units fight in combat, and cards are collected</li></ul></div>
+<div class="col"><h3>Changed: The New Layer</h3><ul><li>A separate 12-card rune deck: no mana screw or flood</li><li>Win by conquering and holding battlefields; first to 8 points</li><li>A Champion Legend shapes each deck</li><li>League of Legends characters players already know</li></ul></div>
+<div class="col"><h3>Why Lapsed Players Came</h3><ul><li>It removes Magic’s most-cited frustration: games lost to land draws</li><li>Board position matters every turn</li><li>Points leave room for a comeback</li><li>Not knocked out in multiplayer - can still continue playing</li><li>Takes best parts about Commander (MTG's most popular format) for both gameplay and reward meta</li></ul></div>
+</div>
+</section>
+<section id="snap">
+<p class="eyebrow">Case study 3 · Digital card games</p>
+<h2>Hearthstone → Marvel Snap</h2>
+<div class="case-top"><figure class="fig"><img class="shot" src="img/86ad02381ce48c54a3bc6caf2e44eebf.jpg" width="356" height="200" alt="Hearthstone mid-game board with both heroes and minions on each side"><figcaption>Hearthstone</figcaption></figure><figure class="fig"><img class="shot" src="img/f63c3a15486e943b00e3898fbe0c7c5d.jpg" width="356" height="200" alt="Marvel Snap board as a player snaps, with the glowing Snap cube over the locations"><figcaption>Marvel Snap</figcaption></figure><div class="lesson"><p><b>For us:</b> keep card power flat and make upgrades cosmetic, let players cut their losses, and give territories random rules so the same deck plays fresh.</p></div></div>
+<div class="three">
+<div class="col"><h3>Kept: The Familiar Core</h3><ul><li>Collect cards and build decks</li><li>An energy curve that grows each turn</li><li>Card synergies and combos</li><li>Polished, high-quality card art</li></ul></div>
+<div class="col"><h3>Changed: The New Layer</h3><ul><li>12-card decks, 6 turns, matches of about 3 minutes</li><li>Both players play at once, then the cards reveal</li><li>3 random locations, each with its own rule; win 2</li><li>Upgrades are cosmetic only: card power never levels up</li></ul></div>
+<div class="col"><h3>Why Lapsed Players Came</h3><ul><li>Simplified strategy</li><li>No power gap from card levels: the same card is equally strong for everyone</li><li>Snap to bluff for more, or retreat a bad hand for a small loss</li><li>Random locations make one deck play differently every match</li></ul></div>
+</div>
+</section>
+<section id="lessons">
+<p class="eyebrow">The pattern</p>
+<h2>What the Three Successes Share, and Our Version</h2>
+<table>
+<tr><th>Pattern</th><th>Seen in</th><th>Our locked mechanic</th></tr>
+<tr><td class="key">The same muscle memory from match one</td><td>CS aim in Valorant · Hearthstone’s curve in Snap</td><td class="pick">Drop-card deploy · passive generation</td></tr>
+<tr><td class="key">A new layer of expression on top</td><td>Valorant agents · Riftbound Legends</td><td class="pick">Captain abilities · hundreds of preset ships</td></tr>
+<tr><td class="key">Fewer losses that feel unfair</td><td>Riftbound’s rune deck · Snap’s retreat</td><td class="pick">A soft 30% triangle, never immunity</td></tr>
+<tr><td class="key">Win by objective, not attrition</td><td>Snap locations · Riftbound battlefields</td><td class="pick">Territory control in 1v1</td></tr>
+</table>
+</section>
+<section id="flexible">
+<p class="eyebrow muted">Still flexible</p>
+<h2>Options We Keep Open for Now</h2>
+<table>
+<tr><th>Pillar</th><th>Open options (not locked)</th></tr>
+<tr><td class="key">Captain gameplay</td><td><div class="opts"><span class="opt">MOBA controls</span><span class="opt">Tower defense controls</span><span class="opt">None: passive</span><span class="opt">None: automated</span></div></td></tr>
+<tr><td class="key">Unit deploy</td><td><div class="opts"><span class="opt">Deploy to spot</span><span class="opt">Tap unit card</span><span class="opt">None: automated</span></div></td></tr>
+<tr><td class="key">Economy</td><td><div class="opts"><span class="opt">Maximum pool</span><span class="opt">Resource mining</span><span class="opt">Objective rewards</span></div></td></tr>
+<tr><td class="key">Ship</td><td><div class="opts"><span class="opt">Ship steering</span><span class="opt">Layout editing</span><span class="opt">Ship abilities (another hero)</span><span class="opt">None / passive</span></div></td></tr>
+<tr><td class="key">Main strategy</td><td><div class="opts"><span class="opt">Economy advantage</span><span class="opt">Micro outplays</span><span class="opt">Macro sequence</span><span class="opt">Territory setup</span></div></td></tr>
+<tr><td class="key">Multiplayer rules</td><td><div class="opts"><span class="opt">Win condition beyond 1v1</span><span class="opt">Team territory scoring</span></div></td></tr>
+</table>
+</section>
+<section id="capture">
+<p class="eyebrow">Captain’s Test · Capture mode</p>
+<h2>What Capture Changes</h2>
+<div class="capg">
+<div class="capi"><img class="capi-img" src="img/fb1a7c5de602f8f04a44126d4a83bb8b.jpg" width="560" height="320" alt="Versus screen: Defense Captain (you) against Lone Captain (AI)"><div class="capi-txt"><h3>Captain Is the Focus</h3><p>Your captain is a card in every hand. While it’s out, its slot becomes the Ram button.</p></div></div>
+<div class="capi"><img class="capi-img" src="img/607cfaf7cc12189b7625598fcd0c0266.jpg" width="560" height="320" alt="Hand with the captain card glowing at 0 cost beside a 4-cost card"><div class="capi-txt"><h3>A Champion for Everyone</h3><p>Every player fields a captain from the first match. It’s free to play and returns 20 s after falling.</p></div></div>
+<div class="capi"><img class="capi-img" src="img/2c9c5af0cf0a4580aee52cfd0a72db5e.jpg" width="560" height="320" alt="A broken core in debris with a +20 points popup"><div class="capi-txt"><h3>No One-Unit Wipes</h3><p>Squads stay in the lane they’re dropped in, and cannons only cover their own lane. A broken core costs 20 points, not the match.</p></div></div>
+<div class="capi"><img class="capi-img" src="img/e77778135fe76e545422efff472ef81c.jpg" width="560" height="320" alt="Clash Royale King Tower in overtime at 1:34 with 2.7x elixir"><div class="capi-txt"><h3>Faster Matches</h3><p>First to 100 points. No clock and no overtime. “Again” starts the next match at once.</p></div></div>
+<div class="capi"><img class="capi-img" src="img/97d916a0207e04e15d69e4bb8efdabe8.jpg" width="560" height="320" alt="Counter triangle: melee beats ranged beats flying beats melee, each DMG +30%"><div class="capi-txt"><h3>Simpler Counters</h3><p>Three classes: melee beats ranged beats flying beats melee. The winner deals +30%.</p></div></div>
+<div class="capi"><img class="capi-img" src="img/4e9b04cb4ae75c54d7b24fdd1800e1df.jpg" width="560" height="320" alt="A Ram smashes into the ship with a Rammed! banner"><div class="capi-txt"><h3>Ramming Kept</h3><p>Ram drives your bow into their hull and lays a bridge. The enemy can’t give orders for 8 s.</p></div></div>
+<div class="capi"><img class="capi-img" src="img/f8fc9289d41105b08b702b5abc7fad9f.jpg" width="560" height="320" alt="Ships apart with a Boarding in 35 countdown above the score bar"><div class="capi-txt"><h3>Dynamic Pacing</h3><p>A 60 s sea cycle: ships apart (boats), closing, lashed (ladders), opening. Ram breaks the rhythm.</p></div></div>
+</div>
+</section>
+<section id="megastorm">
+<p class="eyebrow">Next · Multiplayer</p>
+<h2>Mega Storm Multiplayer</h2>
+<div class="mrow">
+<div class="mtext"><ul>
+<li><b>Single-player combat doesn’t lock multiplayer combat.</b> What we lock for 1v1 can change when many ships share the sea.</li>
+<li><b>Fast, and joinable at any time.</b> Players drop into a fight already in progress, with no lobby wait.</li>
+<li><b>Ganging up on stronger players is the fun.</b> Allies team up to bring down the leader.</li>
+<li><b>Ramming other ships is fun.</b> Hulls slam and lock together, and the fight moves onto the join.</li>
+</ul></div>
+<div class="mshots"><figure class="mfig" style="width:236px;height:600px"><img src="img/a0553615e985ed35f8ae3c7df3bdd6e6.jpg" width="236" height="600" style="width:236px;height:600px" alt="Deckbreakers prototype: four ships stacked, two enemy, the player's and an ally's, with Disengage, Ram and Repair buttons"><figcaption>Deckbreakers</figcaption></figure><figure class="mfig" style="width:300px;height:600px"><img src="img/976308a3991de1e900552bf62cc02c0e.jpg" width="300" height="600" style="width:300px;height:600px" alt="Harbor Raid prototype: ships alongside each other with cannons on deck and a card hand along the bottom"><figcaption>Harbor Raid</figcaption></figure><div class="mstack"><figure class="mfig" style="width:340px;height:288px"><img src="img/b455652cb026e02a462fc4b9fadbc1a0.jpg" width="340" height="288" style="width:340px;height:288px" alt="Harbor Raid Combat Test: two round ships welded together at the bow, with captains fighting across the join"><figcaption>Harbor Raid Combat Test</figcaption></figure><figure class="mfig" style="width:340px;height:288px"><img src="img/63b7bc0caa841c47e50e01ac7b1545f7.jpg" width="340" height="288" style="width:340px;height:288px" alt="Mount and Blade battle: a cavalryman charges into infantry on open steppe"><figcaption>Mount &amp; Blade</figcaption></figure></div></div>
+</div>
+</section>
+</div>
+<div id="bar"><button id="prev" aria-label="Previous slide">&#8592;</button><span id="num"></span><button id="next" aria-label="Next slide">&#8594;</button><button id="fs" aria-label="Fullscreen">&#x26F6;</button></div>
+<script>
+const st=document.getElementById('stage'),S=[...st.children],num=document.getElementById('num');
+let i=Math.max(0,Math.min(S.length-1,(parseInt(location.hash.slice(1))||1)-1));
+function fit(){const k=Math.min(innerWidth/1920,innerHeight/1080);st.style.transform=`scale(${k}) translate(-50%,-50%)`;st.style.transformOrigin='0 0';st.style.left='50%';st.style.top='50%';st.style.transform=`translate(-50%,-50%) scale(${k})`;st.style.transformOrigin='center center';}
+function show(n){i=Math.max(0,Math.min(S.length-1,n));S.forEach((s,j)=>s.classList.toggle('on',j===i));num.textContent=(i+1)+' / '+S.length;history.replaceState(null,'','#'+(i+1));}
+addEventListener('resize',fit);
+addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();show(i+1)}else if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();show(i-1)}else if(e.key==='Home')show(0);else if(e.key==='End')show(S.length-1);else if(e.key==='f')toggleFs();});
+let tx=null;addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});addEventListener('touchend',e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>40)show(i+(dx<0?1:-1));tx=null;});
+function toggleFs(){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();}
+document.getElementById('prev').onclick=()=>show(i-1);document.getElementById('next').onclick=()=>show(i+1);document.getElementById('fs').onclick=toggleFs;
+fit();show(i);
+</script></body></html>
